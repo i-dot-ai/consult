@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "themefinder_id": {
+      "type": "integer",
+      "description": "This is the ID for the respondent, provided by ThemeFinder."
+    },
+    "text": {
+      "type": ["string", "null"],
+      "description": "One option the respondent selected on a closed or demographic question. A respondent who selected several options has one line per option. Absent or null when the respondent gave no answer; the importer skips the line."
+    }
+  },
+  "required": ["themefinder_id"],
+  "additionalProperties": false
+}
