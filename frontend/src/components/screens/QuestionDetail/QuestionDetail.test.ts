@@ -14,6 +14,8 @@ import {
   QUESTION_ID,
 } from "./mocks";
 import userEvent from "@testing-library/user-event";
+import { demoFilters, multiAnswerFilters } from "../../../global/state.svelte";
+import { getApiQuestionResponsesUrl } from "../../../global/routes";
 
 const setupMocks = () => {
   Object.values(mocks).forEach((mock) => mockRoute(mock));
@@ -34,6 +36,8 @@ describe("QuestionDetail", () => {
 
   afterEach(() => {
     delete process.env.PUBLIC_DATA_SETUP_V2_ENABLED;
+    multiAnswerFilters.reset();
+    demoFilters.reset();
     clearMocks();
   });
 
@@ -334,6 +338,33 @@ describe("QuestionDetail", () => {
     expect(bulkCalls).toHaveLength(1);
   });
 
+  it("sends each selected answer and demographic as its own query parameter", async () => {
+    setupMocks();
+    multiAnswerFilters.update("Yes, with changes");
+    multiAnswerFilters.update("No");
+    demoFilters.update("region:North, East");
+
+    render(QuestionDetail, {
+      consultationId: CONSULTATION_ID,
+      questionId: QUESTION_ID,
+    });
+
+    await waitFor(() => {
+      const responsesCalls = fetchMock.callHistory
+        .calls()
+        .filter((call) =>
+          call.url.includes(
+            getApiQuestionResponsesUrl(CONSULTATION_ID, QUESTION_ID),
+          ),
+        );
+      expect(responsesCalls.map((call) => call.url)).toContainEqual(
+        expect.stringContaining(
+          "answers=Yes%2C+with+changes&answers=No&demographic_answers=region%3ANorth%2C+East",
+        ),
+      );
+    });
+  });
+
   it("displays toggles specific to filtering free text responses", async () => {
     setupMocks();
 
@@ -363,6 +394,8 @@ describe("QuestionDetail (V2 flag enabled)", () => {
 
   afterEach(() => {
     delete process.env.PUBLIC_DATA_SETUP_V2_ENABLED;
+    multiAnswerFilters.reset();
+    demoFilters.reset();
     clearMocks();
   });
 
