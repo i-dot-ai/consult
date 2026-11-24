@@ -2,9 +2,8 @@ from unittest.mock import patch
 
 import pytest
 from django.urls import reverse
-from rest_framework import serializers
 
-from consultations.models import Consultation, Question
+from consultations.models import Consultation
 from factories import ConsultationFactory, QuestionFactory
 
 
