@@ -189,12 +189,10 @@ class ConsultationViewSet(ModelViewSet):
 
         filter_params = [
             "themeFilters",
-            "demographics",
             "demographic_answers",
             "evidenceRich",
             "unseenResponsesOnly",
             "is_flagged",
-            "multiple_choice_answer",
             "answers",
             "searchValue",
         ]

@@ -1,8 +1,8 @@
 """Opaque v2 demographic option tokens.
 
 The responses demographic-options aggregation endpoint returns option `id`s as
-tokens so the frontend can pass them straight back in the `?demographics=` filter
-param without knowing the structure. A token carries the demographic question id
+tokens so the frontend can pass them straight back in the `?demographic_answers=`
+filter param without knowing the structure. A token carries the demographic question id
 and the answer value it represents.
 """
 

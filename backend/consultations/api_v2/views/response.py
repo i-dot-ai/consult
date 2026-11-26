@@ -121,7 +121,7 @@ class ResponseViewSet(ModelViewSet):
         population is the respondents of the currently filtered responses. Returns
         the {id, name, value, count} shape the sidebar already consumes; `id` is an
         opaque demographic token (see api_v2.demographic_tokens) that can be passed
-        straight back in the `?demographics=` filter param.
+        straight back in the `?demographic_answers=` filter param.
         """
         consultation_uuid = self.kwargs["consultation_pk"]
         # A subquery, never a materialised id list: with no filters this is every response

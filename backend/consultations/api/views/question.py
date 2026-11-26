@@ -79,11 +79,9 @@ class QuestionViewSet(ModelViewSet):
         # Check if any filters are applied
         filter_params = [
             "themeFilters",
-            "demographics",
             "evidenceRich",
             "unseenResponsesOnly",
             "is_flagged",
-            "multiple_choice_answer",
             "answers",
             "demographic_answers",
             "searchValue",
@@ -122,11 +120,9 @@ class QuestionViewSet(ModelViewSet):
 
         filter_params = [
             "themeFilters",
-            "demographics",
             "evidenceRich",
             "unseenResponsesOnly",
             "is_flagged",
-            "multiple_choice_answer",
             "answers",
             "demographic_answers",
             "searchValue",
