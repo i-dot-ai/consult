@@ -114,7 +114,6 @@ def multi_choice_question(consultation):
 
 @pytest.fixture
 def multi_choice_responses(multi_choice_question):
-    """Two respondents: the first selected red and blue, the second red only."""
     respondent_1 = RespondentFactory(consultation=multi_choice_question.consultation)
     respondent_2 = RespondentFactory(consultation=multi_choice_question.consultation)
     rows = Response.objects.bulk_create(

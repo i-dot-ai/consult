@@ -70,22 +70,6 @@ def test_answers_filter_accepts_values_containing_commas(client, staff_user_toke
     }
 
 
-def test_legacy_multiple_choice_param_accepts_answer_texts(
-    client, staff_user_token, closed_answers
-):
-    response = client.get(
-        _list_url(closed_answers.open_question),
-        query_params={"multiple_choice_answer": "Red"},
-        headers={"Authorization": f"Bearer {staff_user_token}"},
-    )
-
-    assert response.status_code == 200
-    assert set(_answers_by_identifier(response.json())) == {
-        str(closed_answers.multi_select.themefinder_id),
-        str(closed_answers.single.themefinder_id),
-    }
-
-
 def test_demographic_answers_filter_takes_the_v2_tokens_the_sidebar_sends(
     client, staff_user_token, closed_answers
 ):

@@ -11,14 +11,13 @@ from factories import QuestionFactory, RespondentFactory, ResponseFactory
 
 
 def _options_url(consultation):
-    return reverse(
-        "response-v2-demographic-options", kwargs={"consultation_pk": consultation.id}
-    )
+    return reverse("response-v2-demographic-options", kwargs={"consultation_pk": consultation.id})
 
 
 def _list_url(consultation, question):
     return reverse(
-        "question-response-v2-list", kwargs={"consultation_pk": consultation.id, "question_pk": question.id}
+        "question-response-v2-list",
+        kwargs={"consultation_pk": consultation.id, "question_pk": question.id},
     )
 
 
@@ -88,7 +87,10 @@ def test_demographic_options_follow_current_search_filters(
 ):
     open_question = QuestionFactory(consultation=consultation, type="open")
     nation = QuestionFactory(consultation=consultation, type="demographic")
-    r1, r2 = RespondentFactory(consultation=consultation), RespondentFactory(consultation=consultation)
+    r1, r2 = (
+        RespondentFactory(consultation=consultation),
+        RespondentFactory(consultation=consultation),
+    )
     ResponseFactory(question=open_question, respondent=r1, text="flooding worries me")
     ResponseFactory(question=open_question, respondent=r2, text="bus cuts hurt")
     ResponseFactory(question=nation, respondent=r1, text="England")
@@ -109,13 +111,14 @@ def test_demographic_options_follow_current_search_filters(
 
 
 @pytest.mark.django_db
-def test_demographic_options_scope_to_question_filter(
-    client, consultation, non_staff_user_token
-):
+def test_demographic_options_scope_to_question_filter(client, consultation, non_staff_user_token):
     first_question = QuestionFactory(consultation=consultation, type="open", number=1)
     second_question = QuestionFactory(consultation=consultation, type="open", number=2)
     nation = QuestionFactory(consultation=consultation, type="demographic", number=3)
-    r1, r2 = RespondentFactory(consultation=consultation), RespondentFactory(consultation=consultation)
+    r1, r2 = (
+        RespondentFactory(consultation=consultation),
+        RespondentFactory(consultation=consultation),
+    )
     ResponseFactory(question=first_question, respondent=r1, text="answer one")
     ResponseFactory(question=second_question, respondent=r2, text="answer two")
     ResponseFactory(question=nation, respondent=r1, text="England")
@@ -136,7 +139,7 @@ def test_demographic_options_scope_to_question_filter(
 
 
 @pytest.mark.django_db
-def test_demographics_filter_passes_tokens_or_within_question_and_across_questions(
+def test_demographic_answers_filter_ors_within_a_question_and_ands_across_questions(
     client, consultation, non_staff_user_token
 ):
     open_question = QuestionFactory(consultation=consultation, type="open", number=1)
@@ -156,15 +159,21 @@ def test_demographics_filter_passes_tokens_or_within_question_and_across_questio
     young = encode_demographic_token(age.id, "18-35")
 
     # OR within a question group
-    response = _get(client, f"{url}?demographics={england},{wales}", non_staff_user_token)
+    response = _get(
+        client,
+        f"{url}?demographic_answers={england}&demographic_answers={wales}",
+        non_staff_user_token,
+    )
     assert len(response.json()["all_respondents"]) == 3
 
     # AND across question groups: only r1 is England and 18-35
     response = _get(
-        client, f"{url}?demographics={england},{young}", non_staff_user_token
+        client,
+        f"{url}?demographic_answers={england}&demographic_answers={young}",
+        non_staff_user_token,
     )
     assert len(response.json()["all_respondents"]) == 1
 
     # Malformed tokens are ignored rather than filtering everything out
-    response = _get(client, f"{url}?demographics=nonsense-token", non_staff_user_token)
+    response = _get(client, f"{url}?demographic_answers=nonsense-token", non_staff_user_token)
     assert len(response.json()["all_respondents"]) == 3
