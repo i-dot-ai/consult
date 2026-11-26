@@ -193,7 +193,7 @@ class TestResponseViewSet:
         response = client.get(
             url,
             query_params={
-                "demographics": individual_demographic.pk,
+                "demographic_answers": individual_demographic.pk,
                 "question_id": free_text_question.id,
             },
             headers={"Authorization": f"Bearer {staff_user_token}"},
