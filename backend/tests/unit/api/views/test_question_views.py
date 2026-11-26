@@ -129,7 +129,7 @@ class TestQuestionViewSet:
         # Filter to only individual respondents
         response = client.get(
             url,
-            query_params={"demographics": individual_demographic.pk},
+            query_params={"demographic_answers": individual_demographic.pk},
             headers={"Authorization": f"Bearer {staff_user_token}"},
         )
 
@@ -241,7 +241,7 @@ class TestQuestionViewSet:
 
         # Test 2: Filter by northern demographic - should show filtered counts
         response = client.get(
-            url + f"?demographics={northern_demographic.id}",
+            url + f"?demographic_answers={northern_demographic.id}",
             headers={"Authorization": f"Bearer {staff_user_token}"},
         )
 
@@ -254,7 +254,7 @@ class TestQuestionViewSet:
 
         # Test 3: Filter by southern demographic - should show filtered counts
         response = client.get(
-            url + f"?demographics={southern_demographic.id}",
+            url + f"?demographic_answers={southern_demographic.id}",
             headers={"Authorization": f"Bearer {staff_user_token}"},
         )
 
@@ -318,7 +318,7 @@ class TestQuestionViewSet:
 
         # Filter by northern - should show filtered counts
         response = client.get(
-            url + f"?demographics={northern_demographic.id}",
+            url + f"?demographic_answers={northern_demographic.id}",
             headers={"Authorization": f"Bearer {staff_user_token}"},
         )
         assert response.status_code == 200
@@ -327,7 +327,7 @@ class TestQuestionViewSet:
 
         # Filter by southern - should show filtered counts
         response = client.get(
-            url + f"?demographics={southern_demographic.id}",
+            url + f"?demographic_answers={southern_demographic.id}",
             headers={"Authorization": f"Bearer {staff_user_token}"},
         )
         assert response.status_code == 200

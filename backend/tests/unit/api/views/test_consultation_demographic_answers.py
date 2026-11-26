@@ -74,22 +74,6 @@ def test_demographic_answers_filter_ands_across_questions(client, staff_user_tok
     assert counts[(second_question.text, "No")] == 0
 
 
-def test_legacy_demographics_param_accepts_answer_ids(client, staff_user_token, closed_answers):
-    question = closed_answers.demographic_question
-
-    response = client.get(
-        _url(question.consultation),
-        query_params={
-            "question_id": closed_answers.open_question.id,
-            "demographics": f"{question.id}:South",
-        },
-        headers={"Authorization": f"Bearer {staff_user_token}"},
-    )
-
-    assert response.status_code == 200
-    assert _counts(response.json()) == {(question.text, "North"): 0, (question.text, "South"): 1}
-
-
 def test_demographic_answers_param_accepts_legacy_option_ids(
     client, staff_user_token, free_text_question
 ):

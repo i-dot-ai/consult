@@ -152,7 +152,7 @@ def test_get_filtered_responses_search_with_demographic_filter(
         {
             "searchValue": "climate",
             "searchMode": "keyword",
-            "demographics": str(northern_demographic.id),
+            "demographic_answers": [str(northern_demographic.id)],
         },
         consultation_id,
         question_id=free_text_question.id,
@@ -205,7 +205,7 @@ def test_demographics_filter_and_across_groups_or_within(free_text_question):
 
     # Single group filter (age: young OR old) — all 4
     results = get_filtered_responses(
-        {"demographics": f"{age_young.id},{age_old.id}"},
+        {"demographic_answers": [str(age_young.id), str(age_old.id)]},
         consultation_id,
         question_id=free_text_question.id,
     )
@@ -213,7 +213,7 @@ def test_demographics_filter_and_across_groups_or_within(free_text_question):
 
     # Single group filter (region: north) — 2
     results = get_filtered_responses(
-        {"demographics": str(region_north.id)},
+        {"demographic_answers": [str(region_north.id)]},
         consultation_id,
         question_id=free_text_question.id,
     )
@@ -221,7 +221,7 @@ def test_demographics_filter_and_across_groups_or_within(free_text_question):
 
     # Cross-group AND: age=old AND region=north — only R2
     results = get_filtered_responses(
-        {"demographics": f"{age_old.id},{region_north.id}"},
+        {"demographic_answers": [str(age_old.id), str(region_north.id)]},
         consultation_id,
         question_id=free_text_question.id,
     )
@@ -229,7 +229,7 @@ def test_demographics_filter_and_across_groups_or_within(free_text_question):
 
     # Cross-group AND with OR within: (age=young OR old) AND region=south — R3 + R4
     results = get_filtered_responses(
-        {"demographics": f"{age_young.id},{age_old.id},{region_south.id}"},
+        {"demographic_answers": [str(age_young.id), str(age_old.id), str(region_south.id)]},
         consultation_id,
         question_id=free_text_question.id,
     )
