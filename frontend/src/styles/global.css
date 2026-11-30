@@ -2,11 +2,22 @@
 
 @theme {
   --color-primary: var(--color-primary);
+
+  --color-primary-dark-10: var(--color-primary-dark-10);
   --color-primary-dark-25: var(--color-primary-dark-25);
+  --color-primary-dark-40: var(--color-primary-dark-40);
   --color-primary-dark-50: var(--color-primary-dark-50);
+  --color-primary-dark-60: var(--color-primary-dark-60);
+  --color-primary-dark-75: var(--color-primary-dark-75);
+
+  --color-primary-light-10: var(--color-primary-light-10);
   --color-primary-light-25: var(--color-primary-light-25);
+  --color-primary-light-40: var(--color-primary-light-40);
   --color-primary-light-50: var(--color-primary-light-50);
+  --color-primary-light-60: var(--color-primary-light-60);
+  --color-primary-light-70: var(--color-primary-light-70);
   --color-primary-light-80: var(--color-primary-light-80);
+  --color-primary-light-90: var(--color-primary-light-90);
   --color-primary-light-95: var(--color-primary-light-95);
 
   --color-success: var(--color-success);
