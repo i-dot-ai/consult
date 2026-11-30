@@ -2,10 +2,16 @@ name: deploy-main
 
 # Auto-deploy pipeline for merges to main.
 #
+# TEMPORARY: Automatic production deployment is disabled. The prod-infra and
+# prod-app jobs below are commented out, so pushes to main currently deploy
+# only to preprod. Production can still be deployed through the release
+# workflows' GitHub Release and manual workflow_dispatch triggers.
+#
 # On every push to main:
 #   1. Run the full CI suite (backend, frontend, E2E) as a gate.
 #   2. Deploy to preprod (infra first, then app).
-#   3. Only if preprod deploys succeed, deploy to prod (infra first, then app).
+#   3. Once the temporary change above is reverted, deploy to prod only if
+#      preprod succeeds (infra first, then app).
 #
 # Each deploy reuses release-infra / release-app via workflow_call, passing the
 # target environment explicitly. Infra is deployed before app in each
