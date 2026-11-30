@@ -65,6 +65,7 @@
       "min-h-(--textarea-min-height)",
       "mt-1",
       "p-1",
+      "bg-white",
       "border",
       errorMessage ? "border-error" : "border-text-light-50",
       "rounded-xs",
