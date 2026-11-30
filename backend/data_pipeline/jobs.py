@@ -41,8 +41,16 @@ def complete_find_themes(
     model_name: str | None = None,
 ) -> None:
     """Import discovered themes and start mapping without enqueueing another worker job."""
-    import_candidate_themes_from_s3(consultation_code, run_date)
     consultation = Consultation.objects.get(code=consultation_code)
+    if consultation.stage != Consultation.Stage.FINDING_THEMES:
+        logger.warning(
+            "Consultation {consultation_code} not in FINDING_THEMES; skipping find-themes completion",
+            consultation_code=consultation_code,
+            stage=consultation.stage,
+        )
+        return
+
+    import_candidate_themes_from_s3(consultation_code, run_date)
     export_candidate_themes_to_s3(consultation)
 
     resolved_user_id = int(user_id) if user_id is not None else consultation.created_by_id

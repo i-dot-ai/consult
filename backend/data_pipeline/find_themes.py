@@ -264,8 +264,8 @@ async def process_consultation(
 
     Closed and multiple-choice questions are skipped. Each successful question is
     written beneath the run-specific output directory and receives a quality
-    notification. Processing continues after a question failure, then raises once all
-    questions have been attempted so callers do not upload an incomplete run.
+    notification. Processing continues after a question failure, and successful
+    outputs remain available for upload after all questions have been attempted.
 
     Args:
         consultation_directory: Local root of the downloaded consultation data.
@@ -275,9 +275,6 @@ async def process_consultation(
 
     Returns:
         The local run-specific directory containing per-question output files.
-
-    Raises:
-        RuntimeError: If theme discovery fails for one or more questions.
     """
     llm = OpenAILLM(
         model=model_name,
@@ -336,7 +333,10 @@ async def process_consultation(
                 skipped_questions.append(question_path.name)
 
     if skipped_questions:
-        raise RuntimeError(f"Failed to find themes for questions: {', '.join(skipped_questions)}")
+        logger.warning(
+            "Skipped questions: {skipped_questions}",
+            skipped_questions=skipped_questions,
+        )
     return output_directory
 
 
