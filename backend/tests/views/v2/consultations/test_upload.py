@@ -177,7 +177,7 @@ def test_v2_upload_rejects_file_over_size_limit(client, consultation, non_staff_
         )
 
     assert response.status_code == 400
-    assert response.json()["file"] == ["File must not exceed 200 MiB."]
+    assert response.json()["file"] == ["File must not exceed 500 MiB."]
     assert not FileUpload.objects.exists()
 
 
