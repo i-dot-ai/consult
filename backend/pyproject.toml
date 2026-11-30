@@ -19,7 +19,7 @@ dependencies = [
   "drf-orjson-renderer>=1.8.0",
   "drf-spectacular==0.30.0",
   "factory_boy>=3.3.3",
-  "gunicorn>=26.2.0",
+  "gunicorn>=27.0.1",
   "i-dot-ai-utilities[auth,otel-django]>=0.7.1rc2,<0.8",
   "openai>=3.51.0",
   "openpyxl>=3.1.5",
