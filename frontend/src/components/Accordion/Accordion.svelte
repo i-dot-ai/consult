@@ -72,7 +72,9 @@
       {#if Icon}
         <div class={clsx(["self-start", "shrink-0", "my-2.5", "mx-1"])}>
           <MaterialIcon
-            color={variant === "warning" ? "fill-warning" : "fill-surface-dark-25"}
+            color={variant === "warning"
+              ? "fill-warning"
+              : "fill-surface-dark-25"}
             size="1.2rem"
           >
             <Icon />
@@ -127,7 +129,8 @@
     class={clsx([
       variant === "light" && "bg-white border-surface-light-50 p-4",
       variant === "gray" && "bg-surface-light-95 border-surface-light-50 p-4",
-      variant === "gray-white" && "bg-surface-light-95 border-surface-light-50 p-4",
+      variant === "gray-white" &&
+        "bg-surface-light-95 border-surface-light-50 p-4",
       variant === "warning" &&
         "bg-warning-light-95 border-warning-light-50 p-4",
       variant === "ghost" && "bg-transparent border-transparent p-0 pt-2",

@@ -32,7 +32,9 @@
 <div class="mb-5">
   {#if legend}
     <fieldset class="m-0 border-0 p-0">
-      <legend class="mb-4 text-lg leading-tight text-surface-dark-50 md:text-2xl">
+      <legend
+        class="mb-4 text-lg leading-tight text-surface-dark-50 md:text-2xl"
+      >
         <h2 class="leading-inherit m-0 text-inherit">
           {legend}
         </h2>
@@ -70,7 +72,9 @@
       </div>
     </fieldset>
   {:else}
-    <div class="text-base leading-5 text-surface-dark-50 md:text-lg md:leading-6">
+    <div
+      class="text-base leading-5 text-surface-dark-50 md:text-lg md:leading-6"
+    >
       {#each items as item (item.value)}
         <div class="mb-2.5 flex items-start gap-3 last:mb-0">
           <input

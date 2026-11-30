@@ -467,7 +467,9 @@
                         toggleSelected(answer.text, checked)}
                     />
                   </td>
-                  <td class="py-2 pr-2 align-middle text-md text-surface-dark-50">
+                  <td
+                    class="py-2 pr-2 align-middle text-md text-surface-dark-50"
+                  >
                     {#if renaming === answer.text}
                       <div class="flex flex-wrap items-center gap-2">
                         <div class="rename-name max-w-xs flex-1">
@@ -540,7 +542,9 @@
           </table>
         </div>
 
-        <p class="mt-4 text-xs text-surface">How it will look on your dashboard</p>
+        <p class="mt-4 text-xs text-surface">
+          How it will look on your dashboard
+        </p>
         <div class="mt-1 rounded-lg bg-surface-light-95 px-4 py-3">
           <p class="mb-1.5 text-sm font-medium text-surface-dark-50">
             {question.short_name || "Not named yet"}

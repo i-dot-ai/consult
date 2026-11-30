@@ -171,7 +171,9 @@
 
   {#if !questionsQuery.query.isPending && !questionsQuery.query.isError}
     <div class="border-t border-surface-light-80">
-      <div class="grid grid-cols-[3rem_4rem_1fr] px-7 py-2 text-sm text-surface">
+      <div
+        class="grid grid-cols-[3rem_4rem_1fr] px-7 py-2 text-sm text-surface"
+      >
         <span></span>
         <span>No.</span>
         <span>Question</span>

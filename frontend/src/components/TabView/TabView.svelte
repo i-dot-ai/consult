@@ -162,7 +162,9 @@
                 "transition-colors",
                 "duration-300",
                 "cursor-pointer",
-                $writableValue === tab.id ? "bg-primary" : "bg-surface-light-50",
+                $writableValue === tab.id
+                  ? "bg-primary"
+                  : "bg-surface-light-50",
                 "hover:bg-primary-light-50",
               ])}
               aria-label={tab.title}

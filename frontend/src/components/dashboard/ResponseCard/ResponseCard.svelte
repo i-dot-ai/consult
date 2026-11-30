@@ -169,7 +169,8 @@
           title="Respondent ID"
           class={clsx([
             "whitespace-nowrap",
-            skeleton && "blink select-none bg-surface-light-95 text-surface-light-95",
+            skeleton &&
+              "blink select-none bg-surface-light-95 text-surface-light-95",
           ])}
         >
           {#if skeleton}

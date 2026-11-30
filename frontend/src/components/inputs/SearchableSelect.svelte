@@ -177,7 +177,9 @@
           data-testid="searchable-select-option"
         >
           {#if selectedValues.includes(option.value)}
-            <div class="check absolute left-2 top-1/2 z-10 text-surface-dark-50">
+            <div
+              class="check absolute left-2 top-1/2 z-10 text-surface-dark-50"
+            >
               <MaterialIcon color="fill-surface-dark-25">
                 <Check />
               </MaterialIcon>

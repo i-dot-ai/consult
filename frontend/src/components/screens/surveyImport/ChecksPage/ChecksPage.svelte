@@ -132,7 +132,9 @@
   <table class="text-sm">
     <thead>
       <tr class="border-b border-surface-light-50">
-        <th class="pb-1 pr-8 text-left font-normal text-surface">Exported from</th>
+        <th class="pb-1 pr-8 text-left font-normal text-surface"
+          >Exported from</th
+        >
         <th class="pb-1 pr-8 text-left font-normal text-surface">Questions</th>
         <th class="pb-1 text-left font-normal text-surface">Responses start</th>
       </tr>

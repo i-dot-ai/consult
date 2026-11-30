@@ -61,9 +61,7 @@
 
         {#snippet content()}
           <div class={clsx(["text-sm"])}>
-            <strong class={clsx(["text-warning"])}>
-              Why this matters:
-            </strong>
+            <strong class={clsx(["text-warning"])}> Why this matters: </strong>
 
             <ul class="list-disc pl-8 text-surface-dark-25 marker:text-warning">
               <li>
