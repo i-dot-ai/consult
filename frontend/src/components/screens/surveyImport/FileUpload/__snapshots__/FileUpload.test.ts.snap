@@ -109,7 +109,7 @@ exports[`FileUpload > matches snapshot 1`] = `
         <small
           class="text-neutral-500 text-xs"
         >
-          .xlsx or .csv, up to 200MB
+          .xlsx or .csv, up to 500MB
         </small>
         <!---->
          
