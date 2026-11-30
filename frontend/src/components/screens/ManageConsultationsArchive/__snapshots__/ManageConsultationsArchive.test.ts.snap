@@ -202,7 +202,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
                 >
                   <svg
                     aria-hidden="true"
-                    class="fill-text-light-950"
+                    class="fill-text"
                     height="1rem"
                     viewBox="0 -960 960 960"
                     width="1rem"
@@ -254,7 +254,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
                   >
                     <svg
                       aria-hidden="true"
-                      class="fill-text-light-950"
+                      class="fill-text"
                       height="1rem"
                       viewBox="0 -960 960 960"
                       width="1rem"

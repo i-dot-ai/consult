@@ -192,7 +192,7 @@ exports[`DataTable > should match snapshot 1`] = `
                   >
                     <svg
                       aria-hidden="true"
-                      class="fill-text-light-950"
+                      class="fill-text"
                       height="1rem"
                       viewBox="0 -960 960 960"
                       width="1rem"
@@ -243,7 +243,7 @@ exports[`DataTable > should match snapshot 1`] = `
                 >
                   <svg
                     aria-hidden="true"
-                    class="fill-text-light-950"
+                    class="fill-text"
                     height="1rem"
                     viewBox="0 -960 960 960"
                     width="1rem"
