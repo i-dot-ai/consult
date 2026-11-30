@@ -195,8 +195,8 @@
       tagVariant: getDataSetupTagVariant(
         consultationData?.survey_import_status,
       ),
-      // do not use the list here as a link to allow viewing of all responses
-      // may be added back in in future.
+      // not using the common list here: a link to allow viewing of all responses
+      // may be added back into that list in future.
       adminLinks: [MANAGE_PEOPLE_LINK],
       ownerLinks: [MANAGE_PEOPLE_LINK],
       userLinks: [WHO_CAN_SEE_LINK],
