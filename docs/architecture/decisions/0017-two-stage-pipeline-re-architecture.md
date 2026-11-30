@@ -4,7 +4,7 @@ Date: 2026-11-25
 
 ## Status
 
-In Review
+Accepted
 
 Partially supersedes [0003](0003-define-structure-for-consultation-data-to-be-imported.md): its S3 data contract
 no longer applies to pipeline inputs and outputs once stage 1 is complete (see negative consequence 5).
