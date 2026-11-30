@@ -100,13 +100,24 @@
 }
 
 :root {
-  --color-primary: oklch(0.5002 0.1853 259.01);
-  --color-primary-dark-25: oklch(0.3996 0.1556 259.09);
-  --color-primary-dark-50: oklch(0.3007 0.1207 261.09);
-  --color-primary-light-25: oklch(0.6505 0.1564 258.71);
-  --color-primary-light-50: oklch(0.7992 0.1016 259.11);
-  --color-primary-light-80: oklch(0.9146 0.0412 259.65);
-  --color-primary-light-95: oklch(0.9712 0.0136 258.34);
+  --color-primary: oklch(0.500 0.185 259.0);
+
+  --color-primary-dark-10: oklch(0.460 0.175 259.0);
+  --color-primary-dark-25: oklch(0.400 0.156 259.1);
+  --color-primary-dark-40: oklch(0.349 0.138 260.0);
+  --color-primary-dark-50: oklch(0.301 0.121 261.1);
+  --color-primary-dark-60: oklch(0.259 0.104 260.8);
+  --color-primary-dark-75: oklch(0.199 0.080 262.0);
+
+  --color-primary-light-10: oklch(0.560 0.175 259.0);
+  --color-primary-light-25: oklch(0.650 0.156 258.7);
+  --color-primary-light-40: oklch(0.744 0.126 259.0);
+  --color-primary-light-50: oklch(0.799 0.102 259.1);
+  --color-primary-light-60: oklch(0.840 0.080 259.6);
+  --color-primary-light-70: oklch(0.876 0.061 258.4);
+  --color-primary-light-80: oklch(0.915 0.041 259.6);
+  --color-primary-light-90: oklch(0.946 0.025 257.6);
+  --color-primary-light-95: oklch(0.971 0.014 258.3);
 
   --color-success: oklch(0.501421 0.117179 158.0555);
   --color-success-dark-25: oklch(0.399296 0.092681 158.4504);
