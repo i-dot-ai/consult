@@ -414,3 +414,23 @@ def embedded_responses():
         "search_mode": data["search_mode"],
     }
     Consultation.objects.filter(id=question.consultation.id).delete()
+
+
+@pytest.fixture
+def legacy_consultation():
+    """A v1-shaped consultation: a closed question with options selected through
+    chosen_options and no typed questions, as the pre-v2 pipeline left them."""
+    consultation = ConsultationFactory(is_v1=True)
+    question = QuestionFactory(
+        consultation=consultation, number=1, has_free_text=False, has_multiple_choice=True
+    )
+    red = MultiChoiceAnswerFactory(question=question, text="Red")
+    blue = MultiChoiceAnswerFactory(question=question, text="Blue")
+    for options in ([red, blue], [red]):
+        response = ResponseFactory(
+            question=question,
+            respondent=RespondentFactory(consultation=consultation),
+            free_text=None,
+        )
+        response.chosen_options.add(*options)
+    return consultation
