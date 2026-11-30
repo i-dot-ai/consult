@@ -263,7 +263,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
               </label>
                
               <input
-                class="h-9 w-full p-1 border border-text-light-50 rounded-xs focus:outline-2 focus:outline-warning-light-50 svelte-1auzwdn"
+                class="h-9 w-full p-1 bg-white border border-text-light-50 rounded-xs focus:outline-2 focus:outline-warning-light-50 svelte-1auzwdn"
                 id="short-name-q2-uuid"
                 placeholder="A few words"
                 type="text"

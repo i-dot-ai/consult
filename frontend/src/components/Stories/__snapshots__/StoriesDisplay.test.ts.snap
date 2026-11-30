@@ -25,7 +25,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             </label>
              
             <input
-              class="h-9 w-full p-1 border border-text-light-50 rounded-xs focus:outline-2 focus:outline-warning-light-50 pl-8 pr-4 svelte-1auzwdn"
+              class="h-9 w-full p-1 bg-white border border-text-light-50 rounded-xs focus:outline-2 focus:outline-warning-light-50 pl-8 pr-4 svelte-1auzwdn"
               id="story-search"
               placeholder="Search stories"
               type="text"
