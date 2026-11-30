@@ -97,7 +97,7 @@ module "backend" {
   entrypoint = ["./start.sh"]
 
   memory = 8192
-  cpu    = 2048
+  cpu    = 4192
 }
 
 module "frontend" {
@@ -143,7 +143,7 @@ module "frontend" {
   ]
 
   container_port = local.frontend_port
-  cpu            = 512
+  cpu            = 1024
   memory         = 2048
 
   health_check = {
