@@ -349,18 +349,18 @@
                   <span aria-hidden="true" class="text-text">
                     {#if sort?.key === column.key && sort.direction === "asc"}
                       <div class="rotate-90">
-                        <MaterialIcon color="fill-text-light-950">
+                        <MaterialIcon color="fill-text">
                           <ArrowForward />
                         </MaterialIcon>
                       </div>
                     {:else if sort?.key === column.key && sort.direction === "desc"}
                       <div class="-rotate-90">
-                        <MaterialIcon color="fill-text-light-950">
+                        <MaterialIcon color="fill-text">
                           <ArrowForward />
                         </MaterialIcon>
                       </div>
                     {:else}
-                      <MaterialIcon color="fill-text-light-950">
+                      <MaterialIcon color="fill-text">
                         <SwapVert />
                       </MaterialIcon>
                     {/if}
@@ -383,7 +383,7 @@
               "py-12",
               "text-center",
               "text-sm",
-              "text-text-light-950",
+              "text-text",
             ])}
           >
             {@render content()}
