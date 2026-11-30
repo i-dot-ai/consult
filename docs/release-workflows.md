@@ -2,6 +2,8 @@
 
 There are two release workflows: `release-app` and `release-infra`. They are independent: application and infrastructure can be deployed separately. On merges to `main` they are orchestrated by `deploy-main` (see [Auto-deploy on merge to main](#auto-deploy-on-merge-to-main)).
 
+> **Temporary production deployment change:** Automatic production deployment from `deploy-main` is disabled while the `prod-infra` and `prod-app` jobs in `.github/workflows/deploy-main.yml` are commented out. Merges to `main` currently deploy only to preprod after CI passes. Production deployment through a published GitHub Release or manual `workflow_dispatch` remains available. Remove this note when those jobs are restored.
+
 ## Triggers
 
 | Event | Environment | Notes |
@@ -128,6 +130,8 @@ Manual (`workflow_dispatch`) deployment to preprod is available as a fallback bu
 Because every merge to `main` auto-deploys to prod, rolling back means getting `main` back to a known-good state and letting the pipeline redeploy it. The per-service SHA filtering means only the services that actually changed are rebuilt and rolled back.
 
 ### Preferred: revert the offending change
+
+> **Temporary:** While automatic prod deployment is paused, reverting `main` redeploys preprod only; publish a GitHub Release to redeploy the reverted version to prod.
 
 Revert the bad commit on `main` and let it flow through the normal pipeline:
 
