@@ -4,6 +4,8 @@ from typing import Literal
 import boto3
 from django.conf import settings
 
+from hosting_environment import HostingEnvironment
+
 logger = settings.LOGGER
 
 
@@ -16,8 +18,12 @@ def publish_find_themes_event(
     job_id: str | None,
     context_id: str,
 ) -> None:
-    """Publish worker lifecycle events consumed by the existing Slack notifier Lambda."""
-    if settings.ENVIRONMENT.upper() in {"LOCAL", "TEST"}:
+    """Publish worker lifecycle events consumed by the existing Slack notifier Lambda.
+
+    This is a temporary compatibility bridge and can be removed once the find-themes
+    worker handles Slack notifications directly.
+    """
+    if not HostingEnvironment.is_deployed():
         return
     detail = {
         "job_type": "FIND_THEMES",

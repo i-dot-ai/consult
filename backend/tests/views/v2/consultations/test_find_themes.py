@@ -18,7 +18,7 @@ def test_v2_find_themes_assigns_code_and_enqueues_job(client, consultation, non_
     consultation.save(update_fields=["code"])
     QuestionFactory(consultation=consultation, number=1, type="open")
 
-    with patch("consultations.api_v2.views.consultation.start_find_themes.delay") as delay:
+    with patch("consultations.api_v2.views.consultation.process_find_themes.delay") as delay:
         response = client.post(
             find_themes_url(consultation),
             headers={"Authorization": f"Bearer {non_staff_user_token}"},
@@ -38,7 +38,7 @@ def test_v2_find_themes_reuses_an_existing_code(client, consultation, non_staff_
 
     with (
         patch("consultations.api_v2.views.consultation.assign_consultation_code") as assign,
-        patch("consultations.api_v2.views.consultation.start_find_themes.delay") as delay,
+        patch("consultations.api_v2.views.consultation.process_find_themes.delay") as delay,
     ):
         assign.return_value = consultation.code
         response = client.post(
@@ -58,7 +58,7 @@ def test_v2_find_themes_rolls_stage_back_when_enqueue_fails(
     QuestionFactory(consultation=consultation, number=1, type="open")
 
     with patch(
-        "consultations.api_v2.views.consultation.start_find_themes.delay",
+        "consultations.api_v2.views.consultation.process_find_themes.delay",
         side_effect=RuntimeError("enqueue failed"),
     ) as delay:
         response = client.post(
@@ -78,7 +78,7 @@ def test_v2_find_themes_does_not_mask_drf_permission_errors_as_500(client, non_s
     before the action runs - that 403 must survive, as must any Http404 or
     APIException raised inside the action body (no 500 masking)."""
 
-    with patch("consultations.api_v2.views.consultation.start_find_themes.delay") as delay:
+    with patch("consultations.api_v2.views.consultation.process_find_themes.delay") as delay:
         response = client.post(
             reverse(
                 "consultation-v2-find-themes",
@@ -100,7 +100,7 @@ def test_v2_find_themes_lets_api_exceptions_surface(client, consultation, non_st
             "consultations.api_v2.views.consultation.sync_has_free_text_with_type",
             side_effect=serializers.ValidationError("bad consultation data"),
         ),
-        patch("consultations.api_v2.views.consultation.start_find_themes.delay") as delay,
+        patch("consultations.api_v2.views.consultation.process_find_themes.delay") as delay,
     ):
         response = client.post(
             find_themes_url(consultation),
@@ -123,7 +123,7 @@ def test_v2_find_themes_syncs_flags_before_the_guard(client, consultation, non_s
 
     with (
         patch("consultations.api_v2.views.consultation.assign_consultation_code") as assign,
-        patch("consultations.api_v2.views.consultation.start_find_themes.delay") as delay,
+        patch("consultations.api_v2.views.consultation.process_find_themes.delay") as delay,
     ):
         response = client.post(
             find_themes_url(consultation),
@@ -145,7 +145,7 @@ def test_v2_find_themes_passes_the_guard_after_syncing(client, consultation, non
 
     with (
         patch("consultations.api_v2.views.consultation.assign_consultation_code") as assign,
-        patch("consultations.api_v2.views.consultation.start_find_themes.delay") as delay,
+        patch("consultations.api_v2.views.consultation.process_find_themes.delay") as delay,
     ):
         assign.return_value = consultation.code
         response = client.post(
@@ -168,7 +168,7 @@ def test_v2_find_themes_rejects_consultations_not_in_setup_stage(
 
     with (
         patch("consultations.api_v2.views.consultation.assign_consultation_code") as assign,
-        patch("consultations.api_v2.views.consultation.start_find_themes.delay") as delay,
+        patch("consultations.api_v2.views.consultation.process_find_themes.delay") as delay,
     ):
         response = client.post(
             find_themes_url(consultation),
