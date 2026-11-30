@@ -169,7 +169,7 @@ exports[`ConsultationList > should match snapshot after loading 1`] = `
                   >
                     <svg
                       aria-hidden="true"
-                      class="fill-text-light-950"
+                      class="fill-text"
                       height="1rem"
                       viewBox="0 -960 960 960"
                       width="1rem"
@@ -218,7 +218,7 @@ exports[`ConsultationList > should match snapshot after loading 1`] = `
                   >
                     <svg
                       aria-hidden="true"
-                      class="fill-text-light-950"
+                      class="fill-text"
                       height="1rem"
                       viewBox="0 -960 960 960"
                       width="1rem"
@@ -278,7 +278,7 @@ exports[`ConsultationList > should match snapshot after loading 1`] = `
                   >
                     <svg
                       aria-hidden="true"
-                      class="fill-text-light-950"
+                      class="fill-text"
                       height="1rem"
                       viewBox="0 -960 960 960"
                       width="1rem"
@@ -327,7 +327,7 @@ exports[`ConsultationList > should match snapshot after loading 1`] = `
                   >
                     <svg
                       aria-hidden="true"
-                      class="fill-text-light-950"
+                      class="fill-text"
                       height="1rem"
                       viewBox="0 -960 960 960"
                       width="1rem"
@@ -1111,7 +1111,7 @@ exports[`ConsultationList > should match snapshot initially 1`] = `
                   >
                     <svg
                       aria-hidden="true"
-                      class="fill-text-light-950"
+                      class="fill-text"
                       height="1rem"
                       viewBox="0 -960 960 960"
                       width="1rem"
@@ -1160,7 +1160,7 @@ exports[`ConsultationList > should match snapshot initially 1`] = `
                   >
                     <svg
                       aria-hidden="true"
-                      class="fill-text-light-950"
+                      class="fill-text"
                       height="1rem"
                       viewBox="0 -960 960 960"
                       width="1rem"
@@ -1220,7 +1220,7 @@ exports[`ConsultationList > should match snapshot initially 1`] = `
                   >
                     <svg
                       aria-hidden="true"
-                      class="fill-text-light-950"
+                      class="fill-text"
                       height="1rem"
                       viewBox="0 -960 960 960"
                       width="1rem"
@@ -1269,7 +1269,7 @@ exports[`ConsultationList > should match snapshot initially 1`] = `
                   >
                     <svg
                       aria-hidden="true"
-                      class="fill-text-light-950"
+                      class="fill-text"
                       height="1rem"
                       viewBox="0 -960 960 960"
                       width="1rem"
@@ -1321,7 +1321,7 @@ exports[`ConsultationList > should match snapshot initially 1`] = `
           >
             <tr>
               <td
-                class="px-4 py-12 text-center text-sm text-text-light-950"
+                class="px-4 py-12 text-center text-sm text-text"
                 colspan="7"
               >
                 <div
