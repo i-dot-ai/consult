@@ -47,7 +47,7 @@
 
   let fileUploadedForValidation = $derived(deepValidation.query.data);
 
-  const MB_200 = 209715200;
+  const MB_500 = 524288000;
 
   let fileChosen: null | File = $state(null);
   let showDeepValidationError = $state(false);
@@ -90,10 +90,10 @@
         <FileInput
           id="file-upload"
           title="Drop your file here"
-          subtitle=".xlsx or .csv, up to 200MB"
+          subtitle=".xlsx or .csv, up to 500MB"
           accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
           multiple={false}
-          maxSize={MB_200}
+          maxSize={MB_500}
           confirmHint="Checking sends the file to Consult. Nothing is added to the consultation yet."
           confirmButtonText="Check the file"
           onConfirm={async (files: File[]) => {
