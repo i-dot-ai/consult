@@ -131,6 +131,8 @@ Because every merge to `main` auto-deploys to prod, rolling back means getting `
 
 ### Preferred: revert the offending change
 
+> **Temporary:** While automatic prod deployment is paused, reverting `main` redeploys preprod only; publish a GitHub Release to redeploy the reverted version to prod.
+
 Revert the bad commit on `main` and let it flow through the normal pipeline:
 
 1. Open a revert PR (`git revert <sha>`, or the "Revert" button on the merged PR).
