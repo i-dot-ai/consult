@@ -2,8 +2,8 @@ from typing import ClassVar
 
 from django.conf import settings
 from django.contrib import admin, messages
+from django.contrib.admin import helpers
 from django.http import HttpResponseRedirect
-from django.shortcuts import get_object_or_404
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
 from simple_history.admin import SimpleHistoryAdmin
@@ -24,7 +24,7 @@ from consultations.models import (
 from consultations.services.clone import clone_consultation_job
 from consultations.services.migrate_v1_to_v2 import (
     audit_consultation,
-    migrate_v1_consultation_job,
+    migrate_v1_consultations_job,
 )
 from data_pipeline.jobs import (
     import_candidate_themes,
@@ -115,18 +115,61 @@ def create_cloned_consultation(modeladmin, request, queryset):
         messages.error(request, f"Failed to start clone job: {e}")
 
 
-@admin.action(description="Migrate consultation from V1 to V2 schema")
-def migrate_v1_consultation(modeladmin, request, queryset):
-    if queryset.count() != 1:
-        messages.error(request, "Please select exactly one consultation to migrate")
-        return
+@admin.action(description="Migrate selected consultations from V1 to V2 schema")
+def migrate_v1_consultations(modeladmin, request, queryset):
+    """Confirm, then migrate the selected consultations in one background job.
 
-    consultation = queryset.first()
-    return HttpResponseRedirect(
-        reverse(
-            "admin:consultations_consultation_migrate_v1_confirm",
-            args=[consultation.id],
-        )
+    Like the admin's delete action: the first POST renders the confirmation, the second,
+    carrying ``post=yes``, enqueues the job. Already migrated consultations are listed
+    and left alone.
+    """
+    consultations = list(queryset.order_by("created_at"))
+    # A consultation with a survey provider is v2 already; the service would only mark it
+    to_migrate = [
+        consultation
+        for consultation in consultations
+        if consultation.migrated_at is None and consultation.data_source is None
+    ]
+
+    if request.POST.get("post") == "yes":
+        if not to_migrate:
+            messages.info(request, "Every selected consultation has already been migrated.")
+            return None
+        try:
+            migrate_v1_consultations_job.delay([consultation.id for consultation in to_migrate])
+            messages.success(
+                request,
+                f"Migrating {len(to_migrate)} consultation(s) to the V2 schema in the "
+                "background. Monitor progress in /django-rq.",
+            )
+        except Exception as error:
+            logger.exception("Error starting V1 to V2 migration job")
+            messages.error(request, f"Failed to start migration job: {error}")
+        return None
+
+    context = {
+        **modeladmin.admin_site.each_context(request),
+        "title": "Confirm v1 to v2 migration",
+        "consultations": [
+            {
+                "consultation": consultation,
+                "already_migrated": consultation.migrated_at is not None,
+                "has_provider": consultation.data_source is not None,
+                "counts": [
+                    (_MIGRATION_AUDIT_LABELS[key], value)
+                    for key, value in audit_consultation(consultation).items()
+                ]
+                if consultation.migrated_at is None and consultation.data_source is None
+                else [],
+            }
+            for consultation in consultations
+        ],
+        "to_migrate": len(to_migrate),
+        "action_checkbox_name": helpers.ACTION_CHECKBOX_NAME,
+        "opts": modeladmin.model._meta,
+    }
+    return TemplateResponse(
+        request, "admin/consultations/consultation/migrate_v1_confirm.html", context
     )
 
 
@@ -151,69 +194,8 @@ class ConsultationAdmin(admin.ModelAdmin):
         create_large_dummy_consultation,
         import_candidate_themes_from_s3_job,
         create_cloned_consultation,
-        migrate_v1_consultation,
+        migrate_v1_consultations,
     ]
-
-    def get_urls(self):
-        urls = super().get_urls()
-        custom_urls = [
-            path(
-                "<uuid:consultation_id>/migrate-v1-confirm/",
-                self.admin_site.admin_view(self.migrate_v1_confirm_view),
-                name="consultations_consultation_migrate_v1_confirm",
-            ),
-        ]
-        return custom_urls + urls
-
-    def migrate_v1_confirm_view(self, request, consultation_id):
-        """Intermediate confirmation page for the migration admin action.
-
-        Shows the dry-run audit (what would change and in which direction the
-        classification would go) before the background job is actually
-        queued, so the django admin flow needs no CLI flags.
-        """
-        consultation = get_object_or_404(Consultation, pk=consultation_id)
-
-        if request.method == "POST":
-            try:
-                migrate_v1_consultation_job.delay(consultation.id)
-                messages.success(
-                    request,
-                    f"Migrating '{consultation.title}' to the V2 schema in the background. "
-                    "Monitor progress in /django-rq.",
-                )
-            except Exception as e:
-                logger.exception(
-                    "Error starting V1 to V2 migration job for consultation {consultation_id}",
-                    consultation_id=consultation.id,
-                )
-                messages.error(request, f"Failed to start migration job: {e}")
-            return HttpResponseRedirect(
-                reverse("admin:consultations_consultation_changelist")
-            )
-
-        already_migrated = consultation.migrated_at is not None
-        has_provider = consultation.data_source is not None
-        counts = (
-            [
-                (_MIGRATION_AUDIT_LABELS[key], value)
-                for key, value in audit_consultation(consultation).items()
-            ]
-            if not already_migrated and not has_provider
-            else []
-        )
-        context = {
-            **self.admin_site.each_context(request),
-            "title": f"Confirm v1 to v2 migration: {consultation.title}",
-            "consultation": consultation,
-            "counts": counts,
-            "already_migrated": already_migrated,
-            "has_provider": has_provider,
-            "opts": self.model._meta,
-        }
-        return TemplateResponse(
-            request, "admin/consultations/consultation/migrate_v1_confirm.html", context
-        )
 
 
 class MultiChoiceAnswerInline(admin.StackedInline):

@@ -8,7 +8,7 @@
     /* Match the delete-confirmation button pair: the generic admin rule
        compacts `a.button` to 4px/5px padding, so the cancel link needs the
        same treatment its delete-confirmation counterpart gets. */
-    .confirm-v2-migration form .cancel-link {
+    .confirm-v2-migration .cancel-link {
         display: inline-block;
         vertical-align: middle;
         height: 0.9375rem;
@@ -17,16 +17,21 @@
         padding: 10px 15px;
         color: var(--button-fg);
         background: var(--button-bg);
-        margin: 0 0 0 10px;
+        margin: 0;
     }
-    .confirm-v2-migration form .cancel-link:active,
-    .confirm-v2-migration form .cancel-link:focus,
-    .confirm-v2-migration form .cancel-link:hover {
+    .confirm-v2-migration .cancel-link:active,
+    .confirm-v2-migration .cancel-link:focus,
+    .confirm-v2-migration .cancel-link:hover {
         background: var(--button-hover-bg);
     }
-    /* a small gap between the content above and the button row */
-    .confirm-v2-migration form .migration-actions {
+    .confirm-v2-migration .migration-actions {
         margin-top: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .confirm-v2-migration .migration-consultation {
+        margin-bottom: 25px;
     }
 </style>
 {% endblock %}
@@ -40,56 +45,70 @@
 {% endblock %}
 
 {% block content %}
+{% if to_migrate %}
 <p>
-  Consultation:
-  <a href="{% url 'admin:consultations_consultation_change' consultation.pk %}">
-    {{ consultation.title }}
-  </a>
-  {% if consultation.code %}(<span>{{ consultation.code }}</span>){% endif %}
-</p>
-
-{% if already_migrated %}
-<div class="messagelist">
-  <div class="info">
-    This consultation was already migrated at {{ consultation.migrated_at }}. Running the
-    migration again does nothing.
-  </div>
-</div>
-{% elif has_provider %}
-<p>
-  This consultation already has a survey provider set
-  (<strong>{{ consultation.get_data_source_display }}</strong>). Running the migration will mark
-  it as a v2 consultation and skip conversion.
+  {{ to_migrate }} of {{ consultations|length }} selected consultation{{ consultations|length|pluralize }}
+  will be migrated, one after another in a single background job. Each migration is one
+  atomic transaction: a failed consultation rolls back on its own, the rest carry on, and the
+  job can be re-run at any time.
 </p>
 {% else %}
-<p>
-  No survey provider is set, so this consultation will be marked as a v1 consultation and
-  migrated. Everything below happens in one atomic transaction: a failed run rolls back
-  completely and can be re-run at any time.
-</p>
-<table>
-  <thead>
-    <tr><th>What would change</th><th>Count</th></tr>
-  </thead>
-  <tbody>
-    {% for label, count in counts %}
-    <tr><td>{{ label }}</td><td>{{ count }}</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
+<p>Every selected consultation is already on the v2 schema. There is nothing to run.</p>
 {% endif %}
 
-{% if not already_migrated %}
-<form method="post" action="">
-  {% csrf_token %}
-  <div class="migration-actions">
-    <input type="submit" value="Run migration" class="button default">
-    <a role="button" href="{% url 'admin:consultations_consultation_changelist' %}" class="button cancel-link">Cancel</a>
+{% for entry in consultations %}
+<div class="migration-consultation">
+  <h2>
+    <a href="{% url 'admin:consultations_consultation_change' entry.consultation.pk %}">
+      {{ entry.consultation.title }}
+    </a>
+    {% if entry.consultation.code %}(<span>{{ entry.consultation.code }}</span>){% endif %}
+  </h2>
+
+  {% if entry.already_migrated %}
+  <div class="messagelist">
+    <div class="info">
+      Already migrated at {{ entry.consultation.migrated_at }}. It is left alone.
+    </div>
   </div>
-</form>
-{% else %}
+  {% elif entry.has_provider %}
+  <div class="messagelist">
+    <div class="info">
+      A survey provider is already set
+      (<strong>{{ entry.consultation.get_data_source_display }}</strong>), so this is already a
+      v2 consultation. It is left alone.
+    </div>
+  </div>
+  {% else %}
+  <p>
+    No survey provider is set, so it will be marked as a v1 consultation and migrated.
+  </p>
+  <table>
+    <thead>
+      <tr><th>What would change</th><th>Count</th></tr>
+    </thead>
+    <tbody>
+      {% for label, count in entry.counts %}
+      <tr><td>{{ label }}</td><td>{{ count }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endfor %}
+
 <div class="migration-actions">
-  <a href="{% url 'admin:consultations_consultation_changelist' %}">Cancel</a>
+  {% if to_migrate %}
+  <form method="post" action="">
+    {% csrf_token %}
+    {% for entry in consultations %}
+    <input type="hidden" name="{{ action_checkbox_name }}" value="{{ entry.consultation.pk }}">
+    {% endfor %}
+    <input type="hidden" name="action" value="migrate_v1_consultations">
+    <input type="hidden" name="post" value="yes">
+    <input type="submit" value="Run migration" class="button default">
+  </form>
+  {% endif %}
+  <a role="button" href="{% url 'admin:consultations_consultation_changelist' %}" class="button cancel-link">Cancel</a>
 </div>
-{% endif %}
 {% endblock %}

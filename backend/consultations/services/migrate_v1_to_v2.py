@@ -568,14 +568,39 @@ def _update_survey_import_status(consultation: Consultation) -> None:
 
 
 # Migrations of the largest consultations take hours (millions of option and
-# demographic response rows), so the timeout is deliberately generous. The
-# job is idempotent and fully transactional: on timeout the transaction rolls
-# back and the job can simply be re-run.
-@job("default", timeout=14400)
-def migrate_v1_consultation_job(consultation_id: UUID) -> UUID:
+# demographic response rows), so the timeout is deliberately generous. Each
+# consultation is its own transaction: a timeout rolls back only the one in
+# flight, and re-running the job skips the ones already stamped.
+@job("default", timeout=86400)
+def migrate_v1_consultations_job(consultation_ids: list[UUID]) -> None:
+    """Migrate the given consultations in the order given, each in its own transaction.
+
+    Each consultation is re-read just before its turn, so one already migrated by a
+    concurrent run is skipped. A failure is logged and the run carries on; the job
+    fails at the end so the failures show in /django-rq.
     """
-    RQ job wrapper so the django admin action can migrate in the background.
-    """
-    consultation = Consultation.objects.get(id=consultation_id)
-    migrated = migrate_consultation_to_v2(consultation)
-    return migrated.id
+    failed = []
+    migrated = 0
+    for consultation_id in consultation_ids:
+        consultation = Consultation.objects.filter(id=consultation_id).first()
+        if consultation is None or consultation.migrated_at is not None:
+            continue
+        try:
+            migrate_consultation_to_v2(consultation)
+        except Exception:
+            logger.exception(
+                "Migration failed for consultation {consultation_id}",
+                consultation_id=consultation_id,
+            )
+            failed.append(consultation_id)
+            continue
+        migrated += 1
+    logger.info(
+        "Migrated {migrated} consultation(s) to V2, {failed} failed",
+        migrated=migrated,
+        failed=len(failed),
+    )
+    if failed:
+        raise RuntimeError(
+            "Migration failed for: " + ", ".join(str(consultation_id) for consultation_id in failed)
+        )
