@@ -57,31 +57,31 @@
     "border",
     justify === "left" && "text-start",
     justify === "right" && "text-end",
-    variant === "default" && "border-text-light-50 bg-white",
-    variant === "gray" && "border-text-light-50 bg-text-light-95",
-    variant === "primary" && "border-text-light-50 bg-primary text-white",
-    variant === "approve" && "border-text-light-50 bg-success text-white",
+    variant === "default" && "border-surface-light-50 bg-white",
+    variant === "gray" && "border-surface-light-50 bg-surface-light-95",
+    variant === "primary" && "border-surface-light-50 bg-primary text-white",
+    variant === "approve" && "border-surface-light-50 bg-success text-white",
     variant === "warning" &&
       clsx([
-        disabled ? "border-text-light-50" : "border-warning-light-50",
+        disabled ? "border-surface-light-50" : "border-warning-light-50",
         "bg-warning-light-95",
       ]),
     variant === "danger" &&
       clsx([
-        disabled ? "border-text-light-50" : "border-error",
+        disabled ? "border-surface-light-50" : "border-error",
         "bg-transparent text-error",
       ]),
     variant === "ghost" &&
       clsx([
-        disabled ? "border-text-light-50" : "border-transparent",
-        "hover:bg-text-light-80",
+        disabled ? "border-surface-light-50" : "border-transparent",
+        "hover:bg-surface-light-80",
       ]),
-    variant === "dot" && "border-transparent text-text",
+    variant === "dot" && "border-transparent text-surface",
     variant === "outline" &&
       clsx([
         "bg-transparent",
         "border",
-        disabled ? "border-text-light-50" : "border-primary",
+        disabled ? "border-surface-light-50" : "border-primary",
         "text-primary",
       ]),
     variant === "text" && "underline border-0 p-0",
@@ -103,7 +103,7 @@
           variant !== "warning" &&
             variant !== "danger" &&
             variant !== "text" &&
-            "hover:bg-text-light-80",
+            "hover:bg-surface-light-80",
         ]),
     fixedHoverColor && "fixed-hover-color",
     variant === "primary" && "hover:border-primary hover:text-primary",
@@ -112,15 +112,15 @@
     disabled &&
       clsx([
         "disabled",
-        variant !== "text" && "disabled:bg-text-light-80",
-        "disabled:text-text",
+        variant !== "text" && "disabled:bg-surface-light-80",
+        "disabled:text-surface",
         "disabled:cursor-not-allowed",
         variant !== "text" &&
           clsx([
-            "disabled:hover:bg-text-light-80",
-            "disabled:hover:border-text-light-50",
+            "disabled:hover:bg-surface-light-80",
+            "disabled:hover:border-surface-light-50",
           ]),
-        "disabled:hover:text-text",
+        "disabled:hover:text-surface",
       ]),
 
     highlighted &&
@@ -128,9 +128,9 @@
       variant !== "dot" &&
       clsx([
         highlightVariant === "dark" &&
-          "bg-text-dark-25! text-white hover:bg-text-dark-50!",
+          "bg-surface-dark-25! text-white hover:bg-surface-dark-50!",
         highlightVariant === "light" &&
-          "border border-primary-light-80 bg-primary-light-95! text-text-dark-25 hover:bg-primary-light-80",
+          "border border-primary-light-80 bg-primary-light-95! text-surface-dark-25 hover:bg-primary-light-80",
         highlightVariant === "primary" &&
           "bg-primary! text-white hover:bg-primary",
         highlightVariant === "approve" &&

@@ -42,10 +42,10 @@
   data-testid="csv-download"
 >
   <Button size="sm">
-    <MaterialIcon color="fill-text-dark-25">
+    <MaterialIcon color="fill-surface-dark-25">
       <Download />
     </MaterialIcon>
 
-    <span class="text-xs text-text-dark-25"> Export </span>
+    <span class="text-xs text-surface-dark-25"> Export </span>
   </Button>
 </a>

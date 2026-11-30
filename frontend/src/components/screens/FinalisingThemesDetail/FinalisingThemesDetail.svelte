@@ -326,9 +326,9 @@
       size="sm"
       handleClick={() => (location.href = getFinaliseThemesUrl(consultationId))}
     >
-      <div class="flex items-center gap-2 text-text-dark-25">
+      <div class="flex items-center gap-2 text-surface-dark-25">
         <div class="rotate-180">
-          <MaterialIcon color="fill-text">
+          <MaterialIcon color="fill-surface">
             <ArrowForward />
           </MaterialIcon>
         </div>
@@ -374,7 +374,7 @@
       "my-4",
       "p-4",
       "rounded-xl",
-      "border border-text-light-80",
+      "border border-surface-light-80",
     ])}
   >
     <div id="onboarding-steps-2-and-3" class="mb-4">
@@ -411,7 +411,7 @@
           </Button>
         </div>
 
-        <p class="text-sm text-text">
+        <p class="text-sm text-surface">
           {#if (selectedThemes.query.data?.results?.length ?? 0) > 0}
             Manage your {numSelectedThemesText(
               selectedThemes.query.data?.results,
@@ -442,13 +442,13 @@
     {#if selectedThemes.query.data?.results.length === 0}
       <div in:fade class="my-8 flex flex-col items-center justify-center gap-2">
         <div class="mb-2">
-          <MaterialIcon size="2rem" color="fill-text">
+          <MaterialIcon size="2rem" color="fill-surface">
             <Price />
           </MaterialIcon>
         </div>
 
-        <h3 class="text-md text-text">No themes selected yet</h3>
-        <p class="text-xs text-text">
+        <h3 class="text-md text-surface">No themes selected yet</h3>
+        <p class="text-xs text-surface">
           Select themes from the AI-found suggestions below
         </p>
       </div>
@@ -504,7 +504,7 @@
       confirmText="Confirm Finalisation"
       handleConfirm={confirmFinalisingThemes}
     >
-      <p class="text-sm text-text">
+      <p class="text-sm text-surface">
         Are you sure you want to sign off on these {numSelectedThemesText(
           selectedThemes.query.data?.results,
         )} for Question {$questionStore.data?.number}?
@@ -516,7 +516,7 @@
         {#each selectedThemes.query.data?.results ?? [] as selectedTheme (selectedTheme.id)}
           <Panel bg={true} border={false} testId="confirm-modal-theme">
             <h5 class="mb-1 text-xs font-bold">{selectedTheme.name}</h5>
-            <p class="text-xs text-text">{selectedTheme.description}</p>
+            <p class="text-xs text-surface">{selectedTheme.description}</p>
           </Panel>
         {/each}
       </div>
@@ -555,7 +555,7 @@
       "bg-white",
       "px-4",
       "text-sm",
-      "text-text",
+      "text-surface",
     ])}
   >
     Browse AI Generated Themes
@@ -584,8 +584,8 @@
 
             <div class="flex items-center gap-4">
               {#if hasNestedThemes}
-                <div class="flex items-center gap-1 text-xs text-text">
-                  <MaterialIcon color="fill-text">
+                <div class="flex items-center gap-1 text-xs text-surface">
+                  <MaterialIcon color="fill-surface">
                     <Stacks />
                   </MaterialIcon>
                   Multi-level themes
@@ -618,7 +618,7 @@
             </div>
           </div>
 
-          <p class="text-sm text-text">
+          <p class="text-sm text-surface">
             Browse themes found by the AI and click "Select" to add a theme to
             your list of selected themes for analysis.
           </p>

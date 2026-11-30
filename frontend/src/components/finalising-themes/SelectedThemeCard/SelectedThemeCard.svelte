@@ -61,13 +61,13 @@
               {/if}
             </header>
 
-            <p class="my-4 text-sm text-text-dark-25">
+            <p class="my-4 text-sm text-surface-dark-25">
               {theme.description}
             </p>
 
             <hr class="mb-4" />
 
-            <small class="mb-4 block text-xs text-text">
+            <small class="mb-4 block text-xs text-surface">
               {theme.version > 1 ? "Edited" : "Added"}
               {formatTimeDeltaText(
                 getTimeDeltaInMinutes(new Date(), new Date(theme.modified_at)),
@@ -80,14 +80,14 @@
                 handleClick={() => (editing = !editing)}
                 testId="selected-theme-edit-button"
               >
-                <MaterialIcon color="fill-text">
+                <MaterialIcon color="fill-surface">
                   <EditSquare />
                 </MaterialIcon>
                 Edit
               </Button>
 
               <Button size="sm" handleClick={() => removeTheme(theme.id)}>
-                <MaterialIcon color="fill-text">
+                <MaterialIcon color="fill-surface">
                   <Delete />
                 </MaterialIcon>
                 Remove

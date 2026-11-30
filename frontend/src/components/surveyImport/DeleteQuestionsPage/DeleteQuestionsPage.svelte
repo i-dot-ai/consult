@@ -115,7 +115,7 @@
 
 <StepTitle stepNo={4} maxStepNo={6} title="Delete questions" Icon={Delete} />
 
-<p class="mt-3.5 mb-[26px] text-[15px] leading-relaxed text-text">
+<p class="mt-3.5 mb-[26px] text-[15px] leading-relaxed text-surface">
   Consult reads every column in the file as a question. Delete any that are not
   questions, such as response IDs or dates. If every one is a question,
   continue.
@@ -137,8 +137,8 @@
   </div>
 {/if}
 
-<div class="rounded-xl border border-text-light-50 bg-white">
-  <div class="px-7 py-4 text-[15px] text-text">
+<div class="rounded-xl border border-surface-light-50 bg-white">
+  <div class="px-7 py-4 text-[15px] text-surface">
     {#if questionsQuery.query.isPending}
       Loading questions...
     {:else if questionsQuery.query.isError}
@@ -151,9 +151,9 @@
 
   {#if selectedIds.size > 0}
     <div
-      class="mx-7 mb-4 flex items-center gap-4 rounded-lg border border-text-light-50 bg-text-light-95 px-4 py-3"
+      class="mx-7 mb-4 flex items-center gap-4 rounded-lg border border-surface-light-50 bg-surface-light-95 px-4 py-3"
     >
-      <span class="text-[15px] font-medium text-text-dark-50">
+      <span class="text-[15px] font-medium text-surface-dark-50">
         {selectedIds.size} selected
       </span>
       <Button
@@ -170,15 +170,15 @@
   {/if}
 
   {#if !questionsQuery.query.isPending && !questionsQuery.query.isError}
-    <div class="border-t border-text-light-80">
-      <div class="grid grid-cols-[3rem_4rem_1fr] px-7 py-2 text-sm text-text">
+    <div class="border-t border-surface-light-80">
+      <div class="grid grid-cols-[3rem_4rem_1fr] px-7 py-2 text-sm text-surface">
         <span></span>
         <span>No.</span>
         <span>Question</span>
       </div>
 
       {#each questions as question, i (question.id)}
-        <div class="border-t border-text-light-80">
+        <div class="border-t border-surface-light-80">
           <div class="grid grid-cols-[3rem_4rem_1fr] items-start px-7 py-4">
             <div class="pt-0.5">
               <Checkbox
@@ -189,9 +189,9 @@
                 onchange={(checked) => toggleSelected(question.id, checked)}
               />
             </div>
-            <span class="text-[15px] text-text">Q{i + 1}</span>
+            <span class="text-[15px] text-surface">Q{i + 1}</span>
             <div>
-              <p class="text-[15px] text-text-dark-50">
+              <p class="text-[15px] text-surface-dark-50">
                 {question.question_text}
               </p>
               <div class="mt-2">
@@ -211,7 +211,7 @@
               {#if expandedIds.has(question.id)}
                 {@const sample = freeTextSamples.get(question.id)}
                 <div
-                  class="mt-3 rounded-lg bg-text-light-95 p-3 text-sm text-text"
+                  class="mt-3 rounded-lg bg-surface-light-95 p-3 text-sm text-surface"
                 >
                   {#if question.has_free_text && !question.has_multiple_choice}
                     {#if freeTextFailed.has(question.id)}
@@ -227,7 +227,7 @@
                       </p>
                       {#each sample.answers as text, i (i)}
                         <p
-                          class="leading-relaxed text-text-dark-50 not-last:mb-2"
+                          class="leading-relaxed text-surface-dark-50 not-last:mb-2"
                         >
                           {text}
                         </p>
@@ -244,7 +244,7 @@
                     </p>
                     {#each sample as answer (answer.id)}
                       <p
-                        class="leading-relaxed text-text-dark-50 not-last:mb-2"
+                        class="leading-relaxed text-surface-dark-50 not-last:mb-2"
                       >
                         {answer.text}
                       </p>
@@ -285,16 +285,16 @@
   confirmDisabled={deleting}
   handleConfirm={handleConfirmDelete}
 >
-  <p class="mb-4 text-[15px] leading-relaxed text-text">
+  <p class="mb-4 text-[15px] leading-relaxed text-surface">
     Deleting removes the questions and their answers from Consult. This cannot
     be undone.
   </p>
   <div
-    class="mb-4 max-h-48 overflow-y-auto rounded-lg border border-text-light-80 bg-text-light-95 px-4 py-3"
+    class="mb-4 max-h-48 overflow-y-auto rounded-lg border border-surface-light-80 bg-surface-light-95 px-4 py-3"
   >
     {#each selectedQuestions as q (q.id)}
-      <p class="py-1.5 text-[15px] text-text-dark-50">
-        <span class="text-text">Q{questionIndexMap.get(q.id)}</span>
+      <p class="py-1.5 text-[15px] text-surface-dark-50">
+        <span class="text-surface">Q{questionIndexMap.get(q.id)}</span>
         {q.question_text}
       </p>
     {/each}

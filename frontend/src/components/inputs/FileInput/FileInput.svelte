@@ -122,14 +122,14 @@
     "p-4",
     "border",
     "border-dashed",
-    isDragging ? "border-primary" : "border-text-light-50",
-    isDragging && "bg-text-light-95",
+    isDragging ? "border-primary" : "border-surface-light-50",
+    isDragging && "bg-surface-light-95",
     "hover:border-primary",
     "rounded-lg",
     "transition-colors",
     "cursor-pointer",
     "text-md",
-    "text-text-dark-50",
+    "text-surface-dark-50",
   ])}
   ondragover={(e) => {
     e.preventDefault();
@@ -145,13 +145,13 @@
   }}
 >
   {#if files.length === 0}
-    <MaterialIcon color="fill-text-light-50" size="3rem">
+    <MaterialIcon color="fill-surface-light-50" size="3rem">
       <Upload />
     </MaterialIcon>
 
     <span>{title}</span>
 
-    <small class={clsx(["text-text", "text-xs"])}>{subtitle}</small>
+    <small class={clsx(["text-surface", "text-xs"])}>{subtitle}</small>
   {/if}
 
   {#if errorMessage}
@@ -175,7 +175,7 @@
     data-testid="file-input"
   />
 
-  <ul class={clsx(["text-xs", "text-text"])}>
+  <ul class={clsx(["text-xs", "text-surface"])}>
     {#each files as file, i (i)}
       <li class="my-0.5">
         <div class={clsx(["flex", "items-center", "gap-1"])}>
@@ -189,7 +189,7 @@
             ariaLabel={`Remove file ${file.name}`}
             title={`Remove file ${file.name}`}
           >
-            <MaterialIcon color="fill-text" size="0.8rem">
+            <MaterialIcon color="fill-surface" size="0.8rem">
               <Close />
             </MaterialIcon>
           </Button>
@@ -204,7 +204,7 @@
 
   <div class="my-2">
     {#if files.length > 0 && confirmHint}
-      <small class="text-text text-sm" transition:fade>
+      <small class="text-surface text-sm" transition:fade>
         {confirmHint}
       </small>
     {/if}

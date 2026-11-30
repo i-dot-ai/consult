@@ -46,7 +46,7 @@ exports[`IntroCard > should match snapshot 1`] = `
     </h3>
      
     <p
-      class="text-text text-xs text-center"
+      class="text-surface text-xs text-center"
     >
       Export from your collection tool and structure your files
     </p>

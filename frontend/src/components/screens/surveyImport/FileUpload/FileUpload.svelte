@@ -63,7 +63,7 @@
 <section>
   <StepTitle stepNo={3} title="Upload your file" Icon={Upload} />
 
-  <p class="text-text mt-4 mb-6">
+  <p class="text-surface mt-4 mb-6">
     Provided data is in the correct format, Consult uploads it into the app.
   </p>
 </section>
@@ -74,7 +74,7 @@
       {#if deepValidation.query.isPending}
         <div class="my-4">
           <LoadingIndicator size="3rem" />
-          <p class="text-center text-text text-sm">Checking your file...</p>
+          <p class="text-center text-surface text-sm">Checking your file...</p>
         </div>
       {:else}
         {#if showDeepValidationError}
@@ -127,7 +127,7 @@
           </div>
 
           <div>
-            <p class="text-text text-md my-4">
+            <p class="text-surface text-md my-4">
               The file {(fileChosen! as File).name} does not meet the requirements.
             </p>
 
@@ -190,7 +190,7 @@
             </Title>
           </div>
 
-          <p class="text-text text-md my-4">
+          <p class="text-surface text-md my-4">
             The file can be read and is laid out for Consult.
           </p>
 
@@ -212,7 +212,7 @@
                     {number || 0}
                   {/if}
                 </span>
-                <span class="text-sm text-text">{text}</span>
+                <span class="text-sm text-surface">{text}</span>
               </p>
             {/snippet}
 
@@ -231,13 +231,13 @@
           </div>
 
           <div>
-            <p class="text-text-dark-25 my-4">
+            <p class="text-surface-dark-25 my-4">
               Uploading adds the responses to Consult. This can take a few
               hours. You can leave once the file is uploaded. The consultation
               page shows when the responses are added.
             </p>
 
-            <p class="text-text">
+            <p class="text-surface">
               One file per consultation. It cannot be replaced after it is
               uploaded.
             </p>
@@ -254,7 +254,7 @@
           </div>
 
           <Panel bg={true} border={true}>
-            <p class="text-text">
+            <p class="text-surface">
               The content of the responses has not been read. Whether personal
               information has been removed, and whether the wording is right, is
               still yours to confirm. You'll see every question once the

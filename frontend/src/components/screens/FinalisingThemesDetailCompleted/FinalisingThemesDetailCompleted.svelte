@@ -86,7 +86,7 @@
     >
       {#if isSkeleton}
         <p
-          class="blink w-full select-none bg-text-light-80 text-xs text-text-light-95"
+          class="blink w-full select-none bg-surface-light-80 text-xs text-surface-light-95"
         >
           {name}
         </p>
@@ -107,9 +107,9 @@
       size="sm"
       handleClick={() => (location.href = getFinaliseThemesUrl(consultationId))}
     >
-      <div class="flex items-center gap-2 text-text-dark-25">
+      <div class="flex items-center gap-2 text-surface-dark-25">
         <div class="rotate-180">
-          <MaterialIcon color="fill-text">
+          <MaterialIcon color="fill-surface">
             <ArrowForward />
           </MaterialIcon>
         </div>
@@ -152,7 +152,7 @@
           <h2 class="text-md">
             {#if !dataRequested || $questionStore.isLoading}
               <div
-                class="blink select-none bg-text-light-95 text-text-light-95"
+                class="blink select-none bg-surface-light-95 text-surface-light-95"
               >
                 SKELETON
               </div>
@@ -177,7 +177,7 @@
               <span class="py-0.5">Themes finalised </span>
             </Tag>
           </div>
-          <p class="text-sm text-text">
+          <p class="text-sm text-surface">
             Themes for this question have been finalised. The selected themes
             are approved and ready for AI to assign to consultation responses.
           </p>
@@ -217,7 +217,7 @@
       <h2 class="text-md">Selected Themes</h2>
 
       <!-- TODO: Subtitle disabled -->
-      <!-- <p class="text-text text-sm">
+      <!-- <p class="text-surface text-sm">
         The following themes have been signed off for this question and are
         ready for analysis.
       </p> -->

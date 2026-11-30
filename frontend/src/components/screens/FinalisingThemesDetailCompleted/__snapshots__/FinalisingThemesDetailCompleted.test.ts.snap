@@ -9,7 +9,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
     <!---->
     <button
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-text-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
       data-testid="back-button"
       data-variant="ghost"
       role="button"
@@ -18,14 +18,14 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
       <!---->
       <!---->
       <div
-        class="flex items-center gap-2 text-text-dark-25"
+        class="flex items-center gap-2 text-surface-dark-25"
       >
         <div
           class="rotate-180"
         >
           <svg
             aria-hidden="true"
-            class="fill-text"
+            class="fill-surface"
             height="1rem"
             viewBox="0 -960 960 960"
             width="1rem"
@@ -87,7 +87,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
     >
       <!---->
       <h1
-        class="text-text-dark-25 text-xl"
+        class="text-surface-dark-25 text-xl"
       >
         <!---->
         Finalise Themes
@@ -98,7 +98,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
       <!---->
        
       <p
-        class="text-text text-md"
+        class="text-surface text-md"
       >
         Finalise themes to use for AI to assign responses to
       </p>
@@ -113,7 +113,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
     class="mb-8"
   >
     <div
-      class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+      class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
       data-testid="panel-component"
     >
       <div
@@ -144,7 +144,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
             class="text-md"
           >
             <div
-              class="blink select-none bg-text-light-95 text-text-light-95"
+              class="blink select-none bg-surface-light-95 text-surface-light-95"
             >
               SKELETON
             </div>
@@ -187,7 +187,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
           </div>
            
           <p
-            class="text-sm text-text"
+            class="text-sm text-surface"
           >
             Themes for this question have been finalised. The selected themes
             are approved and ready for AI to assign to consultation responses.
@@ -198,7 +198,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
           <!---->
           <button
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -245,7 +245,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
    
   <section>
     <div
-      class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+      class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
       data-testid="panel-component"
     >
       <h2
@@ -258,7 +258,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
         <!---->
         <li>
           <div
-            class="h-full my-4 p-4 rounded-2xl border border-text-light-80 bg-text-light-95"
+            class="h-full my-4 p-4 rounded-2xl border border-surface-light-80 bg-surface-light-95"
             data-testid="panel-component"
           >
             <div
@@ -283,7 +283,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
         </li>
         <li>
           <div
-            class="h-full my-4 p-4 rounded-2xl border border-text-light-80 bg-text-light-95"
+            class="h-full my-4 p-4 rounded-2xl border border-surface-light-80 bg-surface-light-95"
             data-testid="panel-component"
           >
             <div
@@ -327,7 +327,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
         <!---->
         <button
           aria-pressed="false"
-          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
           data-variant="default"
           role="button"
           tabindex="0"
@@ -358,7 +358,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
     <!---->
     <button
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-text-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
       data-testid="back-button"
       data-variant="ghost"
       role="button"
@@ -367,14 +367,14 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
       <!---->
       <!---->
       <div
-        class="flex items-center gap-2 text-text-dark-25"
+        class="flex items-center gap-2 text-surface-dark-25"
       >
         <div
           class="rotate-180"
         >
           <svg
             aria-hidden="true"
-            class="fill-text"
+            class="fill-surface"
             height="1rem"
             viewBox="0 -960 960 960"
             width="1rem"
@@ -436,7 +436,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
     >
       <!---->
       <h1
-        class="text-text-dark-25 text-xl"
+        class="text-surface-dark-25 text-xl"
       >
         <!---->
         Finalise Themes
@@ -447,7 +447,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
       <!---->
        
       <p
-        class="text-text text-md"
+        class="text-surface text-md"
       >
         Finalise themes to use for AI to assign responses to
       </p>
@@ -462,7 +462,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
     class="mb-8"
   >
     <div
-      class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+      class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
       data-testid="panel-component"
     >
       <div
@@ -493,7 +493,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
             class="text-md"
           >
             <div
-              class="blink select-none bg-text-light-95 text-text-light-95"
+              class="blink select-none bg-surface-light-95 text-surface-light-95"
             >
               SKELETON
             </div>
@@ -536,7 +536,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
           </div>
            
           <p
-            class="text-sm text-text"
+            class="text-sm text-surface"
           >
             Themes for this question have been finalised. The selected themes
             are approved and ready for AI to assign to consultation responses.
@@ -547,7 +547,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
           <!---->
           <button
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -594,7 +594,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
    
   <section>
     <div
-      class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+      class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
       data-testid="panel-component"
     >
       <h2
@@ -607,14 +607,14 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
         <!---->
         <li>
           <div
-            class="h-full my-4 p-4 rounded-2xl border border-text-light-80 bg-text-light-95"
+            class="h-full my-4 p-4 rounded-2xl border border-surface-light-80 bg-surface-light-95"
             data-testid="panel-component"
           >
             <div
               class="flex justify-between relative pl-4 text-sm svelte-l2s5md"
             >
               <p
-                class="blink w-full select-none bg-text-light-80 text-xs text-text-light-95"
+                class="blink w-full select-none bg-surface-light-80 text-xs text-surface-light-95"
               >
                 SKELETON
               </p>
@@ -626,14 +626,14 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
         </li>
         <li>
           <div
-            class="h-full my-4 p-4 rounded-2xl border border-text-light-80 bg-text-light-95"
+            class="h-full my-4 p-4 rounded-2xl border border-surface-light-80 bg-surface-light-95"
             data-testid="panel-component"
           >
             <div
               class="flex justify-between relative pl-4 text-sm svelte-l2s5md"
             >
               <p
-                class="blink w-full select-none bg-text-light-80 text-xs text-text-light-95"
+                class="blink w-full select-none bg-surface-light-80 text-xs text-surface-light-95"
               >
                 SKELETON
               </p>
@@ -664,7 +664,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
         <!---->
         <button
           aria-pressed="false"
-          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
           data-variant="default"
           role="button"
           tabindex="0"

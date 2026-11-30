@@ -96,14 +96,14 @@
         "items-center",
         "overflow-x-auto",
         "rounded-2xl",
-        variant === "default" && "bg-text-light-50",
+        variant === "default" && "bg-surface-light-50",
       ])}
       aria-label="Question details"
     >
       {#if tabs.length > 1 || variant === "default"}
         {#if variant !== "default"}
           <Button variant="ghost" handleClick={() => incrementTab()}>
-            <MaterialIcon color="fill-text">
+            <MaterialIcon color="fill-surface">
               <ArrowForward />
             </MaterialIcon>
           </Button>
@@ -129,12 +129,12 @@
                 "duration-300",
                 "cursor-pointer",
                 $writableValue === tab.id && "bg-white",
-                "hover:bg-text-light-80",
+                "hover:bg-surface-light-80",
               ])}
             >
               {#if tab.icon}
                 <div class="shrink-0">
-                  <MaterialIcon color="fill-text" title={tab.title}>
+                  <MaterialIcon color="fill-surface" title={tab.title}>
                     {@const Icon = tab.icon}
                     <Icon />
                   </MaterialIcon>
@@ -162,7 +162,7 @@
                 "transition-colors",
                 "duration-300",
                 "cursor-pointer",
-                $writableValue === tab.id ? "bg-primary" : "bg-text-light-50",
+                $writableValue === tab.id ? "bg-primary" : "bg-surface-light-50",
                 "hover:bg-primary-light-50",
               ])}
               aria-label={tab.title}

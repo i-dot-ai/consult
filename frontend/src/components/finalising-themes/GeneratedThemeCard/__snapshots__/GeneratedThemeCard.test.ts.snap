@@ -7,7 +7,7 @@ exports[`GeneratedThemeCard > should render 1`] = `
     style="--card-indent: 0rem;"
   >
     <div
-      class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+      class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
       data-testid="panel-component"
     >
       <article
@@ -37,7 +37,7 @@ exports[`GeneratedThemeCard > should render 1`] = `
           </div>
            
           <p
-            class="text-sm text-text"
+            class="text-sm text-surface"
           >
             This is a test theme
           </p>
@@ -48,7 +48,7 @@ exports[`GeneratedThemeCard > should render 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-success text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 hover:border-success hover:text-success svelte-1d0mdzt"
+              class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-success text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:border-success hover:text-success svelte-1d0mdzt"
               data-variant="approve"
               role="button"
               tabindex="0"
@@ -71,7 +71,7 @@ exports[`GeneratedThemeCard > should render 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+              class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
               data-variant="default"
               role="button"
               tabindex="0"

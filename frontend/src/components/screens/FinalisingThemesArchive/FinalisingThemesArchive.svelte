@@ -222,13 +222,13 @@
           }
         }}
       >
-        <p class="mb-4 text-sm text-text">
+        <p class="mb-4 text-sm text-surface">
           You have successfully reviewed and signed off themes for all {questionsForSignOff?.length ||
             0} consultation questions. Are you ready to proceed with AI mapping?
         </p>
 
-        <p class="mb-2 text-sm text-text">This action will:</p>
-        <ol class="mb-2 list-disc pl-4 text-sm text-text">
+        <p class="mb-2 text-sm text-surface">This action will:</p>
+        <ol class="mb-2 list-disc pl-4 text-sm text-surface">
           <li class="mb-2">
             Process all consultation responses across {questionsForSignOff?.length ||
               0} questions
@@ -252,7 +252,7 @@
 
         <hr class="my-4" />
 
-        <p class="mb-2 text-sm text-text">
+        <p class="mb-2 text-sm text-surface">
           If you have concerns or need assistance, please contact support:
         </p>
         <a
@@ -308,7 +308,7 @@
       {#if !dataRequested || $questionsStore.isLoading}
         <div transition:slide class="my-8">
           <LoadingIndicator size="5rem" />
-          <p class="text-center text-text">Loading questions...</p>
+          <p class="text-center text-surface">Loading questions...</p>
         </div>
       {:else if $questionsStore.error}
         <p transition:slide>{$questionsStore.error}</p>
@@ -422,8 +422,8 @@
         "p-3",
         "rounded-full",
         "font-bold",
-        active ? "text-primary" : "text-text",
-        active ? "bg-primary-light-95" : "bg-text-light-95",
+        active ? "text-primary" : "text-surface",
+        active ? "bg-primary-light-95" : "bg-surface-light-95",
       ])}
     >
       {number}

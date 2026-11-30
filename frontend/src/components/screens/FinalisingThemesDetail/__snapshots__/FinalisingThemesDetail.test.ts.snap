@@ -11,7 +11,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-text-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
       data-testid="back-button"
       data-variant="ghost"
       role="button"
@@ -20,14 +20,14 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
       <!---->
       <!---->
       <div
-        class="flex items-center gap-2 text-text-dark-25"
+        class="flex items-center gap-2 text-surface-dark-25"
       >
         <div
           class="rotate-180"
         >
           <svg
             aria-hidden="true"
-            class="fill-text"
+            class="fill-surface"
             height="1rem"
             viewBox="0 -960 960 960"
             width="1rem"
@@ -89,7 +89,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
     >
       <!---->
       <h1
-        class="text-text-dark-25 text-xl"
+        class="text-surface-dark-25 text-xl"
       >
         <!---->
         Finalise Themes
@@ -100,7 +100,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
       <!---->
        
       <p
-        class="text-text text-md"
+        class="text-surface text-md"
       >
         Finalise themes to use for AI to assign responses to
       </p>
@@ -114,7 +114,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
         <!---->
         <button
           aria-pressed="false"
-          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
           data-variant="default"
           role="button"
           tabindex="0"
@@ -146,7 +146,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
   </section>
    
   <section
-    class="selected-section my-4 p-4 rounded-xl border border-text-light-80 svelte-k1jrp"
+    class="selected-section my-4 p-4 rounded-xl border border-surface-light-80 svelte-k1jrp"
   >
     <div
       class="mb-4"
@@ -195,7 +195,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
           <!---->
           <button
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -216,7 +216,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
         </div>
          
         <p
-          class="text-sm text-text"
+          class="text-sm text-surface"
         >
           Manage your 1 selected theme for AI to assign responses to. Edit titles or descriptions, or add
             a new theme.
@@ -242,7 +242,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
         >
           <div>
             <div
-              class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+              class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
               data-testid="panel-component"
             >
               <div
@@ -262,7 +262,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
                   </header>
                    
                   <p
-                    class="my-4 text-sm text-text-dark-25"
+                    class="my-4 text-sm text-surface-dark-25"
                   >
                     Ideas for innovative packaging solutions.
                   </p>
@@ -272,7 +272,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
                   />
                    
                   <small
-                    class="mb-4 block text-xs text-text"
+                    class="mb-4 block text-xs text-surface"
                   >
                     Added
               &lt;FORMATTED_TIME_DELTA_TEXT&gt; ago by admin@example.com
@@ -284,7 +284,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
                     <!---->
                     <button
                       aria-pressed="false"
-                      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+                      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
                       data-testid="selected-theme-edit-button"
                       data-variant="default"
                       role="button"
@@ -295,7 +295,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
                       <!---->
                       <svg
                         aria-hidden="true"
-                        class="fill-text"
+                        class="fill-surface"
                         height="1rem"
                         viewBox="0 -960 960 960"
                         width="1rem"
@@ -319,7 +319,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
                     <!---->
                     <button
                       aria-pressed="false"
-                      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+                      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
                       data-variant="default"
                       role="button"
                       tabindex="0"
@@ -329,7 +329,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
                       <!---->
                       <svg
                         aria-hidden="true"
-                        class="fill-text"
+                        class="fill-surface"
                         height="1rem"
                         viewBox="0 -960 960 960"
                         width="1rem"
@@ -371,7 +371,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 hover:border-primary hover:text-primary svelte-1d0mdzt"
+      class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:border-primary hover:text-primary svelte-1d0mdzt"
       data-variant="primary"
       role="button"
       tabindex="0"
@@ -421,7 +421,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
     class="relative w-full my-8 after:w-full after:border-b after:absolute after:left-0 after:right-0 after:bottom-1/2 after:-z-10 svelte-k1jrp"
   >
     <p
-      class="m-auto w-max bg-white px-4 text-sm text-text svelte-k1jrp"
+      class="m-auto w-max bg-white px-4 text-sm text-surface svelte-k1jrp"
     >
       Browse AI Generated Themes
     </p>
@@ -429,7 +429,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
    
   <section>
     <div
-      class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+      class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
       data-testid="panel-component"
     >
       <div
@@ -483,7 +483,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
           </div>
            
           <p
-            class="text-sm text-text"
+            class="text-sm text-surface"
           >
             Browse themes found by the AI and click "Select" to add a theme to
             your list of selected themes for analysis.
@@ -505,7 +505,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
   <div>
      
     <div
-      class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+      class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
       data-testid="panel-component"
     >
       <div
@@ -564,7 +564,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-text-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
       data-testid="back-button"
       data-variant="ghost"
       role="button"
@@ -573,14 +573,14 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
       <!---->
       <!---->
       <div
-        class="flex items-center gap-2 text-text-dark-25"
+        class="flex items-center gap-2 text-surface-dark-25"
       >
         <div
           class="rotate-180"
         >
           <svg
             aria-hidden="true"
-            class="fill-text"
+            class="fill-surface"
             height="1rem"
             viewBox="0 -960 960 960"
             width="1rem"
@@ -642,7 +642,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
     >
       <!---->
       <h1
-        class="text-text-dark-25 text-xl"
+        class="text-surface-dark-25 text-xl"
       >
         <!---->
         Finalise Themes
@@ -653,7 +653,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
       <!---->
        
       <p
-        class="text-text text-md"
+        class="text-surface text-md"
       >
         Finalise themes to use for AI to assign responses to
       </p>
@@ -667,7 +667,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
         <!---->
         <button
           aria-pressed="false"
-          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
           data-variant="default"
           role="button"
           tabindex="0"
@@ -699,7 +699,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
   </section>
    
   <section
-    class="selected-section my-4 p-4 rounded-xl border border-text-light-80 svelte-k1jrp"
+    class="selected-section my-4 p-4 rounded-xl border border-surface-light-80 svelte-k1jrp"
   >
     <div
       class="mb-4"
@@ -748,7 +748,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
           <!---->
           <button
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -769,7 +769,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
         </div>
          
         <p
-          class="text-sm text-text"
+          class="text-sm text-surface"
         >
           Finalise the themes for the AI to assign responses to. Choose from
             the AI found themes or add new.
@@ -795,7 +795,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 hover:border-primary hover:text-primary disabled disabled:bg-text-light-80 disabled:text-text disabled:cursor-not-allowed disabled:hover:bg-text-light-80 disabled:hover:border-text-light-50 disabled:hover:text-text svelte-1d0mdzt"
+      class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:border-primary hover:text-primary disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface svelte-1d0mdzt"
       data-variant="primary"
       disabled=""
       role="button"
@@ -846,7 +846,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
     class="relative w-full my-8 after:w-full after:border-b after:absolute after:left-0 after:right-0 after:bottom-1/2 after:-z-10 svelte-k1jrp"
   >
     <p
-      class="m-auto w-max bg-white px-4 text-sm text-text svelte-k1jrp"
+      class="m-auto w-max bg-white px-4 text-sm text-surface svelte-k1jrp"
     >
       Browse AI Generated Themes
     </p>
@@ -854,7 +854,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
    
   <section>
     <div
-      class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+      class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
       data-testid="panel-component"
     >
       <div
@@ -908,7 +908,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
           </div>
            
           <p
-            class="text-sm text-text"
+            class="text-sm text-surface"
           >
             Browse themes found by the AI and click "Select" to add a theme to
             your list of selected themes for analysis.
@@ -930,7 +930,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
   <div>
      
     <div
-      class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+      class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
       data-testid="panel-component"
     >
       <div

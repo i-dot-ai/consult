@@ -86,7 +86,7 @@
             <div data-testid="question-icon">
               <MaterialIcon
                 size="1.3rem"
-                color={disabled ? "fill-text" : "fill-success"}
+                color={disabled ? "fill-surface" : "fill-success"}
               >
                 {#if !isFreeTextQuestion}
                   <Checklist />
@@ -112,8 +112,8 @@
                 "transition-colors",
                 "duration-1000",
                 "select-none",
-                "bg-text-light-95",
-                "text-text-light-95",
+                "bg-surface-light-95",
+                "text-surface-light-95",
                 "blink",
               ])}
             >
@@ -130,8 +130,8 @@
                   clsx([
                     "w-max",
                     "select-none",
-                    "bg-text-light-95",
-                    "text-text-light-95",
+                    "bg-surface-light-95",
+                    "text-surface-light-95",
                     "blink",
                   ]),
               ])}
@@ -161,7 +161,7 @@
             >
               {#if countsLoading}
                 <span
-                  class="blink select-none rounded-sm bg-text-light-80 text-text-light-80"
+                  class="blink select-none rounded-sm bg-surface-light-80 text-surface-light-80"
                 >
                   00000 responses
                 </span>
@@ -172,7 +172,7 @@
 
             {#if subtext}
               <small
-                class={clsx(["text-xs text-text", disabled && "opacity-75"])}
+                class={clsx(["text-xs text-surface", disabled && "opacity-75"])}
               >
                 {subtext}
               </small>
@@ -221,7 +221,7 @@
                   >
                     <MaterialIcon
                       size="1.3rem"
-                      color={favourited ? "fill-warning" : "fill-text"}
+                      color={favourited ? "fill-warning" : "fill-surface"}
                     >
                       <Star fill={favourited} />
                     </MaterialIcon>

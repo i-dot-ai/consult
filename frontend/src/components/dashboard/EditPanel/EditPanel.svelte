@@ -125,7 +125,7 @@
   }}
 >
   <div slot="trigger">
-    <MaterialIcon color="fill-text">
+    <MaterialIcon color="fill-surface">
       <EditSquare />
     </MaterialIcon>
   </div>
@@ -134,7 +134,7 @@
     <TitleRow level={3} title="Edit Response Labels">
       <div slot="aside">
         <Button variant="ghost" handleClick={() => (panelOpen = false)}>
-          <MaterialIcon color="fill-text">
+          <MaterialIcon color="fill-surface">
             <Close />
           </MaterialIcon>
         </Button>
@@ -152,7 +152,7 @@
             {theme.name}
 
             <Button variant="ghost" handleClick={() => removeTheme(theme.id)}>
-              <MaterialIcon color="fill-text">
+              <MaterialIcon color="fill-surface">
                 <Close />
               </MaterialIcon>
             </Button>

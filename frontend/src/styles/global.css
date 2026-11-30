@@ -52,13 +52,13 @@
   --color-label-light-80: var(--color-label-light-80);
   --color-label-light-95: var(--color-label-light-95);
 
-  --color-text: var(--color-text);
-  --color-text-dark-25: var(--color-text-dark-25);
-  --color-text-dark-50: var(--color-text-dark-50);
-  --color-text-light-25: var(--color-text-light-25);
-  --color-text-light-50: var(--color-text-light-50);
-  --color-text-light-80: var(--color-text-light-80);
-  --color-text-light-95: var(--color-text-light-95);
+  --color-surface: var(--color-surface);
+  --color-surface-dark-25: var(--color-surface-dark-25);
+  --color-surface-dark-50: var(--color-surface-dark-50);
+  --color-surface-light-25: var(--color-surface-light-25);
+  --color-surface-light-50: var(--color-surface-light-50);
+  --color-surface-light-80: var(--color-surface-light-80);
+  --color-surface-light-95: var(--color-surface-light-95);
 
   --color-consult-logo-dot: var(--color-consult-logo-dot);
   --color-consult-logo-text: var(--color-consult-logo-text);
@@ -81,7 +81,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-text-light-80, currentcolor);
+    border-color: var(--color-surface-light-80, currentcolor);
   }
 }
 
@@ -162,13 +162,13 @@
   --color-label-light-80: oklch(0.9162 0.0451 295.22);
   --color-label-light-95: oklch(0.9718 0.0147 294.47);
 
-  --color-text: oklch(0.5197 0.0121 261.77);
-  --color-text-dark-25: oklch(0.4002 0.0114 258.36);
-  --color-text-dark-50: oklch(0.2708 0.0109 254.02);
-  --color-text-light-25: oklch(0.6448 0.012 256.72);
-  --color-text-light-50: oklch(0.8406 0.0124 259.82);
-  --color-text-light-80: oklch(0.9254 0.0115 252.09);
-  --color-text-light-95: oklch(0.975 0.0062 255.47);
+  --color-surface: oklch(0.5197 0.0121 261.77);
+  --color-surface-dark-25: oklch(0.4002 0.0114 258.36);
+  --color-surface-dark-50: oklch(0.2708 0.0109 254.02);
+  --color-surface-light-25: oklch(0.6448 0.012 256.72);
+  --color-surface-light-50: oklch(0.8406 0.0124 259.82);
+  --color-surface-light-80: oklch(0.9254 0.0115 252.09);
+  --color-surface-light-95: oklch(0.975 0.0062 255.47);
 
   --color-consult-logo-dot: oklch(0.389 0.0889 153.22);
   --color-consult-logo-text: oklch(0.1532 0.0017 196.98);

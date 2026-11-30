@@ -69,7 +69,7 @@
   <textarea
     id="emailsInput"
     rows="3"
-    class="rounded-sm border border-text-light-50 px-3 py-2"
+    class="rounded-sm border border-surface-light-50 px-3 py-2"
     placeholder="Enter one or more email addresses, separated by comma, space, or newline."
     bind:value={emailsInput}
     disabled={loading}></textarea>
@@ -90,7 +90,7 @@
   </div>
 
   <div class="mt-4">
-    <a href={Routes.SupportUsers} class="text-text-dark-25 underline"
+    <a href={Routes.SupportUsers} class="text-surface-dark-25 underline"
       >← Back to users</a
     >
   </div>

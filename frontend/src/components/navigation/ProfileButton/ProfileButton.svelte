@@ -46,12 +46,12 @@
         "border-2",
         "border-transparent",
         "rounded-full",
-        "bg-text-dark-25",
+        "bg-surface-dark-25",
         "text-xs",
         "transition-colors",
         "cursor-pointer",
         "hover:border-primary",
-        "hover:bg-text-dark-50",
+        "hover:bg-surface-dark-50",
       ])}
     >
       <MaterialIcon size="1.5rem" color="fill-white">

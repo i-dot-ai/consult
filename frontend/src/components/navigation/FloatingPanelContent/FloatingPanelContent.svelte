@@ -68,19 +68,19 @@
           class={clsx([
             "rounded-full",
             "transition-colors",
-            "bg-text-light-80",
+            "bg-surface-light-80",
             "group-hover:bg-success",
             "p-2",
             "my-2",
           ])}
         >
-          <MaterialIcon color="fill-text">
+          <MaterialIcon color="fill-surface">
             <Icon />
           </MaterialIcon>
         </div>
         <div>
           <h3 class="text-xs">{title}</h3>
-          <p class="text-xs text-text">{subtitle}</p>
+          <p class="text-xs text-surface">{subtitle}</p>
         </div>
       </div>
     </Button>
@@ -96,7 +96,7 @@
     </div>
     <div>
       <h2 class="text-sm">Help & Support</h2>
-      <p class="text-xs text-text">Quick access to help resources</p>
+      <p class="text-xs text-surface">Quick access to help resources</p>
     </div>
   </div>
 </div>

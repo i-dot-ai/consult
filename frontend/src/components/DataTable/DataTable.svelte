@@ -302,18 +302,18 @@
       "overflow-x-auto",
       "rounded-lg",
       "border",
-      "border-text-light-80",
+      "border-surface-light-80",
       "bg-white",
     ])}
   >
-    <table class={clsx(["min-w-full", "divide-y", "divide-text-light-80"])}>
+    <table class={clsx(["min-w-full", "divide-y", "divide-surface-light-80"])}>
       {#if caption}
         <caption class="sr-only">
           {caption}
         </caption>
       {/if}
 
-      <thead class="bg-text-light-95">
+      <thead class="bg-surface-light-95">
         <tr>
           {#each visibleColumns as column (column.key)}
             <th
@@ -325,7 +325,7 @@
                 "text-xs",
                 "font-[500]",
                 "tracking-wide",
-                "text-text",
+                "text-surface",
                 column.align === "center" && "text-center",
                 column.align === "right" && "text-right",
               ])}
@@ -346,21 +346,21 @@
                     {column.label}
                   </span>
 
-                  <span aria-hidden="true" class="text-text">
+                  <span aria-hidden="true" class="text-surface">
                     {#if sort?.key === column.key && sort.direction === "asc"}
                       <div class="rotate-90">
-                        <MaterialIcon color="fill-text">
+                        <MaterialIcon color="fill-surface">
                           <ArrowForward />
                         </MaterialIcon>
                       </div>
                     {:else if sort?.key === column.key && sort.direction === "desc"}
                       <div class="-rotate-90">
-                        <MaterialIcon color="fill-text">
+                        <MaterialIcon color="fill-surface">
                           <ArrowForward />
                         </MaterialIcon>
                       </div>
                     {:else}
-                      <MaterialIcon color="fill-text">
+                      <MaterialIcon color="fill-surface">
                         <SwapVert />
                       </MaterialIcon>
                     {/if}
@@ -383,7 +383,7 @@
               "py-12",
               "text-center",
               "text-sm",
-              "text-text",
+              "text-surface",
             ])}
           >
             {@render content()}
@@ -404,7 +404,7 @@
           role="alert"
           class="flex justify-center items-center flex-col gap-2"
         >
-          <MaterialIcon size="3rem" color="fill-text-light-50">
+          <MaterialIcon size="3rem" color="fill-surface-light-50">
             <Error />
           </MaterialIcon>
 
@@ -416,7 +416,7 @@
         <span>{emptyText}</span>
       {/snippet}
 
-      <tbody class="divide-y divide-text-light-80">
+      <tbody class="divide-y divide-surface-light-80">
         {#if loadingCondition && !errorCondition}
           {@render messageRow(loadingMessage)}
         {:else if errorCondition}
@@ -429,8 +429,8 @@
               class={clsx([
                 "transition-colors",
                 striped
-                  ? "even:bg-text-light-95 hover:bg-text-light-95"
-                  : "hover:bg-text-light-95",
+                  ? "even:bg-surface-light-95 hover:bg-surface-light-95"
+                  : "hover:bg-surface-light-95",
                 Boolean(onRowClick) && "cursor-pointer",
               ])}
               onclick={() => onRowClick?.(row)}
@@ -447,7 +447,7 @@
                     "px-4",
                     "py-3",
                     "text-sm",
-                    "text-text-dark-25",
+                    "text-surface-dark-25",
                     column.align === "center" && "text-center",
                     column.align === "right" && "text-right",
                   ])}

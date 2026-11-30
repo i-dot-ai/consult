@@ -20,7 +20,7 @@
   ])}
   data-testid="loading-indicator"
 >
-  <MaterialIcon color="fill-text-light-50" {size}>
+  <MaterialIcon color="fill-surface-light-50" {size}>
     <ProgressActivity />
   </MaterialIcon>
 </div>

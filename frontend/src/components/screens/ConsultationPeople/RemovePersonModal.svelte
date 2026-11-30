@@ -38,7 +38,7 @@
   }}
   handleConfirm={confirm}
 >
-  <p class="text-sm text-text">
+  <p class="text-sm text-surface">
     {person.email} can no longer see {consultationTitle}. They can be added
     again.
   </p>

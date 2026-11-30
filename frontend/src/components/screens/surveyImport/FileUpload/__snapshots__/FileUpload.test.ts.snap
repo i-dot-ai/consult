@@ -7,14 +7,14 @@ exports[`FileUpload > matches snapshot 1`] = `
       class="flex gap-4 items-center flex-wrap"
     >
       <div
-        class="rounded-full border border-text-light-50 bg-text-light-95 w-12 h-12 flex justify-center items-center"
+        class="rounded-full border border-surface-light-50 bg-surface-light-95 w-12 h-12 flex justify-center items-center"
       >
         <div
           class="shrink-0"
         >
           <svg
             aria-hidden="true"
-            class="fill-text"
+            class="fill-surface"
             height="1.6rem"
             viewBox="0 -960 960 960"
             width="1.6rem"
@@ -35,7 +35,7 @@ exports[`FileUpload > matches snapshot 1`] = `
        
       <div>
         <small
-          class="text-text"
+          class="text-surface"
         >
           Step 3 of 6
         </small>
@@ -45,7 +45,7 @@ exports[`FileUpload > matches snapshot 1`] = `
         >
           <!---->
           <h1
-            class="text-text-dark-25 text-xl"
+            class="text-surface-dark-25 text-xl"
           >
             <!---->
             <!---->
@@ -64,7 +64,7 @@ exports[`FileUpload > matches snapshot 1`] = `
     <!---->
      
     <p
-      class="text-text mt-4 mb-6"
+      class="text-surface mt-4 mb-6"
     >
       Provided data is in the correct format, Consult uploads it into the app.
     </p>
@@ -72,7 +72,7 @@ exports[`FileUpload > matches snapshot 1`] = `
    
   <section>
     <div
-      class="h-full my-4 p-4 rounded-2xl border border-text-light-80"
+      class="h-full my-4 p-4 rounded-2xl border border-surface-light-80"
       data-testid="panel-component"
     >
       <!---->
@@ -81,13 +81,13 @@ exports[`FileUpload > matches snapshot 1`] = `
       <!---->
        
       <label
-        class="flex flex-col items-center gap-2 p-4 border border-dashed border-text-light-50 hover:border-primary rounded-lg transition-colors cursor-pointer text-md text-text-dark-50"
+        class="flex flex-col items-center gap-2 p-4 border border-dashed border-surface-light-50 hover:border-primary rounded-lg transition-colors cursor-pointer text-md text-surface-dark-50"
         id="file-upload"
       >
         <!---->
         <svg
           aria-hidden="true"
-          class="fill-text-light-50"
+          class="fill-surface-light-50"
           height="3rem"
           viewBox="0 -960 960 960"
           width="3rem"
@@ -107,7 +107,7 @@ exports[`FileUpload > matches snapshot 1`] = `
         </span>
          
         <small
-          class="text-text text-xs"
+          class="text-surface text-xs"
         >
           .xlsx or .csv, up to 500MB
         </small>
@@ -124,7 +124,7 @@ exports[`FileUpload > matches snapshot 1`] = `
         />
          
         <ul
-          class="text-xs text-text"
+          class="text-xs text-surface"
         >
           
         </ul>
@@ -141,7 +141,7 @@ exports[`FileUpload > matches snapshot 1`] = `
           <!---->
           <button
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -178,7 +178,7 @@ exports[`FileUpload > matches snapshot 1`] = `
       <!---->
       <a
         aria-pressed="false"
-        class="text-sm cursor-pointer rounded-md py-1 px-2 border border-text-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 svelte-1d0mdzt"
+        class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
         data-variant="default"
         disabled="false"
         href="/consultations/test-consultation/data-upload/checks"

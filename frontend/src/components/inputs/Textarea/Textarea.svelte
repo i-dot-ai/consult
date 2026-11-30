@@ -47,7 +47,7 @@
   </label>
 
   {#if hint}
-    <p id={`${id}-hint`} class="mt-1 text-sm text-text">{hint}</p>
+    <p id={`${id}-hint`} class="mt-1 text-sm text-surface">{hint}</p>
   {/if}
 
   {#if errorMessage}
@@ -67,7 +67,7 @@
       "p-1",
       "bg-white",
       "border",
-      errorMessage ? "border-error" : "border-text-light-50",
+      errorMessage ? "border-error" : "border-surface-light-50",
       "rounded-xs",
       "focus:outline-2 focus:outline-warning-light-50",
       "disabled:cursor-not-allowed disabled:opacity-50",

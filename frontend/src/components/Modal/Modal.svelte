@@ -76,7 +76,7 @@
     if (variant === "warning") {
       return "fill-warning";
     }
-    return "fill-text";
+    return "fill-surface";
   };
 </script>
 
@@ -128,7 +128,7 @@
           use:melt={$titleMelt}
           class={clsx(
             compact
-              ? ["text-base", "font-medium", "text-text-dark-50"]
+              ? ["text-base", "font-medium", "text-surface-dark-50"]
               : [
                   "text-lg",
                   variant === "secondary" && "text-success",

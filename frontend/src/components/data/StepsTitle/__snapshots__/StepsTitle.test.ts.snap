@@ -30,7 +30,7 @@ exports[`StepsTitle > should match snapshot 1`] = `
     <div>
       <!---->
       <h1
-        class="text-text-dark-25 text-xl"
+        class="text-surface-dark-25 text-xl"
       >
         <!---->
         <!---->
@@ -54,19 +54,19 @@ exports[`StepsTitle > should match snapshot 1`] = `
           data-testid="dot-active"
         />
         <div
-          class="rounded-full h-2 w-2 bg-text-light-80 transition-colors"
+          class="rounded-full h-2 w-2 bg-surface-light-80 transition-colors"
           data-testid="dot-inactive"
         />
         <div
-          class="rounded-full h-2 w-2 bg-text-light-80 transition-colors"
+          class="rounded-full h-2 w-2 bg-surface-light-80 transition-colors"
           data-testid="dot-inactive"
         />
         <div
-          class="rounded-full h-2 w-2 bg-text-light-80 transition-colors"
+          class="rounded-full h-2 w-2 bg-surface-light-80 transition-colors"
           data-testid="dot-inactive"
         />
         <div
-          class="rounded-full h-2 w-2 bg-text-light-80 transition-colors"
+          class="rounded-full h-2 w-2 bg-surface-light-80 transition-colors"
           data-testid="dot-inactive"
         />
         

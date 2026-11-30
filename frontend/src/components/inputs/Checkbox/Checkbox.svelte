@@ -40,7 +40,7 @@
   // Convert GOV.UK label classes to Tailwind equivalents
   let tailwindLabelClasses = $derived(
     clsx([
-      "text-base leading-5 text-text-dark-50 md:text-lg md:leading-6",
+      "text-base leading-5 text-surface-dark-50 md:text-lg md:leading-6",
       labelClasses?.includes("govuk-label--s") && "font-semibold",
       labelClasses?.includes("govuk-label--m") &&
         "text-lg font-semibold leading-tight md:text-2xl",
@@ -63,7 +63,7 @@
   {#if hint}
     <div
       id="{id}-hint"
-      class="mb-4 text-base leading-5 text-text-dark-25 md:text-lg md:leading-6"
+      class="mb-4 text-base leading-5 text-surface-dark-25 md:text-lg md:leading-6"
     >
       {hint}
     </div>
@@ -83,7 +83,7 @@
     <input
       type="checkbox"
       class={clsx([
-        "mt-0.5 rounded-sm border border-text-light-50 bg-white text-text-dark-50",
+        "mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50",
         "focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning",
         "shrink-0 disabled:cursor-not-allowed disabled:opacity-50",
         "checked:border-primary checked:bg-primary",

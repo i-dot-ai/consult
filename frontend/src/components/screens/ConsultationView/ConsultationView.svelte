@@ -265,7 +265,7 @@
           {alertText}
 
           <Button variant="ghost" handleClick={() => (alertText = "")}>
-            <MaterialIcon color="fill-text">
+            <MaterialIcon color="fill-surface">
               <Close />
             </MaterialIcon>
           </Button>
@@ -338,7 +338,7 @@
         disabled={isRenameSaving}
       >
         <div class="flex gap-1 items-center text-xs">
-          <MaterialIcon color="fill-text">
+          <MaterialIcon color="fill-surface">
             {#if isRenaming}
               <Close />
             {:else}
@@ -365,12 +365,12 @@
   </div>
 
   {#if isRenaming}
-    <small transition:fade class="text-text text-xs mt-2">
+    <small transition:fade class="text-surface text-xs mt-2">
       Use the name it was published under, so your team can find it.
     </small>
   {/if}
 
-  <p class="text-text text-sm mt-2">
+  <p class="text-surface text-sm mt-2">
     {#if user.query.isPending || consultation.query.isPending}
       <SkeletonText length={7} />
     {:else}
@@ -391,7 +391,7 @@
         </Tag>
       </div>
 
-      <p class="text-text-dark-25 text-sm">
+      <p class="text-surface-dark-25 text-sm">
         {content.panelText}
       </p>
 
@@ -409,7 +409,7 @@
 
       {#if consultationData?.stage === "finding_themes"}
         <Panel bg={true} border={true}>
-          <p class="text-sm leading-relaxed text-text-dark-50">
+          <p class="text-sm leading-relaxed text-surface-dark-50">
             Finding themes can take more than 20 minutes, but can take longer
             depending on the size of your consultation. You can leave and come
             back from the consultation page at any time. Your consultation
@@ -435,7 +435,7 @@
           {link.text}
         </Link>
 
-        <p class="text-sm text-text">{link.description}</p>
+        <p class="text-sm text-surface">{link.description}</p>
       </div>
     {/each}
   </section>

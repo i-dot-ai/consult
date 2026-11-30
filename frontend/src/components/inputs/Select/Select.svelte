@@ -51,7 +51,7 @@
   // Convert GOV.UK label classes to Tailwind equivalents
   let tailwindLabelClasses = $derived(
     clsx([
-      "mb-1 block text-base leading-5 text-text-dark-50 md:text-lg md:leading-6",
+      "mb-1 block text-base leading-5 text-surface-dark-50 md:text-lg md:leading-6",
       labelClasses?.includes("govuk-label--s") && "font-semibold",
       labelClasses?.includes("govuk-label--m") &&
         "text-lg font-semibold leading-tight md:text-2xl",
@@ -93,7 +93,7 @@
   {#if hint}
     <div
       id="{id}-hint"
-      class="mb-4 text-base leading-5 text-text-dark-25 md:text-lg md:leading-6"
+      class="mb-4 text-base leading-5 text-surface-dark-25 md:text-lg md:leading-6"
     >
       {hint}
     </div>
@@ -111,9 +111,9 @@
 
   <select
     class={clsx([
-      "h-9 w-full rounded-xs border border-text-light-50 bg-white p-1 text-text-dark-50",
+      "h-9 w-full rounded-xs border border-surface-light-50 bg-white p-1 text-surface-dark-50",
       "focus:outline-2 focus:outline-warning-light-50",
-      "disabled:cursor-not-allowed disabled:bg-text-light-95 disabled:text-text-dark-25 disabled:opacity-50",
+      "disabled:cursor-not-allowed disabled:bg-surface-light-95 disabled:text-surface-dark-25 disabled:opacity-50",
       errorMessage && "border-error",
     ])}
     {id}
@@ -132,7 +132,7 @@
       <option
         value={typeof item.value === "string" ? item.value : item.label}
         selected={value === item.value}
-        class="bg-white text-text-dark-50"
+        class="bg-white text-surface-dark-50"
         data-testid={`${id}-option`}
       >
         {item.label}

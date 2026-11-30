@@ -13,7 +13,7 @@
     "list-decimal",
     "pl-6",
     "mb-8",
-    "text-text-dark-25",
+    "text-surface-dark-25",
     "space-y-2",
     "[&>li]:text-lg",
   ])}

@@ -38,7 +38,7 @@
     <Title {context} {level} text={title} />
 
     {#if subtitle}
-      <p class={clsx(["text-text", level === 1 ? "text-md" : "text-sm"])}>
+      <p class={clsx(["text-surface", level === 1 ? "text-md" : "text-sm"])}>
         {subtitle}
       </p>
     {/if}

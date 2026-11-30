@@ -74,7 +74,7 @@
     {title}
   </h3>
 
-  <p class={clsx(["text-text", "text-xs", "text-center"])}>
+  <p class={clsx(["text-surface", "text-xs", "text-center"])}>
     {subtitle}
   </p>
 
@@ -89,7 +89,7 @@
       data-testid="intro-card-arrow"
     >
       <MaterialIcon
-        color={isActive ? "fill-success" : "fill-text"}
+        color={isActive ? "fill-success" : "fill-surface"}
         size="1.5rem"
       >
         <ArrowForward />

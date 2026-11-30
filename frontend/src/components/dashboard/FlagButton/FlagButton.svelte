@@ -40,7 +40,7 @@
     highlighted={isFlagged}
     highlightVariant="none"
   >
-    <MaterialIcon color={isFlagged ? "fill-primary" : "fill-text"}>
+    <MaterialIcon color={isFlagged ? "fill-primary" : "fill-surface"}>
       <Flag2 fill={isFlagged} />
     </MaterialIcon>
   </Button>

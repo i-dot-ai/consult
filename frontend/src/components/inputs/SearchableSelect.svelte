@@ -76,14 +76,14 @@
 
 <div class="flex flex-col gap-1">
   <label use:melt={$meltLabel} class={hideLabel ? "sr-only" : undefined}>
-    <span class="text-sm font-medium text-text-dark-50">
+    <span class="text-sm font-medium text-surface-dark-50">
       {label}
     </span>
   </label>
 
   <div class="relative">
     <div class="absolute left-2 top-1/2 -translate-y-1/2">
-      <MaterialIcon color="fill-text-light-25">
+      <MaterialIcon color="fill-surface-light-25">
         <Search />
       </MaterialIcon>
     </div>
@@ -101,7 +101,7 @@
         "pr-12",
         "text-black",
         "border",
-        "border-text-light-50",
+        "border-surface-light-50",
         "pl-8",
       ])}
       {placeholder}
@@ -114,14 +114,14 @@
           "top-1/2",
           "z-10",
           "-translate-y-1/2",
-          "text-text-dark-50",
+          "text-surface-dark-50",
           "transition-transform",
           "-rotate-90",
           "pointer-events-none",
           $open && "rotate-0",
         ])}
       >
-        <MaterialIcon color="fill-text-dark-25">
+        <MaterialIcon color="fill-surface-dark-25">
           <KeyboardArrowDown />
         </MaterialIcon>
       </div>
@@ -169,16 +169,16 @@
             "py-2",
             "pl-4",
             "pr-4",
-            "hover:bg-text-light-95",
-            "data-highlighted:bg-text-light-80",
-            "data-highlighted:text-text-dark-50",
+            "hover:bg-surface-light-95",
+            "data-highlighted:bg-surface-light-80",
+            "data-highlighted:text-surface-dark-50",
             "data-disabled:opacity-50",
           ])}
           data-testid="searchable-select-option"
         >
           {#if selectedValues.includes(option.value)}
-            <div class="check absolute left-2 top-1/2 z-10 text-text-dark-50">
-              <MaterialIcon color="fill-text-dark-25">
+            <div class="check absolute left-2 top-1/2 z-10 text-surface-dark-50">
+              <MaterialIcon color="fill-surface-dark-25">
                 <Check />
               </MaterialIcon>
             </div>
@@ -207,7 +207,7 @@
   @reference "../../styles/global.css";
 
   .check {
-    @apply absolute left-2 top-1/2 text-text;
+    @apply absolute left-2 top-1/2 text-surface;
     translate: 0 calc(-50% + 1px);
   }
 </style>

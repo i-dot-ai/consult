@@ -140,7 +140,7 @@
       type="text"
       bind:value={sourceConsultationId}
       placeholder="e.g. 4d1414d5-9300-447b-b788-50d0bef7e807"
-      class="rounded-sm border border-text-light-50 px-3 py-2 text-sm"
+      class="rounded-sm border border-surface-light-50 px-3 py-2 text-sm"
       required
     />
   </label>
@@ -201,7 +201,7 @@
         </thead>
         <tbody>
           {#each preview.questions as question (question.question_number)}
-            <tr class="border-t hover:bg-text-light-95">
+            <tr class="border-t hover:bg-surface-light-95">
               <td class="py-2 pr-2">{question.question_number}</td>
               <td class="max-w-xs wrap-break-word py-2 pr-2"
                 >{question.question_text}</td
@@ -295,7 +295,7 @@
         </thead>
         <tbody>
           {#each result.questions as question (question.question_number)}
-            <tr class="border-t hover:bg-text-light-95">
+            <tr class="border-t hover:bg-surface-light-95">
               <td class="py-2 pr-2">{question.question_number}</td>
               <td class="max-w-xs wrap-break-word py-2 pr-2"
                 >{question.question_text}</td

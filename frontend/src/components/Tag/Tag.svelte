@@ -32,11 +32,11 @@
     "text-xs",
     variant === "default" &&
       clsx([
-        "bg-text-light-95",
-        "text-text-dark-25",
-        border && "border border-text-light-50",
+        "bg-surface-light-95",
+        "text-surface-dark-25",
+        border && "border border-surface-light-50",
       ]),
-    variant === "dark" && clsx(["bg-text-light-80", "text-text-dark-25"]),
+    variant === "dark" && clsx(["bg-surface-light-80", "text-surface-dark-25"]),
     variant === "primary" && clsx(["bg-primary", "text-white"]),
     variant === "primary-light" &&
       clsx([

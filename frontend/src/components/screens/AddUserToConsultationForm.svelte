@@ -86,7 +86,7 @@
   <textarea
     id="emailsInput"
     rows="3"
-    class="rounded-sm border border-text-light-50 px-3 py-2"
+    class="rounded-sm border border-surface-light-50 px-3 py-2"
     placeholder="Enter one or more email addresses, separated by comma, space, or newline."
     bind:value={emailsInput}
     disabled={sending}></textarea>
@@ -123,7 +123,7 @@
         {#if copySuccess}
           <p class="text-sm text-success">Emails copied to clipboard</p>
         {/if}
-        <a href="/support/users/new" class="text-text-dark-25 underline">
+        <a href="/support/users/new" class="text-surface-dark-25 underline">
           Add these users →
         </a>
       </div>

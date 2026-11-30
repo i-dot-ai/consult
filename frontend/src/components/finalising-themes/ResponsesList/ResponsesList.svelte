@@ -66,8 +66,8 @@
           "last:mb-0",
           "p-2",
           "rounded-lg",
-          "text-text-light-95",
-          "bg-text-light-95",
+          "text-surface-light-95",
+          "bg-surface-light-95",
           "select-none",
         ])}
       >
@@ -76,7 +76,7 @@
     {/each}
   </ol>
 {:else if responses?.length > 0}
-  <p class="mt-2 text-sm text-text">
+  <p class="mt-2 text-sm text-surface">
     Showing a sample of {responses.length} out of a total of {totalCount} answers.
   </p>
   <ol class="mt-2 max-h-80 overflow-y-auto">
@@ -90,8 +90,8 @@
           "last:mb-0",
           "p-2",
           "rounded-lg",
-          "text-text",
-          "bg-text-light-95",
+          "text-surface",
+          "bg-surface-light-95",
         ])}
       >
         <div
@@ -119,5 +119,5 @@
     {/each}
   </ol>
 {:else}
-  <p class="mt-2 text-sm italic text-text">There are no responses</p>
+  <p class="mt-2 text-sm italic text-surface">There are no responses</p>
 {/if}

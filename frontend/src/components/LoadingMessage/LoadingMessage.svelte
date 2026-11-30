@@ -12,7 +12,7 @@
 
 <div transition:slide class="my-8">
   <LoadingIndicator size="5rem" />
-  <p class="text-center text-text">
+  <p class="text-center text-surface">
     {message || "Loading..."}
   </p>
 </div>

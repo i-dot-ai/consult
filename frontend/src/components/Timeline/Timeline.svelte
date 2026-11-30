@@ -37,11 +37,11 @@
         "p-2",
         "rounded-full",
         "border",
-        "border-text-light-50",
+        "border-surface-light-50",
         "bg-white",
       ])}
     >
-      <MaterialIcon size="2rem" color="fill-text">
+      <MaterialIcon size="2rem" color="fill-surface">
         <Icon />
       </MaterialIcon>
     </div>
@@ -68,7 +68,7 @@
           <Tag border={true}>
             <span class="flex items-center gap-2">
               {#if TagIcon}
-                <MaterialIcon color="fill-text" size="0.8rem">
+                <MaterialIcon color="fill-surface" size="0.8rem">
                   <TagIcon />
                 </MaterialIcon>
               {/if}
@@ -79,7 +79,7 @@
         </div>
       {/if}
 
-      <p class="text-text text-sm">
+      <p class="text-surface text-sm">
         {bodyText}
       </p>
     </div>

@@ -103,7 +103,7 @@
               <div class="blink">
                 <Tag>
                   <span
-                    class="select-none bg-text-light-95 text-xs text-text-light-95"
+                    class="select-none bg-surface-light-95 text-xs text-surface-light-95"
                     >skeleton</span
                   >
                 </Tag>
@@ -169,7 +169,7 @@
           title="Respondent ID"
           class={clsx([
             "whitespace-nowrap",
-            skeleton && "blink select-none bg-text-light-95 text-text-light-95",
+            skeleton && "blink select-none bg-surface-light-95 text-surface-light-95",
           ])}
         >
           {#if skeleton}
@@ -185,7 +185,7 @@
                     `?themefinder_id=${respondentDisplayId}&question_id=${questionId}`;
                 }}
               >
-                <MaterialIcon color="fill-text" size="0.8rem">
+                <MaterialIcon color="fill-surface" size="0.8rem">
                   <Person />
                 </MaterialIcon>
 
@@ -200,8 +200,8 @@
     {#if skeleton}
       <p
         class={clsx([
-          "bg-text-light-95",
-          "text-text-light-95",
+          "bg-surface-light-95",
+          "text-surface-light-95",
           "select-none",
           "blink",
         ])}
@@ -226,7 +226,7 @@
 
     {#if themes && themes.length > 0 && !skeleton}
       <footer class={clsx(["flex", "items-center", "gap-1", "flex-wrap"])}>
-        <small class="text-text"> Themes: </small>
+        <small class="text-surface"> Themes: </small>
         {#each themes as theme (theme.id)}
           <Button
             handleClick={() => themeFilters.update(theme.id)}

@@ -93,7 +93,7 @@
   >
     {#each items as item, i (i)}
       <li class="" aria-current={i === currStage ? "page" : undefined}>
-        <a href={item.url} class="block p-4 hover:bg-text-light-95">
+        <a href={item.url} class="block p-4 hover:bg-surface-light-95">
           <div class="flex flex-col items-center justify-start gap-4">
             <div
               data-testid={i > currStage
@@ -104,7 +104,7 @@
               class={clsx([
                 "flex h-8 w-8 items-center justify-center rounded-full ring-3",
                 // future stages
-                i > currStage && "bg-text-light-50 ring-text-light-80",
+                i > currStage && "bg-surface-light-50 ring-surface-light-80",
                 // past stages
                 i < currStage && "bg-success ring-success-light-80",
                 // current stage
@@ -126,7 +126,7 @@
                 "text-center",
                 "text-xs",
                 "lg:min-h-0",
-                i < currStage ? "text-success" : "text-text",
+                i < currStage ? "text-success" : "text-surface",
               ])}>{item.text}</span
             >
           </div>
@@ -149,7 +149,7 @@
 
   <div class="group my-2">
     <Button variant="ghost" href={Routes.HowItWorks} size="sm">
-      <MaterialIcon color="fill-text">
+      <MaterialIcon color="fill-surface">
         <Help />
       </MaterialIcon>
 

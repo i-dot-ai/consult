@@ -27,7 +27,7 @@
     class={clsx([
       "rounded-full",
       "h-2 w-2",
-      active ? "bg-success" : "bg-text-light-80",
+      active ? "bg-success" : "bg-surface-light-80",
       "transition-colors",
     ])}
     data-testid={active ? "dot-active" : "dot-inactive"}

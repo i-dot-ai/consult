@@ -37,7 +37,7 @@
       "p-1",
       "bg-white",
       "border",
-      "border-text-light-50",
+      "border-surface-light-50",
       "rounded-xs",
       "focus:outline-2",
       "focus:outline-warning-light-50",
@@ -81,7 +81,7 @@
 
   {#if variant === "search"}
     <div class="absolute left-2 top-1/2 mt-0.5 -translate-y-1/2 transform">
-      <MaterialIcon color="fill-text" size="1.2rem">
+      <MaterialIcon color="fill-surface" size="1.2rem">
         <Search />
       </MaterialIcon>
     </div>

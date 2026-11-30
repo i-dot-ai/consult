@@ -133,7 +133,7 @@
                     clsx([
                       "group",
                       "w-full",
-                      "hover:bg-text-light-95",
+                      "hover:bg-surface-light-95",
                       "hover:text-primary!",
                     ]),
                 ])}
@@ -159,7 +159,7 @@
                       "p-2",
                       "text-sm",
                       "text-center",
-                      "text-text-dark-25",
+                      "text-surface-dark-25",
                       "transition-colors",
                       "whitespace-nowrap",
                       "hover:text-primary",
@@ -173,7 +173,7 @@
                         expanded && "rotate-90",
                       ])}
                     >
-                      <MaterialIcon size="0.9rem" color="fill-text">
+                      <MaterialIcon size="0.9rem" color="fill-surface">
                         <ChevronRight />
                       </MaterialIcon>
                     </div>
@@ -183,7 +183,7 @@
                     class={clsx([
                       "block",
                       "text-sm",
-                      "text-text-dark-25",
+                      "text-surface-dark-25",
                       "hover:text-primary",
                       "transition-colors",
                       "whitespace-nowrap",
@@ -193,7 +193,7 @@
                   </span>
 
                   <div class="rotate-90">
-                    <MaterialIcon size="0.9rem" color="fill-text">
+                    <MaterialIcon size="0.9rem" color="fill-surface">
                       <ChevronRight />
                     </MaterialIcon>
                   </div>
@@ -213,7 +213,7 @@
                       "right-0",
                       "z-10",
                       "border",
-                      "border-text-light-95",
+                      "border-surface-light-95",
                       "rounded-sm",
                       "bg-white",
                       "shadow-lg",
@@ -258,7 +258,7 @@
     class={clsx([
       "flex",
       "border-b",
-      "border-text-light-80",
+      "border-surface-light-80",
       "p-2",
       "flex-wrap",
       "justify-around",
@@ -294,20 +294,20 @@
             "min-h-4",
             "mx-2",
             "border-l",
-            "border-text-light-50",
+            "border-surface-light-50",
             "self-stretch",
           ])}
         ></div>
       {/if}
 
       <p class="flex flex-wrap">
-        <span class="text-sm text-text-dark-25">
+        <span class="text-sm text-surface-dark-25">
           {subtitle}
         </span>
 
         <!-- Breadcrumb parts -->
         {#each pathParts as pathPart, i (i)}
-          <span class={clsx(["mr-1", "text-xs", "text-text"])}>
+          <span class={clsx(["mr-1", "text-xs", "text-surface"])}>
             <!--
               Only add slash to first item if subtitle is passed to
               avoid having the vertical divider and slash side by side
@@ -327,14 +327,14 @@
           "p-1",
           "rounded-sm",
           "border",
-          "border-text-light-80",
+          "border-surface-light-80",
           "transition-colors",
-          "hover:bg-text-light-95",
+          "hover:bg-surface-light-95",
         ])}
         data-testid="mobile-menu-button"
         onclick={() => (mobileExpanded = !mobileExpanded)}
       >
-        <MaterialIcon size="1.5rem" color="fill-text">
+        <MaterialIcon size="1.5rem" color="fill-surface">
           <Menu />
         </MaterialIcon>
       </button>

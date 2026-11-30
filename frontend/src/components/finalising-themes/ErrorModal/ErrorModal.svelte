@@ -75,7 +75,7 @@
   confirmText={content.confirmText}
   {handleConfirm}
 >
-  <p data-testid="content" class="mb-4 text-sm text-text">
+  <p data-testid="content" class="mb-4 text-sm text-surface">
     {content.message}
   </p>
 </Modal>

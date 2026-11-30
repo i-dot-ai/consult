@@ -104,7 +104,7 @@
           </div>
         </div>
 
-        <p class="text-sm text-text">
+        <p class="text-sm text-surface">
           {theme.description}
         </p>
 
@@ -156,7 +156,7 @@
       {#if showResponses && !disabled}
         <aside
           transition:fly={{ x: 300 }}
-          class="grow pt-4 sm:ml-4 sm:w-2/3 sm:border-l sm:border-text-light-80 sm:pl-4 sm:pt-0"
+          class="grow pt-4 sm:ml-4 sm:w-2/3 sm:border-l sm:border-surface-light-80 sm:pl-4 sm:pt-0"
         >
           <ResponsesList
             variant="generated"

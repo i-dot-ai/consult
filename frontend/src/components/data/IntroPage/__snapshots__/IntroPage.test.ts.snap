@@ -5,7 +5,7 @@ exports[`IntroPage > should match snapshot 1`] = `
   <section>
     <!---->
     <h2
-      class="text-text-dark-25 text-lg"
+      class="text-surface-dark-25 text-lg"
     >
       <!---->
       <!---->
@@ -22,7 +22,7 @@ exports[`IntroPage > should match snapshot 1`] = `
     <!---->
      
     <p
-      class="text-text text-md"
+      class="text-surface text-md"
     >
       Prepare and structure your data ready for AI analysis. 
       <br />
@@ -36,7 +36,7 @@ exports[`IntroPage > should match snapshot 1`] = `
   >
     <!---->
     <h3
-      class="text-text-dark-25 text-md"
+      class="text-surface-dark-25 text-md"
     >
       <!---->
       <!---->
@@ -53,7 +53,7 @@ exports[`IntroPage > should match snapshot 1`] = `
     <!---->
      
     <p
-      class="text-text text-xs my-4"
+      class="text-surface text-xs my-4"
     >
       You'll complete 5 individual steps, organised into 3 phases:
     </p>
@@ -106,7 +106,7 @@ exports[`IntroPage > should match snapshot 1`] = `
         </h3>
          
         <p
-          class="text-text text-xs text-center"
+          class="text-surface text-xs text-center"
         >
           Export from your collection tool and get to know your data
         </p>
@@ -176,7 +176,7 @@ exports[`IntroPage > should match snapshot 1`] = `
         </h3>
          
         <p
-          class="text-text text-xs text-center"
+          class="text-surface text-xs text-center"
         >
           Upload your file and review validation results
         </p>
@@ -187,7 +187,7 @@ exports[`IntroPage > should match snapshot 1`] = `
         >
           <svg
             aria-hidden="true"
-            class="fill-text"
+            class="fill-surface"
             height="1.5rem"
             viewBox="0 -960 960 960"
             width="1.5rem"
@@ -246,7 +246,7 @@ exports[`IntroPage > should match snapshot 1`] = `
         </h3>
          
         <p
-          class="text-text text-xs text-center"
+          class="text-surface text-xs text-center"
         >
           Confirm question types and configure closed questions
         </p>
@@ -263,7 +263,7 @@ exports[`IntroPage > should match snapshot 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-text-light-50 bg-success text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-text-light-80 hover:border-success hover:text-success svelte-1d0mdzt"
+      class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-surface-light-50 bg-success text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:border-success hover:text-success svelte-1d0mdzt"
       data-variant="approve"
       role="button"
       tabindex="0"

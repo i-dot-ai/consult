@@ -83,7 +83,7 @@
       </div>
 
       {#if $userUpdateStore.isLoading}
-        <div class="flex items-center gap-2 text-sm text-text">
+        <div class="flex items-center gap-2 text-sm text-surface">
           <div class="grow-0">
             <LoadingIndicator size="1rem" />
           </div>

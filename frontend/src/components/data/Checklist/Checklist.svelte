@@ -38,7 +38,7 @@
 
   <div class="mt-4">
     {#if items.length === 0}
-      <p class={clsx(["w-full", "text-text", "text-sm"])}>
+      <p class={clsx(["w-full", "text-surface", "text-sm"])}>
         No checklist items available
       </p>
     {/if}
@@ -46,7 +46,7 @@
     {#each items as item (item.id)}
       <div
         class={clsx(
-          "bg-text-light-95",
+          "bg-surface-light-95",
           "shadow-sm",
           "text-xs",
           "p-2",
@@ -102,7 +102,7 @@
             <div
               id={`${item.id}-details`}
               transition:slide
-              class="my-2 rounded-lg bg-white p-2 text-text"
+              class="my-2 rounded-lg bg-white p-2 text-surface"
             >
               {#if typeof item.text === "string"}
                 {item.text}

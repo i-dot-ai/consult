@@ -177,11 +177,11 @@
 
 <div
   class={clsx([
-    "flex flex-wrap items-start gap-4 border-t border-text-light-80 px-7 py-4",
-    changeTags.length > 0 && "bg-text-light-95",
+    "flex flex-wrap items-start gap-4 border-t border-surface-light-80 px-7 py-4",
+    changeTags.length > 0 && "bg-surface-light-95",
   ])}
 >
-  <span class="w-16 shrink-0 pt-1.5 text-md text-text">
+  <span class="w-16 shrink-0 pt-1.5 text-md text-surface">
     Q{question.number}
   </span>
   <div class="min-w-48 flex-1 pt-1.5">
@@ -219,14 +219,14 @@
         </div>
       </div>
     {:else}
-      <p class="text-md text-text-dark-50">{question.text}</p>
+      <p class="text-md text-surface-dark-50">{question.text}</p>
     {/if}
     {#if changeTags.length > 0}
       <div class="mt-2 flex flex-wrap gap-2">
         {#each changeTags as tag (tag)}
           <Tag border={true}>
             <span class="flex items-center gap-1">
-              <MaterialIcon color="fill-text" size="0.8rem">
+              <MaterialIcon color="fill-surface" size="0.8rem">
                 <EditSquare />
               </MaterialIcon>
               {tag}
@@ -248,20 +248,20 @@
       </Button>
     </div>
     {#if showAnswers}
-      <div class="mt-3 rounded-lg bg-text-light-95 p-3 text-sm">
+      <div class="mt-3 rounded-lg bg-surface-light-95 p-3 text-sm">
         {#if answersFailed}
-          <p class="text-text">No answers for this question.</p>
+          <p class="text-surface">No answers for this question.</p>
         {:else if answers === undefined}
-          <p class="text-text">Loading answers...</p>
+          <p class="text-surface">Loading answers...</p>
         {:else if answers.length === 0}
-          <p class="text-text">No answers for this question.</p>
+          <p class="text-surface">No answers for this question.</p>
         {:else}
-          <p class="mb-1.5 text-xs text-text">
+          <p class="mb-1.5 text-xs text-surface">
             A sample. {answers.length} of {question.response_count} answers to this
             question
           </p>
           {#each answers as text, index (index)}
-            <p class="leading-relaxed text-text-dark-50 not-last:mb-2">
+            <p class="leading-relaxed text-surface-dark-50 not-last:mb-2">
               {text}
             </p>
           {/each}
@@ -272,7 +272,7 @@
     {#if question.type === "closed"}
       {#if proposed && !linking && linkedQuestions.length === 0}
         <div
-          class="mt-2 rounded-lg bg-text-light-95 p-3 text-sm leading-relaxed text-text"
+          class="mt-2 rounded-lg bg-surface-light-95 p-3 text-sm leading-relaxed text-surface"
           role="group"
           aria-label={`Suggested link for question ${question.number}`}
         >
@@ -295,7 +295,7 @@
       {:else if linking}
         <div class="mt-2">
           {#if linkTargets.length === 0}
-            <p class="text-sm text-text">
+            <p class="text-sm text-surface">
               Set an open question first, then link it to this one.
             </p>
           {:else}
@@ -336,7 +336,7 @@
           {#each linkedQuestions as linked (linked.id)}
             <Tag border={true} wrap={true}>
               <span class="flex flex-wrap items-center gap-1">
-                <MaterialIcon color="fill-text" size="0.8rem">
+                <MaterialIcon color="fill-surface" size="0.8rem">
                   <Link />
                 </MaterialIcon>
                 Explains Q{linked.number}. Its answers can be filtered by this
@@ -401,7 +401,7 @@
   @reference "../../../styles/global.css";
 
   .type-cell :global(label) {
-    @apply text-sm text-text md:text-sm;
+    @apply text-sm text-surface md:text-sm;
   }
 
   .link-picker :global(label) {

@@ -154,11 +154,11 @@
               {@const user = availableUsers.find((u) => u.id === userId)}
               {#if user}
                 <span
-                  class="inline-flex items-center gap-1 rounded-full border border-text-light-80 bg-text-light-95 px-2 py-0.5 text-xs text-text-dark-25"
+                  class="inline-flex items-center gap-1 rounded-full border border-surface-light-80 bg-surface-light-95 px-2 py-0.5 text-xs text-surface-dark-25"
                 >
                   {user.email}
                   <button
-                    class="text-text hover:text-text"
+                    class="text-surface hover:text-surface"
                     onclick={() => {
                       selectedUserIds = selectedUserIds.filter(
                         (id) => id !== userId,
@@ -172,7 +172,7 @@
               {/if}
             {/each}
             <button
-              class="text-xs text-text underline hover:text-text"
+              class="text-xs text-surface underline hover:text-surface"
               onclick={() => {
                 selectedUserIds = [];
                 fetchEvaluation();
@@ -181,7 +181,7 @@
               Clear all
             </button>
           </div>
-          <p class="mt-2 text-xs text-text">
+          <p class="mt-2 text-xs text-surface">
             Showing only responses read by {selectedUserIds.length === 1
               ? "this user"
               : "these users"}. F1 compares original AI assignments against
@@ -238,7 +238,7 @@
   <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
     <div class="rounded-lg border p-4">
       <div class="text-2xl font-bold">{data.summary.responses_read}</div>
-      <div class="text-sm text-text">
+      <div class="text-sm text-surface">
         of {data.summary.responses} responses read ({formatPercent(
           data.summary.responses_read,
           data.summary.responses,
@@ -247,7 +247,7 @@
     </div>
     <div class="rounded-lg border p-4">
       <div class="text-2xl font-bold">{data.summary.responses_edited}</div>
-      <div class="text-sm text-text">
+      <div class="text-sm text-surface">
         of {data.summary.responses_read} read were edited ({formatPercent(
           data.summary.responses_edited,
           data.summary.responses_read,
@@ -256,13 +256,13 @@
     </div>
     <div class="rounded-lg border p-4">
       <div class="text-2xl font-bold">{formatF1(data.summary.f1)}</div>
-      <div class="text-sm text-text">F1 score</div>
+      <div class="text-sm text-surface">F1 score</div>
     </div>
     <div class="rounded-lg border p-4">
       <div class="text-2xl font-bold">
         {formatF1(data.summary.f1_all_themes)}
       </div>
-      <div class="text-sm text-text">F1 score (all themes)</div>
+      <div class="text-sm text-surface">F1 score (all themes)</div>
     </div>
   </div>
 
@@ -283,7 +283,7 @@
       </span>
     {/if}
     {#if questionsNeedingMoreReads > 0}
-      <span class="rounded-full bg-text-light-95 px-3 py-1 text-text">
+      <span class="rounded-full bg-surface-light-95 px-3 py-1 text-surface">
         {questionsNeedingMoreReads} questions need more responses read
       </span>
     {/if}
@@ -325,7 +325,7 @@
                 {question.text}
               </a>
               {#if warning}
-                <p class="mt-1 text-sm italic text-text">{warning}</p>
+                <p class="mt-1 text-sm italic text-surface">{warning}</p>
               {/if}
             </td>
             <td class="py-2 pr-4">{question.responses}</td>

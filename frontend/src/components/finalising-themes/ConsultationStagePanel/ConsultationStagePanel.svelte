@@ -83,24 +83,24 @@
 </script>
 
 {#snippet finalisingInProgressContent()}
-  <p class="my-4 text-center text-sm text-text">
+  <p class="my-4 text-center text-sm text-surface">
     Review and sign off themes for each consultation question.
     {finalisedQuestionCount} of {questionsCount} questions signed off.
   </p>
 
-  <p class="my-4 text-center text-sm text-text">
+  <p class="my-4 text-center text-sm text-surface">
     <strong>Next:</strong> Once all questions are signed off, you can confirm and
     proceed to AI assignment.
   </p>
 {/snippet}
 
 {#snippet finalisingCompleteContent()}
-  <p class="my-4 text-center text-sm text-text">
+  <p class="my-4 text-center text-sm text-surface">
     You have successfully reviewed and signed off themes for all {questionsCount}
     consultation questions.
   </p>
 
-  <p class="my-4 text-center text-sm text-text">
+  <p class="my-4 text-center text-sm text-surface">
     <strong>Next:</strong> Confirm and proceed to the AI assignment phase where responses
     will be assigned to your selected themes.
   </p>
@@ -122,30 +122,30 @@
 {/snippet}
 
 {#snippet assigningContent()}
-  <p class="my-4 text-center text-sm text-text">
+  <p class="my-4 text-center text-sm text-surface">
     You have completed finalising themes phase for all {questionsCount} consultation
     questions.
   </p>
 
-  <p class="my-4 text-center text-sm text-text">
+  <p class="my-4 text-center text-sm text-surface">
     AI is currently assigning consultation responses to your selected themes.
     This process analyses each response and assigns it to the most relevant
     themes you've selected.
   </p>
 
-  <p class="my-4 text-center text-sm text-text">
+  <p class="my-4 text-center text-sm text-surface">
     <strong>Next:</strong> When assigning themes is complete, you'll be able to access
     the Analysis Dashboard to view all assigned responses and detailed insights.
   </p>
 {/snippet}
 
 {#snippet analysisContent()}
-  <p class="my-4 text-center text-sm text-text">
+  <p class="my-4 text-center text-sm text-surface">
     All consultation responses have been successfully assigned against your
     selected themes.
   </p>
 
-  <p class="my-4 text-center text-sm text-text">
+  <p class="my-4 text-center text-sm text-surface">
     <strong>Next:</strong> View the mapped data in the
     <a
       class="text-success hover:underline"
@@ -171,12 +171,12 @@
     <div
       class={clsx("my-2 rounded-full p-2", {
         "bg-success": status === "done",
-        "bg-text-light-80": status === "todo",
+        "bg-surface-light-80": status === "todo",
         "bg-success ring-4 ring-success-light-50": status === "current",
       })}
     >
       <MaterialIcon
-        color={status === "todo" ? "fill-text" : "fill-white"}
+        color={status === "todo" ? "fill-surface" : "fill-white"}
         size="1.2rem"
       >
         <Icon />
@@ -199,7 +199,7 @@
         "gap-4",
         "text-xs",
         "text-center",
-        "text-text-dark-25",
+        "text-surface-dark-25",
         "mb-8",
         "w-3/4",
         "mx-auto",

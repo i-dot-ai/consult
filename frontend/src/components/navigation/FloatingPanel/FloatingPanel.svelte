@@ -101,7 +101,7 @@
 
     <div class="absolute right-0 top-0 m-4">
       <Button variant="ghost" handleClick={() => (isOpen = false)}>
-        <MaterialIcon color="fill-text">
+        <MaterialIcon color="fill-surface">
           <Close />
         </MaterialIcon>
       </Button>

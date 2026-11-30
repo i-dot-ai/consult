@@ -35,21 +35,21 @@
     border &&
       clsx([
         "border",
-        variant === "default" && "border-text-light-80",
+        variant === "default" && "border-surface-light-80",
         variant === "primary" && "border-primary-light-80",
         variant === "approve" && "border-success-light-80",
         variant === "approve-dark" && "border-success",
-        variant === "white" && "border-text-light-80",
-        variant === "gray" && "border-text-light-50",
+        variant === "white" && "border-surface-light-80",
+        variant === "gray" && "border-surface-light-50",
       ]),
     bg &&
       clsx([
-        variant === "default" && "bg-text-light-95",
+        variant === "default" && "bg-surface-light-95",
         variant === "primary" && "bg-primary-light-95",
         variant === "approve" && "bg-success-light-95",
-        variant === "approve-dark" && "bg-text-light-95",
+        variant === "approve-dark" && "bg-surface-light-95",
         variant === "white" && "bg-white",
-        variant === "gray" && "bg-text-light-95",
+        variant === "gray" && "bg-surface-light-95",
       ]),
   ])}
 >

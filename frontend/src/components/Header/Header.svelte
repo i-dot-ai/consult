@@ -90,7 +90,7 @@
             "text-md",
             "font-medium",
             "uppercase",
-            "bg-text",
+            "bg-surface",
             "hidden",
             "sm:block",
           ])}
