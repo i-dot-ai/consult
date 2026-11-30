@@ -33,7 +33,7 @@ from consultations.api_v2.serializers import (
     ConsultationUserAssignmentSerializerV2,
 )
 from consultations.models import Consultation, FileUpload
-from data_pipeline.jobs import start_find_themes
+from data_pipeline.jobs import process_find_themes
 from data_pipeline.sync.consultation_inputs import (
     assign_consultation_code,
     sync_has_free_text_with_type,
@@ -290,7 +290,7 @@ class ConsultationViewSet(
                     status=status.HTTP_400_BAD_REQUEST,
                 )
             try:
-                start_find_themes.delay(consultation.id, request.user.id)
+                process_find_themes.delay(consultation.id, request.user.id)
             except Exception as enqueue_error:
                 try:
                     consultation_rerolled = Consultation.objects.filter(

@@ -30,11 +30,21 @@ BASE_PREFIX = "app_data/consultations"
 
 
 class ThemeNodeList(BaseModel):
+    """Serializable collection written to each question's output file."""
+
     theme_nodes: list[ThemeNode]
 
 
 def download_consultation_inputs(consultation_code: str, destination: Path) -> None:
-    """Download the existing ThemeFinder S3 input contract into a temporary directory."""
+    """Download a consultation's ThemeFinder inputs from S3.
+
+    Recreates the input directory structure beneath ``destination`` and downloads
+    only the CSV, JSON, and JSONL files consumed by the find-themes pipeline.
+
+    Args:
+        consultation_code: Code identifying the consultation's S3 prefix.
+        destination: Local consultation directory in which to create ``inputs``.
+    """
     prefix = f"{BASE_PREFIX}/{consultation_code}/inputs/"
     s3 = boto3.client("s3")
     paginator = s3.get_paginator("list_objects_v2")
@@ -63,7 +73,13 @@ def download_consultation_inputs(consultation_code: str, destination: Path) -> N
 def upload_find_themes_outputs(
     consultation_code: str, run_date: str, output_directory: Path
 ) -> None:
-    """Upload generated files without exposing the worker's temporary local path in S3."""
+    """Upload generated theme files to the consultation's S3 output prefix.
+
+    Args:
+        consultation_code: Code identifying the consultation's S3 prefix.
+        run_date: Unique prefix identifying this find-themes run.
+        output_directory: Local directory containing per-question output files.
+    """
     s3 = boto3.client("s3")
     for local_path in output_directory.rglob("*"):
         if not local_path.is_file():
@@ -82,6 +98,16 @@ def upload_find_themes_outputs(
 def load_question(
     consultation_directory: Path, question_directory: str
 ) -> tuple[str, pd.DataFrame]:
+    """Load one question and its free-text responses from local pipeline inputs.
+
+    Args:
+        consultation_directory: Local root of the downloaded consultation data.
+        question_directory: Name of the question directory beneath ``inputs``.
+
+    Returns:
+        The question text and a DataFrame whose response columns use ThemeFinder's
+        expected names.
+    """
     question_path = consultation_directory / "inputs" / question_directory / "question.json"
     responses_path = consultation_directory / "inputs" / question_directory / "responses.jsonl"
 
@@ -98,6 +124,16 @@ def load_question(
 
 
 async def generate_themes(question: str, responses_df: pd.DataFrame, llm) -> pd.DataFrame:
+    """Generate, condense, and refine themes for a question's responses.
+
+    Args:
+        question: Consultation question text used to guide theme generation.
+        responses_df: Free-text responses in ThemeFinder's expected schema.
+        llm: Language model used by the ThemeFinder tasks.
+
+    Returns:
+        The refined themes produced by the final ThemeFinder task.
+    """
     generated, _ = await theme_generation(responses_df, llm, question=question, partition_key=None)
     condensed, _ = await theme_condensation(generated, llm, question=question)
     refined, _ = await theme_refinement(condensed, llm, question=question)
@@ -110,6 +146,20 @@ async def cluster_themes(
     max_cluster_iterations: int = 0,
     target_themes: int = 10,
 ) -> pd.DataFrame | None:
+    """Cluster refined themes into a smaller hierarchical theme set.
+
+    Empty results and exceptions are retried up to three times. Exhausting those
+    attempts returns ``None`` so the caller can retain the unclustered themes.
+
+    Args:
+        refined_themes_df: Refined themes with a colon-separated ``topic`` column.
+        llm: Language model used by the ThemeFinder clusterer.
+        max_cluster_iterations: Maximum clustering iterations per attempt.
+        target_themes: Desired number of themes after clustering.
+
+    Returns:
+        A DataFrame of clustered themes, or ``None`` when clustering fails.
+    """
     refined_themes_df[["topic_label", "topic_description"]] = refined_themes_df["topic"].str.split(
         ":", n=1, expand=True
     )
@@ -122,23 +172,35 @@ async def cluster_themes(
         )
         for _, row in refined_themes_df.iterrows()
     ]
-    agent = ThemeClusteringAgent(llm, initial_themes, target_themes=target_themes)
+    clusterer = ThemeClusteringAgent(llm, initial_themes, target_themes=target_themes)
+    logger.info(
+        "Clustering themes with max_iterations={max_iterations}, target_themes={target_themes}",
+        max_iterations=max_cluster_iterations,
+        target_themes=target_themes,
+    )
 
-    for attempt in range(3):
+    max_attempts = 3
+    for attempt in range(max_attempts):
         try:
-            themes = await agent.cluster_themes(
+            themes = await clusterer.cluster_themes(
                 max_iterations=max_cluster_iterations, target_themes=target_themes
             )
+            # The clusterer can complete without raising but produce no valid clusters;
+            # an empty result is unusable, so treat it as a failed attempt and retry.
             if len(themes) > 0:
                 return themes
         except Exception:
             logger.exception("Theme clustering failed on attempt {attempt}", attempt=attempt + 1)
 
-    logger.warning("Theme clustering failed after 3 attempts; using unclustered themes")
+    logger.warning(
+        "Theme clustering failed after {max_attempts} attempts; using unclustered themes",
+        max_attempts=max_attempts,
+    )
     return None
 
 
 def _refined_theme_to_node(row) -> ThemeNode:
+    """Convert an unclustered refined-theme row to a root-level theme node."""
     topic_label, topic_description = row["topic"].split(":", 1)
     return ThemeNode(
         topic_id=row["topic_id"],
@@ -153,7 +215,16 @@ def _refined_theme_to_node(row) -> ThemeNode:
 def _send_quality_notification(
     consultation_code: str, question_directory: str, themes: list[ThemeNode]
 ) -> None:
-    """Preserve the existing ThemeFinder quality notification sent for each question."""
+    """Evaluate a question's theme set and send its quality result to Slack.
+
+    If no webhook is configured, the notification is skipped. Non-successful HTTP
+    responses are logged for investigation.
+
+    Args:
+        consultation_code: Code identifying the consultation.
+        question_directory: Directory name identifying the processed question.
+        themes: Generated theme hierarchy to evaluate.
+    """
     client = OpenAI(
         base_url=os.environ["LLM_GATEWAY_URL"],
         api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
@@ -189,6 +260,25 @@ def _send_quality_notification(
 async def process_consultation(
     consultation_directory: Path, consultation_code: str, model_name: str, run_date: str
 ) -> Path:
+    """Generate and validate themes for every free-text question in a consultation.
+
+    Closed and multiple-choice questions are skipped. Each successful question is
+    written beneath the run-specific output directory and receives a quality
+    notification. Processing continues after a question failure, then raises once all
+    questions have been attempted so callers do not upload an incomplete run.
+
+    Args:
+        consultation_directory: Local root of the downloaded consultation data.
+        consultation_code: Code identifying the consultation in logs and notifications.
+        model_name: LLM Gateway model used by ThemeFinder.
+        run_date: Unique prefix identifying this find-themes run.
+
+    Returns:
+        The local run-specific directory containing per-question output files.
+
+    Raises:
+        RuntimeError: If theme discovery fails for one or more questions.
+    """
     llm = OpenAILLM(
         model=model_name,
         request_kwargs={"temperature": 0},
@@ -200,8 +290,14 @@ async def process_consultation(
 
     for question_path in sorted((consultation_directory / "inputs").iterdir()):
         if not question_path.is_dir() or "question" not in question_path.name:
+            logger.info(
+                "Skipping input entry {input_path}: not a question directory",
+                input_path=str(question_path),
+            )
             continue
         with structlog.contextvars.bound_contextvars(question_id=question_path.name):
+            # Closed and multiple-choice questions have no free-text responses to find
+            # themes in, so skip them rather than raising a FileNotFoundError.
             responses_path = question_path / "responses.jsonl"
             if not responses_path.exists():
                 logger.info(
@@ -214,16 +310,21 @@ async def process_consultation(
                 themes: list[ThemeNode]
                 if len(refined) > 20:
                     clustered = await cluster_themes(refined, llm)
-                    themes = (
-                        [ThemeNode(**row) for _, row in clustered.iterrows()]
-                        if clustered is not None
-                        else [_refined_theme_to_node(row) for _, row in refined.iterrows()]
-                    )
+                    if clustered is not None:
+                        themes = [ThemeNode(**row) for _, row in clustered.iterrows()]
+                    else:
+                        logger.info("Clustering failed, using unclustered themes")
+                        themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
                 else:
                     themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
 
                 question_output = output_directory / question_path.name
-                question_output.mkdir(parents=True, exist_ok=True)
+                if not question_output.exists():
+                    question_output.mkdir(parents=True)
+                    logger.info(
+                        "Created outputs directory at: {output_directory}",
+                        output_directory=str(question_output),
+                    )
                 (question_output / "clustered_themes.json").write_text(
                     ThemeNodeList(theme_nodes=themes).model_dump_json()
                 )
@@ -240,7 +341,19 @@ async def process_consultation(
 
 
 def find_themes(consultation_code: str, model_name: str) -> str:
-    """Run the former Batch script inside the worker and return its S3 run date."""
+    """Run theme discovery locally in the worker and upload its outputs to S3.
+
+    Inputs are downloaded into a temporary directory and removed after processing.
+    Each invocation uses a unique timestamp prefix so retries cannot import stale
+    output from an earlier run.
+
+    Args:
+        consultation_code: Code identifying the consultation and its S3 data.
+        model_name: LLM Gateway model used by ThemeFinder.
+
+    Returns:
+        The unique S3 run prefix containing the uploaded outputs.
+    """
     # A unique run prefix prevents retries from importing stale files from an earlier run.
     run_date = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d_%H-%M-%S-%f")
     with tempfile.TemporaryDirectory(prefix=f"find-themes-{consultation_code}-") as temporary:

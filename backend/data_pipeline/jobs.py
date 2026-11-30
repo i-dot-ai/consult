@@ -45,25 +45,24 @@ def complete_find_themes(
     consultation = Consultation.objects.get(code=consultation_code)
     export_candidate_themes_to_s3(consultation)
 
-    # Discovery is durable before the separately managed mapping job is submitted.
-    consultation.stage = Consultation.Stage.FINALISING_THEMES
-    consultation.running_job = None
-    consultation.save(update_fields=["stage", "running_job"])
-
     resolved_user_id = int(user_id) if user_id is not None else consultation.created_by_id
     if resolved_user_id is None:
         raise ValueError(
             f"No user available to start candidate-theme mapping for '{consultation_code}'"
         )
     resolved_model_name = model_name or consultation.model_name or Consultation.ModelName.GPT_41
-    batch.submit_job(
-        job_type="ASSIGN_THEMES",
-        consultation_code=consultation.code,
-        consultation_name=consultation.title,
-        user_id=resolved_user_id,
-        model_name=resolved_model_name,
-        assignment_target="candidate_themes",
-    )
+    with transaction.atomic():
+        consultation.stage = Consultation.Stage.FINALISING_THEMES
+        consultation.running_job = None
+        consultation.save(update_fields=["stage", "running_job"])
+        batch.submit_job(
+            job_type="ASSIGN_THEMES",
+            consultation_code=consultation.code,
+            consultation_name=consultation.title,
+            user_id=resolved_user_id,
+            model_name=resolved_model_name,
+            assignment_target="candidate_themes",
+        )
 
 
 @job(
@@ -71,7 +70,7 @@ def complete_find_themes(
     timeout=86400,
     on_failure=reset_find_themes_after_worker_failure,
 )  # Theme discovery can run for several hours.
-def start_find_themes(consultation_id: UUID, user_id: int) -> str:
+def process_find_themes(consultation_id: UUID, user_id: int) -> str:
     """Run theme discovery, persist its results, then start candidate-theme mapping."""
     context_id = get_or_create_context_id()
     rq_job = get_current_job()

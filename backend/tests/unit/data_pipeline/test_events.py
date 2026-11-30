@@ -5,9 +5,8 @@ from data_pipeline.events import publish_find_themes_event
 
 
 @patch("data_pipeline.events.boto3")
-@patch("data_pipeline.events.settings")
-def test_publish_find_themes_event_uses_worker_event_contract(settings, boto3):
-    settings.ENVIRONMENT = "DEPLOYED"
+@patch("data_pipeline.events.HostingEnvironment.is_deployed", return_value=True)
+def test_publish_find_themes_event_uses_worker_event_contract(is_deployed, boto3):
     client = Mock()
     boto3.client.return_value = client
 
@@ -27,10 +26,8 @@ def test_publish_find_themes_event_uses_worker_event_contract(settings, boto3):
 
 
 @patch("data_pipeline.events.boto3")
-@patch("data_pipeline.events.settings")
-def test_publish_find_themes_event_is_disabled_locally(settings, boto3):
-    settings.ENVIRONMENT = "LOCAL"
-
+@patch("data_pipeline.events.HostingEnvironment.is_deployed", return_value=False)
+def test_publish_find_themes_event_is_disabled_locally(is_deployed, boto3):
     publish_find_themes_event(
         status="RUNNING",
         consultation_code="consultation-code",
@@ -45,9 +42,8 @@ def test_publish_find_themes_event_is_disabled_locally(settings, boto3):
 
 @patch("data_pipeline.events.logger")
 @patch("data_pipeline.events.boto3")
-@patch("data_pipeline.events.settings")
-def test_publish_find_themes_event_logs_partial_failure(settings, boto3, logger):
-    settings.ENVIRONMENT = "DEPLOYED"
+@patch("data_pipeline.events.HostingEnvironment.is_deployed", return_value=True)
+def test_publish_find_themes_event_logs_partial_failure(is_deployed, boto3, logger):
     boto3.client.return_value.put_events.return_value = {
         "FailedEntryCount": 1,
         "Entries": [{"ErrorCode": "InternalFailure"}],
