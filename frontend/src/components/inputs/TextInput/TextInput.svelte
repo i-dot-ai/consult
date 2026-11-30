@@ -35,6 +35,7 @@
     class={clsx([
       "h-9 w-full",
       "p-1",
+      "bg-white",
       "border",
       "border-text-light-50",
       "rounded-xs",
