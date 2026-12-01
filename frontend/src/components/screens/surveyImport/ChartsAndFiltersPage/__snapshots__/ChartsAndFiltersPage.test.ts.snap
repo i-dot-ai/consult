@@ -115,7 +115,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           class="ml-auto flex shrink-0 items-center gap-2"
         >
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-warning bg-warning-light-95 border border-warning-light-80"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-warning-dark-50 bg-warning-light-80 border border-warning-light-80"
           >
             Needs a name
             <!---->
@@ -123,7 +123,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           <!---->
            
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50"
           >
             2 answers
             <!---->
@@ -131,7 +131,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           <!---->
            
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50"
           >
             Hybrid
             <!---->
@@ -198,7 +198,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           class="ml-auto flex shrink-0 items-center gap-2"
         >
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-warning bg-warning-light-95 border border-warning-light-80"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-warning-dark-50 bg-warning-light-80 border border-warning-light-80"
           >
             Needs a name
             <!---->
@@ -206,7 +206,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           <!---->
            
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50"
           >
             3 answers
             <!---->
@@ -214,7 +214,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           <!---->
            
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50"
           >
             Demographic
             <!---->
@@ -781,7 +781,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           <!---->
            
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50"
           >
             3 answers
             <!---->
@@ -789,7 +789,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           <!---->
            
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50"
           >
             Demographic
             <!---->
@@ -856,7 +856,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           class="ml-auto flex shrink-0 items-center gap-2"
         >
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-warning bg-warning-light-95 border border-warning-light-80"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-warning-dark-50 bg-warning-light-80 border border-warning-light-80"
           >
             Needs a name
             <!---->
@@ -864,7 +864,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           <!---->
            
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50"
           >
             4 answers
             <!---->
@@ -872,7 +872,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           <!---->
            
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50"
           >
             Filter
             <!---->

@@ -156,7 +156,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
             data-testid="themes-finalised-pill"
           >
             <div
-              class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-primary-light-95 text-primary border border-primary-light-80"
+              class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-primary-light-80 text-primary-dark-50 border border-primary-light-80"
             >
               <!---->
               <svg
@@ -269,7 +269,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
               </h3>
                
               <div
-                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-success bg-success-light-95 border border-success-light-80"
+                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-success-dark-50 bg-success-light-80 border border-success-light-80"
               >
                 Signed Off
                 <!---->
@@ -294,7 +294,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot after loading 1
               </h3>
                
               <div
-                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-success bg-success-light-95 border border-success-light-80"
+                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-success-dark-50 bg-success-light-80 border border-success-light-80"
               >
                 Signed Off
                 <!---->
@@ -505,7 +505,7 @@ exports[`FinalisingThemesDetailCompleted > should match snapshot initially 1`] =
             data-testid="themes-finalised-pill"
           >
             <div
-              class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-primary-light-95 text-primary border border-primary-light-80"
+              class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-primary-light-80 text-primary-dark-50 border border-primary-light-80"
             >
               <!---->
               <svg

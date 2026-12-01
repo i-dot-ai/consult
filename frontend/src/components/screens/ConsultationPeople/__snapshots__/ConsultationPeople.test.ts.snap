@@ -158,7 +158,7 @@ exports[`ConsultationPeople > matches snapshot 1`] = `
                   </span>
                    
                   <div
-                    class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25"
+                    class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50"
                   >
                     Creator
                     <!---->

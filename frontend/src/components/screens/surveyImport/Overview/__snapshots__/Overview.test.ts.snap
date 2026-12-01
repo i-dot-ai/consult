@@ -308,7 +308,7 @@ exports[`Overview > should match snapshot after loading 1`] = `
               class="my-2"
             >
               <div
-                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25 border border-surface-light-50"
+                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50 border border-surface-light-50"
               >
                 <span
                   class="flex items-center gap-2"
@@ -385,7 +385,7 @@ exports[`Overview > should match snapshot after loading 1`] = `
               class="my-2"
             >
               <div
-                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25 border border-surface-light-50"
+                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50 border border-surface-light-50"
               >
                 <span
                   class="flex items-center gap-2"
@@ -1162,7 +1162,7 @@ exports[`Overview > should match snapshot initially 1`] = `
               class="my-2"
             >
               <div
-                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25 border border-surface-light-50"
+                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50 border border-surface-light-50"
               >
                 <span
                   class="flex items-center gap-2"
@@ -1239,7 +1239,7 @@ exports[`Overview > should match snapshot initially 1`] = `
               class="my-2"
             >
               <div
-                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25 border border-surface-light-50"
+                class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50 border border-surface-light-50"
               >
                 <span
                   class="flex items-center gap-2"

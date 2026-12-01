@@ -152,7 +152,7 @@ exports[`ConsultationView > should match snapshot after loading 1`] = `
           class="mb-3"
         >
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-success bg-success-light-95 border border-success-light-80"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-success-dark-50 bg-success-light-80 border border-success-light-80"
           >
             Analysis
             <!---->
@@ -384,7 +384,7 @@ exports[`ConsultationView > should match snapshot initially 1`] = `
           class="mb-3"
         >
           <div
-            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-95 text-surface-dark-25"
+            class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50"
           >
             
             <!---->

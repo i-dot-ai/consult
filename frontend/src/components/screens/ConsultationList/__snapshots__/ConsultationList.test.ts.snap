@@ -405,7 +405,7 @@ exports[`ConsultationList > should match snapshot after loading 1`] = `
                 <!---->
                 <!---->
                 <div
-                  class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-success bg-success-light-95 border border-success-light-80"
+                  class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-success-dark-50 bg-success-light-80 border border-success-light-80"
                 >
                   Analysis
                   <!---->
@@ -603,7 +603,7 @@ exports[`ConsultationList > should match snapshot after loading 1`] = `
                 <!---->
                 <!---->
                 <div
-                  class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-warning bg-warning-light-95 border border-warning-light-80"
+                  class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs text-warning-dark-50 bg-warning-light-80 border border-warning-light-80"
                 >
                   Finalising themes
                   <!---->
