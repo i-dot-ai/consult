@@ -144,7 +144,7 @@ module "frontend" {
 
   container_port = local.frontend_port
   cpu            = 1024
-  memory         = 2048
+  memory         = 4096
 
   health_check = {
     accepted_response   = 200
