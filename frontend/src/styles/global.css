@@ -60,6 +60,8 @@
   --color-surface-light-80: var(--color-surface-light-80);
   --color-surface-light-95: var(--color-surface-light-95);
 
+  --color-plain-dark: var(--color-plain-dark);
+
   --color-consult-logo-dot: var(--color-consult-logo-dot);
   --color-consult-logo-text: var(--color-consult-logo-text);
 
@@ -170,8 +172,10 @@
   --color-surface-light-80: oklch(0.9254 0.0115 252.09);
   --color-surface-light-95: oklch(0.975 0.0062 255.47);
 
+  --color-plain-dark: oklch(0.1532 0.0017 196.98);
+
   --color-consult-logo-dot: oklch(0.389 0.0889 153.22);
-  --color-consult-logo-text: oklch(0.1532 0.0017 196.98);
+  --color-consult-logo-text: var(--color-plain-dark);
 }
 
 .blink {
