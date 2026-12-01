@@ -97,7 +97,7 @@ module "backend" {
   entrypoint = ["./start.sh"]
 
   memory = 8192
-  cpu    = 4096
+  cpu    = 1024
 }
 
 module "frontend" {
