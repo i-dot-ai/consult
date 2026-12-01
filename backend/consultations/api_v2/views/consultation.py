@@ -170,7 +170,7 @@ class ConsultationViewSet(
 
         if consultation.pre_validated_file_upload:
             # Temporary operational escape hatch: allow manual pre-validation of
-            # large files outside the app and bypass expensive parsing.
+            # large files outside the app and bypass expensive deep validation.
             logger.info(
                 "Bypassed deep validation for consultation {consultation_id} due to "
                 "pre_validated_file_upload flag",
