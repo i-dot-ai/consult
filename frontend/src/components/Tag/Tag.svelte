@@ -32,32 +32,32 @@
     "text-xs",
     variant === "default" &&
       clsx([
-        "bg-surface-light-95",
-        "text-surface-dark-25",
+        "bg-surface-light-80",
+        "text-surface-dark-50",
         border && "border border-surface-light-50",
       ]),
-    variant === "dark" && clsx(["bg-surface-light-80", "text-surface-dark-25"]),
+    variant === "dark" && clsx(["bg-surface-light-50", "text-surface-dark-50"]),
     variant === "primary" && clsx(["bg-primary", "text-white"]),
     variant === "primary-light" &&
       clsx([
-        "bg-primary-light-95",
-        "text-primary",
+        "bg-primary-light-80",
+        "text-primary-dark-50",
         "border border-primary-light-80",
       ]),
     variant === "warning" &&
       clsx([
-        "text-warning",
-        "bg-warning-light-95",
+        "text-warning-dark-50",
+        "bg-warning-light-80",
         "border border-warning-light-80",
       ]),
     variant === "success" &&
       clsx([
-        "text-success",
-        "bg-success-light-95",
+        "text-success-dark-50",
+        "bg-success-light-80",
         "border border-success-light-80",
       ]),
     variant === "error" &&
-      clsx(["text-error", "bg-error-light-95", "border border-error-light-80"]),
+      clsx(["text-error-dark-50", "bg-error-light-80", "border border-error-light-80"]),
   ])}
 >
   {@render children()}
