@@ -160,10 +160,9 @@ The ECS services run on the shared platform cluster `i-dot-ai-<env>-ecs-cluster`
 | Service (in `service-config.json`) | Deployed as | AWS resource name | What it runs |
 |---|---|---|---|
 | `backend` | ECS service | `i-dot-ai-prod-consult-backend-ecs-service` (task def `…-backend-task`) | Django REST API |
-| `backend` | ECS service | `i-dot-ai-prod-consult-worker-ecs-service` (task def `…-worker-task`) | RQ worker (shares the backend image + SSM tag) |
+| `backend` | ECS service | `i-dot-ai-prod-consult-worker-ecs-service` (task def `…-worker-task`) | RQ worker for asynchronous jobs, including theme discovery, imports, and embeddings (shares the backend image + SSM tag) |
 | `frontend` | ECS service | `i-dot-ai-prod-consult-frontend-ecs-service` (task def `…-frontend-task`) | Astro/Svelte web app |
 | `pipeline-mapping` | AWS Batch job definition | `i-dot-ai-prod-consult-mapping-FARGATE-batch-job-definition` | Theme assignment batch job |
-| `backend` | ECS worker | `i-dot-ai-prod-consult-worker` | Theme discovery worker job |
 
 How to narrow it down:
 

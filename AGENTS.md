@@ -60,7 +60,7 @@ Frontend (Astro/Svelte) ←→ Backend API (Django REST) ←→ PostgreSQL
 consult/
 ├── backend/                      # Django REST API
 │   ├── consultations/            # Core domain models & views
-│   ├── data_pipeline/            # Batch job orchestration & S3 sync
+│   ├── data_pipeline/            # Worker pipelines, Batch orchestration & S3 sync
 │   ├── authentication/           # JWT + OIDC auth
 │   └── ingest/                   # Data import/deletion
 │
@@ -70,7 +70,6 @@ consult/
 │       ├── pages/                # Astro pages (routes)
 │       └── middleware.ts         # Auth & security
 │
-├── backend/data_pipeline/find_themes.py # ECS worker: Find themes
 ├── pipeline-mapping/             # AWS Batch: Assign themes
 ├── lambda/                       # Event handlers (import results)
 ├── terraform/                    # Infrastructure as Code
@@ -118,8 +117,8 @@ SETUP → FINDING_THEMES → FINALISING_THEMES → ASSIGNING_THEMES → ANALYSIS
 - Location: `backend/ingest/`, `backend/data_pipeline/jobs.py::import_consultation`
 
 **2. Finding Themes** (`FINDING_THEMES`)
-- Export data to S3 → AWS Batch job → Themefinder generates themes → S3
-- EventBridge → Lambda → RQ job imports `CandidateTheme` records
+- V2 endpoint enqueues an RQ worker job → export data to S3 → Themefinder generates themes → S3
+- The worker imports `CandidateTheme` records and submits the candidate-theme assignment Batch job
 - Location: `backend/data_pipeline/find_themes.py`, `backend/data_pipeline/jobs.py`
 
 **3. Finalising Themes** (`FINALISING_THEMES`)
