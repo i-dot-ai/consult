@@ -139,6 +139,14 @@ class Consultation(UUIDPrimaryKeyModel, TimeStampedModel):  # type:ignore
         choices=ModelName, default=ModelName.GPT_41, null=True, blank=True, help_text="llm to use"
     )
 
+    pre_validated_file_upload = models.BooleanField(
+        default=False,
+        help_text=(
+            "Temporary operational flag: when enabled, the V2 deep validation endpoint will "
+            "skip expensive file checks and return a successful validation response."
+        ),
+    )
+
     def __str__(self):
         return self.title
 
@@ -243,7 +251,9 @@ class Question(UUIDPrimaryKeyModel, TimeStampedModel):
             # Prefer canonical v2 text if present, otherwise fall back for legacy/test data.
             has_any_text_value = responses.exclude(text__isnull=True).exists()
             if has_any_text_value:
-                self.free_text_response_count = responses.exclude(text__isnull=True).exclude(text="").count()
+                self.free_text_response_count = (
+                    responses.exclude(text__isnull=True).exclude(text="").count()
+                )
             else:
                 self.free_text_response_count = (
                     responses.exclude(free_text__isnull=True).exclude(free_text="").count()

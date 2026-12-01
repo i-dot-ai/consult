@@ -168,6 +168,28 @@ class ConsultationViewSet(
         serializer.is_valid(raise_exception=True)
         uploaded_file = serializer.validated_data["file"]
 
+        if consultation.pre_validated_file_upload:
+            # Temporary operational escape hatch: allow manual pre-validation of
+            # large files outside the app and bypass expensive deep validation.
+            logger.info(
+                "Bypassed deep validation for consultation {consultation_id} due to "
+                "pre_validated_file_upload flag",
+                consultation_id=str(consultation.id),
+                actor=request.user.email,
+            )
+            return Response(
+                {
+                    "valid": True,
+                    "pre_validated": True,
+                    "rejection_type": None,
+                    "message": "File passed deep validation.",
+                    "errors": [],
+                    "question_count": None,
+                    "response_count": None,
+                    "blank_cell_count": None,
+                }
+            )
+
         return Response(
             deep_validate_file(uploaded_file.read(), uploaded_file.name, consultation.data_source)
         )

@@ -110,7 +110,7 @@ class ConsultationUserAssignmentSerializerV2(serializers.Serializer):
 
 
 class ConsultationFileUploadSerializerV2(serializers.Serializer):
-    MAX_FILE_SIZE = 200 * 1024 * 1024  # 200 MiB
+    MAX_FILE_SIZE = 500 * 1024 * 1024  # 500 MiB
     ALLOWED_EXTENSIONS: ClassVar[set[str]] = {".csv", ".xlsx"}
 
     file = serializers.FileField(write_only=True)
@@ -120,18 +120,18 @@ class ConsultationFileUploadSerializerV2(serializers.Serializer):
         if extension not in self.ALLOWED_EXTENSIONS:
             raise serializers.ValidationError("File must be a CSV or XLSX file.")
         if value.size > self.MAX_FILE_SIZE:
-            raise serializers.ValidationError("File must not exceed 200 MiB.")
+            raise serializers.ValidationError("File must not exceed 500 MiB.")
         return value
 
 
 class ConsultationDeepValidationSerializerV2(serializers.Serializer):
-    MAX_FILE_SIZE = 200 * 1024 * 1024
+    MAX_FILE_SIZE = 500 * 1024 * 1024
 
     file = serializers.FileField(write_only=True, allow_empty_file=True)
 
     def validate_file(self, value):
         if value.size > self.MAX_FILE_SIZE:
-            raise serializers.ValidationError("File must not exceed 200 MiB.")
+            raise serializers.ValidationError("File must not exceed 500 MiB.")
         return value
 
 

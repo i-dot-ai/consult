@@ -40,6 +40,35 @@ def validate(client, consultation, token, uploaded_file):
 
 
 @pytest.mark.django_db
+def test_pre_validated_file_upload_bypasses_deep_validation(
+    client, consultation, non_staff_user_token
+):
+    consultation.data_source = Consultation.DataSource.CITIZEN_SPACE
+    consultation.pre_validated_file_upload = True
+    consultation.save(update_fields=["data_source", "pre_validated_file_upload"])
+
+    # Deliberately invalid content that would normally hard reject.
+    response = validate(
+        client,
+        consultation,
+        non_staff_user_token,
+        SimpleUploadedFile("responses.csv", b"Question\n"),
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "valid": True,
+        "pre_validated": True,
+        "rejection_type": None,
+        "message": "File passed deep validation.",
+        "errors": [],
+        "question_count": None,
+        "response_count": None,
+        "blank_cell_count": None,
+    }
+
+
+@pytest.mark.django_db
 def test_citizen_space_csv_passes_deep_validation(client, consultation, non_staff_user_token):
     consultation.data_source = Consultation.DataSource.CITIZEN_SPACE
     consultation.save(update_fields=["data_source"])
