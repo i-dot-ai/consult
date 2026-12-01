@@ -6,7 +6,6 @@ from zipfile import BadZipFile
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.files.storage import default_storage
-from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404
@@ -257,9 +256,16 @@ class ConsultationViewSet(
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
-            free_text_questions = consultation.question_set.filter(
-                Q(type=Question.QuestionType.OPEN) | Q(type__isnull=True, has_free_text=True)
-            )
+            synced_flags = sync_has_free_text_with_type(consultation)
+            if synced_flags:
+                logger.info(
+                    "Synced has_free_text from question type for {synced_flags} "
+                    "questions of consultation '{consultation_title}'",
+                    synced_flags=synced_flags,
+                    consultation_title=consultation.title,
+                )
+
+            free_text_questions = consultation.question_set.filter(has_free_text=True)
             if not free_text_questions.exists():
                 return Response(
                     {
@@ -274,10 +280,7 @@ class ConsultationViewSet(
             # Atomic stage guard: only transition from SETUP -> FINDING_THEMES once.
             transitions = Consultation.objects.filter(
                 pk=consultation.pk, stage=Consultation.Stage.SETUP
-            ).update(
-                stage=Consultation.Stage.FINDING_THEMES,
-                running_job=Consultation.RunningJob.FIND_THEMES,
-            )
+            ).update(stage=Consultation.Stage.FINDING_THEMES)
             if transitions == 0:
                 return Response(
                     {
