@@ -205,9 +205,15 @@
           </div>
 
           <div class="flex gap-12 items-center border-t border-b py-4">
-            {#snippet infoItem(number: number, text: string)}
+            {#snippet infoItem(number: number | null | undefined, text: string)}
               <p class="flex flex-col">
-                <span class="text-2xl font-[500]">{number || 0}</span>
+                <span class="text-2xl font-[500]">
+                  {#if number === null}
+                    Uncalculated
+                  {:else}
+                    {number || 0}
+                  {/if}
+                </span>
                 <span class="text-sm text-neutral-500">{text}</span>
               </p>
             {/snippet}

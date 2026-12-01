@@ -58,12 +58,13 @@ def test_pre_validated_file_upload_bypasses_deep_validation(
     assert response.status_code == 200
     assert response.json() == {
         "valid": True,
+        "pre_validated": True,
         "rejection_type": None,
         "message": "File passed deep validation.",
         "errors": [],
-        "question_count": 0,
+        "question_count": 1,
         "response_count": 0,
-        "blank_cell_count": 0,
+        "blank_cell_count": None,
     }
 
 

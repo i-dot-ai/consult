@@ -171,15 +171,39 @@ class ConsultationViewSet(
         if consultation.pre_validated_file_upload:
             # Temporary operational escape hatch: allow manual pre-validation of
             # large files outside the app and bypass expensive parsing.
+            logger.info(
+                "Bypassed deep validation for consultation {consultation_id} due to "
+                "pre_validated_file_upload flag",
+                consultation_id=str(consultation.id),
+                actor=request.user.email,
+            )
+            try:
+                questions, response_rows = read_consultation_file(
+                    uploaded_file.file, uploaded_file.name, consultation.data_source
+                )
+            except (
+                csv.Error,
+                InvalidFileException,
+                UnicodeDecodeError,
+                ValueError,
+                BadZipFile,
+            ) as error:
+                # Still fail fast on unreadable/invalid files.
+                raise serializers.ValidationError({"file": str(error)}) from error
+
+            question_count = len(questions)
+            response_count = len(response_rows)
+
             return Response(
                 {
                     "valid": True,
+                    "pre_validated": True,
                     "rejection_type": None,
                     "message": "File passed deep validation.",
                     "errors": [],
-                    "question_count": 0,
-                    "response_count": 0,
-                    "blank_cell_count": 0,
+                    "question_count": question_count,
+                    "response_count": response_count,
+                    "blank_cell_count": None,
                 }
             )
 
