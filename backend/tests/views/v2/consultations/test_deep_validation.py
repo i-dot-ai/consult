@@ -62,8 +62,8 @@ def test_pre_validated_file_upload_bypasses_deep_validation(
         "rejection_type": None,
         "message": "File passed deep validation.",
         "errors": [],
-        "question_count": 1,
-        "response_count": 0,
+        "question_count": None,
+        "response_count": None,
         "blank_cell_count": None,
     }
 

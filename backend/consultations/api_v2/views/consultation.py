@@ -177,23 +177,6 @@ class ConsultationViewSet(
                 consultation_id=str(consultation.id),
                 actor=request.user.email,
             )
-            try:
-                questions, response_rows = read_consultation_file(
-                    uploaded_file.file, uploaded_file.name, consultation.data_source
-                )
-            except (
-                csv.Error,
-                InvalidFileException,
-                UnicodeDecodeError,
-                ValueError,
-                BadZipFile,
-            ) as error:
-                # Still fail fast on unreadable/invalid files.
-                raise serializers.ValidationError({"file": str(error)}) from error
-
-            question_count = len(questions)
-            response_count = len(response_rows)
-
             return Response(
                 {
                     "valid": True,
@@ -201,8 +184,8 @@ class ConsultationViewSet(
                     "rejection_type": None,
                     "message": "File passed deep validation.",
                     "errors": [],
-                    "question_count": question_count,
-                    "response_count": response_count,
+                    "question_count": None,
+                    "response_count": None,
                     "blank_cell_count": None,
                 }
             )

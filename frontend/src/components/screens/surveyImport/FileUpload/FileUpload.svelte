@@ -208,7 +208,7 @@
             {#snippet infoItem(number: number | null | undefined, text: string)}
               <p class="flex flex-col">
                 <span class="text-2xl font-[500]">
-                  {#if number === null}
+                  {#if number === null || number === undefined}
                     Uncalculated
                   {:else}
                     {number || 0}
