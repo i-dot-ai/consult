@@ -57,7 +57,11 @@
         "border border-success-light-80",
       ]),
     variant === "error" &&
-      clsx(["text-error-dark-50", "bg-error-light-80", "border border-error-light-80"]),
+      clsx([
+        "text-error-dark-50",
+        "bg-error-light-80",
+        "border border-error-light-80",
+      ]),
   ])}
 >
   {@render children()}
