@@ -145,11 +145,7 @@
         highlightVariant === "approve" && "text-success",
       ]),
 
-    "focus-visible:outline-highlight",
-    "focus-visible:outline-4",
-    "focus-visible:-outline-offset-4",
-    "focus-visible:not-active:bg-highlight",
-    "focus-visible:not-active:outline-none",
+    "focus-highlighted",
   ])}
   {disabled}
   on:click={handleClick}

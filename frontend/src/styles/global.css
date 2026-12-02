@@ -69,6 +69,10 @@
   --breakpoint-3xl: 1920px;
 }
 
+@utility focus-highlighted {
+  @apply focus-visible:outline-highlight focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:not-active:bg-highlight focus-visible:not-active:outline-none;
+}
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
