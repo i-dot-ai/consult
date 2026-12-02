@@ -70,7 +70,7 @@
 }
 
 @utility focus-highlighted {
-  @apply focus-visible:rounded-none focus-visible:outline-highlight focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:not-active:bg-highlight focus-visible:not-active:outline-none focus-visible:not-active:border-b-2 focus-visible:not-active:border-b-plain-dark focus-visible:not-active:text-plain-dark;
+  @apply focus-visible:rounded-none focus-visible:outline-highlight focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:not-active:bg-highlight focus-visible:not-active:outline-none focus-visible:not-active:border-b-2 focus-visible:not-active:border-b-plain-dark focus-visible:not-active:text-plain-dark focus-visible:not-active:no-underline;
 }
 
 @utility focus-highlighted-outline {
