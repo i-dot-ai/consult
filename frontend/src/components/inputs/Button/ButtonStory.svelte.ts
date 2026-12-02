@@ -71,5 +71,14 @@ export default {
         children: children,
       },
     },
+    {
+      name: "Default with Highlight",
+      props: {
+        variant: "default",
+        highlighted: true,
+        Icon: icon,
+        children: children,
+      },
+    },
   ],
 };
