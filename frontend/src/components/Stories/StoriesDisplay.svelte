@@ -185,7 +185,7 @@
                   fullWidth={true}
                   handleClick={() => (currStoryTab = story.name)}
                   highlighted={currStoryTab === story.name}
-                  highlightVariant="primary"
+                  highlightVariant="light"
                 >
                   <span class="w-full text-center"
                     >{toTitleCase(story.name)}</span

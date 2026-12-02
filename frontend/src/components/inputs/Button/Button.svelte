@@ -17,7 +17,7 @@
   export let size: "xs" | "sm" | "md" | "lg" | "xl" = "md";
   export let highlighted: boolean = false;
   export let highlightVariant:
-    "dark" | "light" | "primary" | "approve" | "none" = "dark";
+    "dark" | "light" | "approve" | "none" = "dark";
   export let handleClick: (e: MouseEvent) => void = () => {};
   export let disabled: boolean = false;
   export let fullWidth: boolean = false;
@@ -93,7 +93,6 @@
     "items-center",
     variant === "dot"
       ? clsx([
-          highlightVariant === "primary" && "hover:text-primary",
           highlightVariant === "approve" && "hover:text-success",
         ])
       : clsx([
@@ -138,8 +137,6 @@
           "bg-surface-dark-25! text-white hover:bg-surface-dark-50!",
         highlightVariant === "light" &&
           "border border-primary-light-80 bg-primary-light-95! text-surface-dark-25 hover:bg-primary-light-80",
-        highlightVariant === "primary" &&
-          "bg-primary text-white hover:bg-primary!",
         highlightVariant === "approve" &&
           "border-success text-success hover:bg-success",
       ]),
@@ -148,7 +145,6 @@
       !disabled &&
       variant === "dot" &&
       clsx([
-        highlightVariant === "primary" && "text-primary",
         highlightVariant === "approve" && "text-success",
       ]),
 
