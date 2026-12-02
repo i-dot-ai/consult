@@ -44,7 +44,6 @@ export default {
       options: [
         { value: "dark", label: "dark" },
         { value: "light", label: "light" },
-        { value: "primary", label: "primary" },
         { value: "approve", label: "approve" },
         { value: "none", label: "none" },
       ],
