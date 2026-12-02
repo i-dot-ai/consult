@@ -243,17 +243,19 @@
       (themeId) => themeId !== newTheme.id,
     );
 
+    // Auto scrolling has been disabled for the time being
+
     // get selectedtheme_id created after back end select action is complete
-    const updatedTheme = flattenGeneratedThemes(
-      $generatedThemesStore.data?.results || [],
-    ).find((generatedTheme) => generatedTheme.id === newTheme.id);
+    // const updatedTheme = flattenGeneratedThemes(
+    //   $generatedThemesStore.data?.results || [],
+    // ).find((generatedTheme) => generatedTheme.id === newTheme.id);
 
     // scroll up to equivalent in selected themes list
-    document
-      .querySelector(
-        `article[data-themeid="${updatedTheme?.selectedtheme_id}"]`,
-      )
-      ?.scrollIntoView();
+    // document
+    //   .querySelector(
+    //     `article[data-themeid="${updatedTheme?.selectedtheme_id}"]`,
+    //   )
+    //   ?.scrollIntoView();
   };
 
   const refreshThemes = () => {
