@@ -71,6 +71,7 @@
       "shrink-0",
       "data-[state=checked]:hover:bg-surface-dark-25",
       "hover:bg-surface-light-25",
+      "focus-highlighted-outline",
     ])}
     {id}
     aria-labelledby={`${id}-label`}
