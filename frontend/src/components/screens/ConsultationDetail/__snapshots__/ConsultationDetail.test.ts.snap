@@ -308,7 +308,7 @@ exports[`ConsultationDetail > should match snapshot after loading 1`] = `
                   <!---->
                   <button
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -752,7 +752,7 @@ exports[`ConsultationDetail > should match snapshot after loading 1`] = `
                           <button
                             aria-label="Add question to favourites"
                             aria-pressed="false"
-                            class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                            class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                             data-testid="favourite-button-5e8176da-fdcd-4f55-ab7b-b2ca8a12a467"
                             data-variant="ghost"
                             role="button"
@@ -897,7 +897,7 @@ exports[`ConsultationDetail > should match snapshot after loading 1`] = `
                           <button
                             aria-label="Add question to favourites"
                             aria-pressed="false"
-                            class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                            class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                             data-testid="favourite-button-ef855675-af2b-4cfe-871d-ad108360e57a"
                             data-variant="ghost"
                             role="button"
@@ -1042,7 +1042,7 @@ exports[`ConsultationDetail > should match snapshot after loading 1`] = `
                           <button
                             aria-label="Add question to favourites"
                             aria-pressed="false"
-                            class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                            class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                             data-testid="favourite-button-92848794-2072-41c4-b3bf-78248a6995da"
                             data-variant="ghost"
                             role="button"
@@ -1186,7 +1186,7 @@ exports[`ConsultationDetail > should match snapshot after loading 1`] = `
                           <button
                             aria-label="Add question to favourites"
                             aria-pressed="false"
-                            class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                            class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                             data-testid="favourite-button-b20f35ee-411b-4746-9029-1e9b02610dea"
                             data-variant="ghost"
                             role="button"

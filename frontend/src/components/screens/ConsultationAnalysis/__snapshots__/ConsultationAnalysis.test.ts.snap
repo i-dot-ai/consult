@@ -15,7 +15,7 @@ exports[`ConsultationAnalysis > should match snapshot after loading 1`] = `
         <!---->
         <button
           aria-pressed="false"
-          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-testid="back-button"
           data-variant="ghost"
           role="button"
@@ -429,7 +429,7 @@ exports[`ConsultationAnalysis > should match snapshot initially 1`] = `
         <!---->
         <button
           aria-pressed="false"
-          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-testid="back-button"
           data-variant="ghost"
           role="button"

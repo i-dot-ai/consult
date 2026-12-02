@@ -263,7 +263,7 @@ exports[`IntroPage > should match snapshot 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-surface-light-50 bg-success text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-success-dark-25 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+      class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-surface-light-50 bg-success text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-success-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
       data-variant="approve"
       role="button"
       tabindex="0"

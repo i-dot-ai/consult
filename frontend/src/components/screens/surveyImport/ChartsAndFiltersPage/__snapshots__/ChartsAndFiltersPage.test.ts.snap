@@ -280,7 +280,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="default"
               role="button"
               tabindex="0"
@@ -342,7 +342,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
           <!---->
           <button
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:active:mt-0 disabled:hover:active:brightness-100 disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface focus-highlighted svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:active:translate-y-0 disabled:hover:active:brightness-100 disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface focus-highlighted svelte-1d0mdzt"
             data-variant="default"
             disabled=""
             role="button"
@@ -448,7 +448,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
                   <button
                     aria-label="Rename England"
                     aria-pressed="false"
-                    class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                    class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="default"
                     role="button"
                     tabindex="0"
@@ -532,7 +532,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
                   <button
                     aria-label="Rename Scotland"
                     aria-pressed="false"
-                    class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                    class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="default"
                     role="button"
                     tabindex="0"
@@ -913,7 +913,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
     <!---->
     <a
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
       data-variant="default"
       disabled="false"
       href="/consultations/95ab7567-9381-48eb-8d20-ddeb43691b58/data-upload/review-questions"
@@ -933,7 +933,7 @@ exports[`ChartsAndFiltersPage > matches snapshot 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
       data-variant="primary"
       role="button"
       tabindex="0"

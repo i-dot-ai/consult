@@ -54,7 +54,7 @@ exports[`ConsultationView > should match snapshot after loading 1`] = `
         <!---->
         <button
           aria-pressed="false"
-          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-variant="gray"
           role="button"
           tabindex="0"
@@ -93,7 +93,7 @@ exports[`ConsultationView > should match snapshot after loading 1`] = `
         <!---->
         <button
           aria-pressed="false"
-          class="text-md cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error hover:text-white hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+          class="text-md cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error hover:text-white hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-variant="danger"
           role="button"
           tabindex="0"
@@ -172,7 +172,7 @@ exports[`ConsultationView > should match snapshot after loading 1`] = `
           <!---->
           <a
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
             data-variant="primary"
             disabled="false"
             href="/consultations/test-consultation/dashboard"
@@ -317,7 +317,7 @@ exports[`ConsultationView > should match snapshot initially 1`] = `
         <!---->
         <button
           aria-pressed="false"
-          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-variant="gray"
           role="button"
           tabindex="0"

@@ -68,7 +68,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -188,7 +188,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -266,7 +266,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -344,7 +344,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -440,7 +440,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -584,7 +584,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -692,7 +692,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -818,7 +818,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -908,7 +908,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -1028,7 +1028,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -1112,7 +1112,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"

@@ -215,7 +215,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
             <button
               aria-expanded="false"
               aria-pressed="false"
-              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="text"
               role="button"
               tabindex="0"
@@ -268,7 +268,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
                   <button
                     aria-label="Remove link to Q2"
                     aria-pressed="false"
-                    class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                    class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="text"
                     role="button"
                     tabindex="0"
@@ -362,7 +362,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
           <button
             aria-label="Edit wording of question 1"
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -406,7 +406,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
             <button
               aria-expanded="false"
               aria-pressed="false"
-              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="text"
               role="button"
               tabindex="0"
@@ -497,7 +497,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
           <button
             aria-label="Edit wording of question 2"
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -541,7 +541,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
             <button
               aria-expanded="false"
               aria-pressed="false"
-              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="text"
               role="button"
               tabindex="0"
@@ -632,7 +632,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
           <button
             aria-label="Edit wording of question 3"
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -676,7 +676,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
             <button
               aria-expanded="false"
               aria-pressed="false"
-              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="text"
               role="button"
               tabindex="0"
@@ -767,7 +767,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
           <button
             aria-label="Edit wording of question 4"
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -811,7 +811,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
             <button
               aria-expanded="false"
               aria-pressed="false"
-              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="text"
               role="button"
               tabindex="0"
@@ -843,7 +843,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
               <!---->
               <button
                 aria-pressed="false"
-                class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                 data-variant="primary"
                 role="button"
                 tabindex="0"
@@ -861,7 +861,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
               <!---->
               <button
                 aria-pressed="false"
-                class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                 data-variant="default"
                 role="button"
                 tabindex="0"
@@ -951,7 +951,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
           <button
             aria-label="Edit wording of question 5"
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -995,7 +995,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
             <button
               aria-expanded="false"
               aria-pressed="false"
-              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+              class="text-sm cursor-pointer rounded-md border underline border-0 p-0 transition-colors duration-300 self-start block gap-1 items-center hover:text-primary hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="text"
               role="button"
               tabindex="0"
@@ -1086,7 +1086,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
           <button
             aria-label="Edit wording of question 6"
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -1115,7 +1115,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
     <!---->
     <a
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
       data-variant="default"
       disabled="false"
       href="/consultations/95ab7567-9381-48eb-8d20-ddeb43691b58/data-upload/delete-questions"
@@ -1135,7 +1135,7 @@ exports[`ReviewQuestionsPage > matches snapshot 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
       data-variant="primary"
       role="button"
       tabindex="0"

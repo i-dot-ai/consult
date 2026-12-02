@@ -172,7 +172,7 @@ exports[`DataTable > should match snapshot 1`] = `
               <button
                 aria-label="Sorted ascending by Name. Click to sort descending."
                 aria-pressed="true"
-                class="text-xs cursor-pointer rounded-md py-0.5 px-1 border text-start border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                class="text-xs cursor-pointer rounded-md py-0.5 px-1 border text-start border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                 data-variant="ghost"
                 role="button"
                 tabindex="0"
@@ -226,7 +226,7 @@ exports[`DataTable > should match snapshot 1`] = `
               <button
                 aria-label="Sort by Date Created"
                 aria-pressed="false"
-                class="text-xs cursor-pointer rounded-md py-0.5 px-1 border text-start border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                class="text-xs cursor-pointer rounded-md py-0.5 px-1 border text-start border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                 data-variant="ghost"
                 role="button"
                 tabindex="0"
@@ -373,7 +373,7 @@ exports[`DataTable > should match snapshot 1`] = `
         <button
           aria-label="Previous page"
           aria-pressed="false"
-          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:active:mt-0 disabled:hover:active:brightness-100 disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface focus-highlighted svelte-1d0mdzt"
+          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:active:translate-y-0 disabled:hover:active:brightness-100 disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface focus-highlighted svelte-1d0mdzt"
           data-variant="ghost"
           disabled=""
           role="button"
@@ -395,7 +395,7 @@ exports[`DataTable > should match snapshot 1`] = `
           aria-current="page"
           aria-label="Page 1"
           aria-pressed="false"
-          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-testid="current-page"
           data-variant="gray"
           role="button"
@@ -416,7 +416,7 @@ exports[`DataTable > should match snapshot 1`] = `
         <button
           aria-label="Next page"
           aria-pressed="false"
-          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:active:mt-0 disabled:hover:active:brightness-100 disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface focus-highlighted svelte-1d0mdzt"
+          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:active:translate-y-0 disabled:hover:active:brightness-100 disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface focus-highlighted svelte-1d0mdzt"
           data-variant="ghost"
           disabled=""
           role="button"
