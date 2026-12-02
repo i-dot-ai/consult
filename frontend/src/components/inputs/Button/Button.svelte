@@ -111,12 +111,17 @@
     variant === "primary" && "hover:bg-primary-dark-25",
     variant === "approve" && "hover:bg-success-dark-25",
 
+    "hover:active:mt-[1px]",
+    "hover:active:brightness-90",
+
     disabled &&
       clsx([
         "disabled",
         variant !== "text" && "disabled:bg-surface-light-80",
         "disabled:text-surface",
         "disabled:cursor-not-allowed",
+        "disabled:hover:active:mt-0",
+        "disabled:hover:active:brightness-100",
         variant !== "text" &&
           clsx([
             "disabled:hover:bg-surface-light-80",
