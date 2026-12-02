@@ -144,6 +144,12 @@
         highlightVariant === "primary" && "text-primary",
         highlightVariant === "approve" && "text-success",
       ]),
+
+    "focus-visible:outline-highlight",
+    "focus-visible:outline-4",
+    "focus-visible:-outline-offset-4",
+    "focus-visible:not-active:bg-highlight",
+    "focus-visible:not-active:outline-none",
   ])}
   {disabled}
   on:click={handleClick}
