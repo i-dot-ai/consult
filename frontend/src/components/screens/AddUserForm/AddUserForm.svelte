@@ -90,7 +90,9 @@
   </div>
 
   <div class="mt-4">
-    <a href={Routes.SupportUsers} class="text-surface-dark-25 underline focus-highlighted"
+    <a
+      href={Routes.SupportUsers}
+      class="text-surface-dark-25 underline focus-highlighted"
       >← Back to users</a
     >
   </div>

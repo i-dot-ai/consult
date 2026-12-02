@@ -61,7 +61,7 @@ export default {
         variant: "primary",
         Icon: icon,
         children: children,
-      }
+      },
     },
     {
       name: "Approve with Icon",
@@ -69,7 +69,7 @@ export default {
         variant: "approve",
         Icon: icon,
         children: children,
-      }
+      },
     },
   ],
 };
