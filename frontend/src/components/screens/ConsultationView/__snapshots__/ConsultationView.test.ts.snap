@@ -12,7 +12,7 @@ exports[`ConsultationView > should match snapshot after loading 1`] = `
     <!---->
     <a
       aria-label="Back to all consultations"
-      class="transition-colors duration-300 text-primary hover:underline"
+      class="transition-colors duration-300 hover:underline"
       data-testid="Back to all consultations"
       href="/consultations"
       role="button"
@@ -226,7 +226,7 @@ exports[`ConsultationView > should match snapshot after loading 1`] = `
       <!---->
       <a
         aria-label="Add and remove people on this consultation"
-        class="transition-colors duration-300 text-primary hover:underline"
+        class="transition-colors duration-300 hover:underline"
         data-testid="Add and remove people on this consultation"
         href="/consultations/test-consultation/users"
         role="button"
@@ -270,7 +270,7 @@ exports[`ConsultationView > should match snapshot initially 1`] = `
     <!---->
     <a
       aria-label="Back to all consultations"
-      class="transition-colors duration-300 text-primary hover:underline"
+      class="transition-colors duration-300 hover:underline"
       data-testid="Back to all consultations"
       href="/consultations"
       role="button"
