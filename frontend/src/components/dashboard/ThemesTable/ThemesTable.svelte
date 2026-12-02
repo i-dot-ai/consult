@@ -129,6 +129,7 @@
               "duration-300",
               "hover:bg-surface-light-80",
               theme.highlighted && "bg-primary-light-95",
+              "focus-highlighted-outline",
             ])}
             onclick={theme.handleClick}
             tabindex="0"
