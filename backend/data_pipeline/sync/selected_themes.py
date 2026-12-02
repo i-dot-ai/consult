@@ -18,7 +18,7 @@ def export_selected_themes_to_s3(consultation: Consultation) -> int:
     """
     Export all selected themes for a consultation to S3.
 
-    This prepares for the 'assign-themes' batch job, which expects themes in
+    This prepares for the assign-themes processor, which expects themes in
     the format: app_data/consultations/{code}/inputs/question_part_{N}/themes.csv
 
     Args:

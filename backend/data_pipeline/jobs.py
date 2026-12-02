@@ -12,18 +12,22 @@ from django.db import transaction
 from rq import get_current_job
 
 from consultations.models import Consultation
-from data_pipeline import batch
+from data_pipeline.assign_themes import assign_themes as run_assign_themes
 from data_pipeline.events import publish_find_themes_event
 from data_pipeline.find_themes import find_themes as run_find_themes
 from data_pipeline.sync.candidate_themes import (
     export_candidate_themes_to_s3,
+    import_candidate_theme_responses_from_s3,
     import_candidate_themes_from_s3,
 )
 from data_pipeline.sync.consultation_inputs import export_consultation_inputs_to_s3
+from data_pipeline.sync.response_annotations import import_response_annotations_from_s3
 from logging_context import get_or_create_context_id
 from rq_context import job
 
 logger = settings.LOGGER
+
+AssignmentTarget = Literal["selected_themes", "candidate_themes"]
 
 
 def reset_find_themes_after_worker_failure(rq_job, connection, exception_type, value, traceback):
@@ -32,6 +36,24 @@ def reset_find_themes_after_worker_failure(rq_job, connection, exception_type, v
     Consultation.objects.filter(id=consultation_id, stage=Consultation.Stage.FINDING_THEMES).update(
         stage=Consultation.Stage.SETUP, running_job=None
     )
+
+
+def reset_assign_themes_after_worker_failure(rq_job, connection, exception_type, value, traceback):
+    """Return assignment to a retryable state after worker termination."""
+    consultation_id = rq_job.args[0]
+    assignment_target = rq_job.args[2] if len(rq_job.args) > 2 else "selected_themes"
+    if assignment_target == "selected_themes":
+        Consultation.objects.filter(
+            id=consultation_id,
+            stage=Consultation.Stage.ASSIGNING_THEMES,
+            running_job=Consultation.RunningJob.ASSIGN_THEMES,
+        ).update(stage=Consultation.Stage.FINALISING_THEMES, running_job=None)
+    else:
+        Consultation.objects.filter(
+            id=consultation_id,
+            stage=Consultation.Stage.FINALISING_THEMES,
+            running_job=Consultation.RunningJob.ASSIGN_THEMES,
+        ).update(running_job=None)
 
 
 def complete_find_themes(
@@ -62,16 +84,22 @@ def complete_find_themes(
     resolved_model_name = model_name or consultation.model_name or Consultation.ModelName.GPT_41
     with transaction.atomic():
         consultation.stage = Consultation.Stage.FINALISING_THEMES
-        consultation.running_job = None
+        consultation.running_job = Consultation.RunningJob.ASSIGN_THEMES
         consultation.save(update_fields=["stage", "running_job"])
-        batch.submit_job(
-            job_type="ASSIGN_THEMES",
-            consultation_code=consultation.code,
-            consultation_name=consultation.title,
-            user_id=resolved_user_id,
-            model_name=resolved_model_name,
-            assignment_target="candidate_themes",
+    try:
+        process_assign_themes.delay(
+            consultation.id,
+            resolved_user_id,
+            "candidate_themes",
+            resolved_model_name,
         )
+    except Exception:
+        Consultation.objects.filter(
+            id=consultation.id,
+            stage=Consultation.Stage.FINALISING_THEMES,
+            running_job=Consultation.RunningJob.ASSIGN_THEMES,
+        ).update(stage=Consultation.Stage.SETUP, running_job=None)
+        raise
 
 
 @job(
@@ -145,6 +173,84 @@ def process_find_themes(consultation_id: UUID, user_id: int) -> str:
                 id=consultation_id, stage=Consultation.Stage.FINDING_THEMES
             ).update(stage=Consultation.Stage.SETUP, running_job=None)
         publish("FAILED")
+        raise
+
+
+@job(
+    "default",
+    timeout=86400,
+    on_failure=reset_assign_themes_after_worker_failure,
+)  # Theme assignment can run for several hours.
+def process_assign_themes(
+    consultation_id: UUID,
+    user_id: int,
+    assignment_target: AssignmentTarget = "selected_themes",
+    model_name: str | None = None,
+) -> str:
+    """Run theme assignment and synchronously import the matching worker output."""
+    try:
+        consultation = Consultation.objects.get(id=consultation_id)
+    except Consultation.DoesNotExist:
+        logger.info(
+            "Consultation {consultation_id} no longer exists; skipping assign-themes",
+            consultation_id=consultation_id,
+        )
+        return ""
+
+    expected_stage = (
+        Consultation.Stage.ASSIGNING_THEMES
+        if assignment_target == "selected_themes"
+        else Consultation.Stage.FINALISING_THEMES
+    )
+    if consultation.stage != expected_stage:
+        logger.warning(
+            "Consultation {consultation_id} not in {expected_stage}; skipping assign-themes",
+            consultation_id=consultation_id,
+            expected_stage=expected_stage,
+            stage=consultation.stage,
+        )
+        return ""
+
+    consultation_code = consultation.code
+    resolved_model_name = model_name or consultation.model_name or Consultation.ModelName.GPT_41
+    logger.set_context_field("consultation_id", str(consultation.id))
+
+    try:
+        run_date = run_assign_themes(consultation_code, resolved_model_name)
+        if assignment_target == "candidate_themes":
+            import_candidate_theme_responses_from_s3(consultation_code, run_date)
+        else:
+            import_response_annotations_from_s3(consultation_code, run_date)
+        if assignment_target == "candidate_themes":
+            Consultation.objects.filter(
+                id=consultation_id,
+                stage=Consultation.Stage.FINALISING_THEMES,
+                running_job=Consultation.RunningJob.ASSIGN_THEMES,
+            ).update(running_job=None)
+        else:
+            Consultation.objects.filter(
+                id=consultation_id,
+                stage=Consultation.Stage.ANALYSIS,
+                running_job=Consultation.RunningJob.ASSIGN_THEMES,
+            ).update(running_job=None)
+        return consultation_code
+    except Exception:
+        logger.exception(
+            "Assign-themes worker job failed for consultation_id={consultation_id}",
+            consultation_id=consultation_id,
+        )
+        if assignment_target == "selected_themes":
+            Consultation.objects.filter(
+                id=consultation_id,
+                stage=Consultation.Stage.ASSIGNING_THEMES,
+                running_job=Consultation.RunningJob.ASSIGN_THEMES,
+            ).update(stage=Consultation.Stage.FINALISING_THEMES, running_job=None)
+        else:
+            Consultation.objects.filter(
+                id=consultation_id,
+                stage=Consultation.Stage.FINALISING_THEMES,
+                running_job=Consultation.RunningJob.ASSIGN_THEMES,
+            ).update(running_job=None)
         raise
 
 

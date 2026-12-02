@@ -24,7 +24,7 @@ def test_find_themes_job_runs_pipeline_and_starts_candidate_mapping(consultation
         patch("data_pipeline.jobs.export_consultation_inputs_to_s3") as export,
         patch("data_pipeline.jobs.import_candidate_themes_from_s3") as import_,
         patch("data_pipeline.jobs.export_candidate_themes_to_s3") as export_themes,
-        patch("data_pipeline.batch.submit_job") as submit,
+        patch("data_pipeline.jobs.process_assign_themes.delay") as delay,
         patch("data_pipeline.jobs.publish_find_themes_event") as publish,
     ):
         process_find_themes(consultation.id, 123)
@@ -33,15 +33,20 @@ def test_find_themes_job_runs_pipeline_and_starts_candidate_mapping(consultation
     run.assert_called_once_with(consultation.code, consultation.model_name)
     import_.assert_called_once_with(consultation.code, RUN_DATE)
     export_themes.assert_called_once()
-    assert submit.call_args.kwargs["assignment_target"] == "candidate_themes"
+    delay.assert_called_once_with(
+        consultation.id,
+        123,
+        "candidate_themes",
+        consultation.model_name,
+    )
     assert [call.kwargs["status"] for call in publish.call_args_list] == ["RUNNING", "SUCCEEDED"]
     consultation.refresh_from_db()
     assert consultation.stage == Consultation.Stage.FINALISING_THEMES
-    assert consultation.running_job is None
+    assert consultation.running_job == Consultation.RunningJob.ASSIGN_THEMES
 
 
 @pytest.mark.django_db
-def test_mapping_submission_failure_returns_consultation_to_setup(consultation):
+def test_mapping_enqueue_failure_returns_consultation_to_setup(consultation):
     consultation.stage = Consultation.Stage.FINDING_THEMES
     consultation.running_job = Consultation.RunningJob.FIND_THEMES
     consultation.save(update_fields=["stage", "running_job"])
@@ -51,9 +56,12 @@ def test_mapping_submission_failure_returns_consultation_to_setup(consultation):
         patch("data_pipeline.jobs.export_consultation_inputs_to_s3"),
         patch("data_pipeline.jobs.import_candidate_themes_from_s3"),
         patch("data_pipeline.jobs.export_candidate_themes_to_s3"),
-        patch("data_pipeline.batch.submit_job", side_effect=RuntimeError("Batch unavailable")),
+        patch(
+            "data_pipeline.jobs.process_assign_themes.delay",
+            side_effect=RuntimeError("Redis unavailable"),
+        ),
         patch("data_pipeline.jobs.publish_find_themes_event"),
-        pytest.raises(RuntimeError, match="Batch unavailable"),
+        pytest.raises(RuntimeError, match="Redis unavailable"),
     ):
         process_find_themes(consultation.id, 123)
 
@@ -107,7 +115,7 @@ def test_complete_find_themes_owns_import_and_mapping(consultation):
     with (
         patch("data_pipeline.jobs.import_candidate_themes_from_s3") as import_,
         patch("data_pipeline.jobs.export_candidate_themes_to_s3") as export,
-        patch("data_pipeline.batch.submit_job") as submit,
+        patch("data_pipeline.jobs.process_assign_themes.delay") as delay,
     ):
         complete_find_themes(
             consultation_code=consultation.code,
@@ -118,10 +126,10 @@ def test_complete_find_themes_owns_import_and_mapping(consultation):
 
     import_.assert_called_once_with(consultation.code, RUN_DATE)
     export.assert_called_once()
-    assert submit.call_args.kwargs["assignment_target"] == "candidate_themes"
+    delay.assert_called_once_with(consultation.id, 123, "candidate_themes", "gpt-4.1")
     consultation.refresh_from_db()
     assert consultation.stage == Consultation.Stage.FINALISING_THEMES
-    assert consultation.running_job is None
+    assert consultation.running_job == Consultation.RunningJob.ASSIGN_THEMES
 
 
 @pytest.mark.django_db
@@ -132,15 +140,16 @@ def test_import_candidate_themes_job_imports_the_s3_run(consultation):
     with (
         patch("data_pipeline.jobs.import_candidate_themes_from_s3") as import_,
         patch("data_pipeline.jobs.export_candidate_themes_to_s3") as export,
-        patch("data_pipeline.batch.submit_job") as submit,
+        patch("data_pipeline.jobs.process_assign_themes.delay") as delay,
     ):
         import_candidate_themes(consultation.code, RUN_DATE, "123", "gpt-4.1")
 
     import_.assert_called_once_with(consultation.code, RUN_DATE)
     export.assert_called_once()
-    submit.assert_called_once()
+    delay.assert_called_once_with(consultation.id, 123, "candidate_themes", "gpt-4.1")
     consultation.refresh_from_db()
     assert consultation.stage == Consultation.Stage.FINALISING_THEMES
+    assert consultation.running_job == Consultation.RunningJob.ASSIGN_THEMES
 
 
 @pytest.mark.django_db
@@ -151,14 +160,14 @@ def test_import_candidate_themes_job_skips_completed_find_themes(consultation):
     with (
         patch("data_pipeline.jobs.import_candidate_themes_from_s3") as import_,
         patch("data_pipeline.jobs.export_candidate_themes_to_s3") as export,
-        patch("data_pipeline.batch.submit_job") as submit,
+        patch("data_pipeline.jobs.process_assign_themes.delay") as delay,
         patch("data_pipeline.jobs.logger") as logger,
     ):
         import_candidate_themes(consultation.code, RUN_DATE, "123", "gpt-4.1")
 
     import_.assert_not_called()
     export.assert_not_called()
-    submit.assert_not_called()
+    delay.assert_not_called()
     logger.warning.assert_called_once_with(
         "Consultation {consultation_code} cannot complete find-themes from stage {stage}",
         consultation_code=consultation.code,
