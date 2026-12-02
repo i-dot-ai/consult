@@ -42,9 +42,10 @@ def complete_find_themes(
 ) -> None:
     """Import discovered themes and start mapping without enqueueing another worker job."""
     consultation = Consultation.objects.get(code=consultation_code)
-    if consultation.stage != Consultation.Stage.FINDING_THEMES:
+    allowed_stages = {Consultation.Stage.SETUP, Consultation.Stage.FINDING_THEMES}
+    if consultation.stage not in allowed_stages:
         logger.warning(
-            "Consultation {consultation_code} not in FINDING_THEMES; skipping find-themes completion",
+            "Consultation {consultation_code} cannot complete find-themes from stage {stage}",
             consultation_code=consultation_code,
             stage=consultation.stage,
         )

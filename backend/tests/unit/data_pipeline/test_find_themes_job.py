@@ -126,17 +126,21 @@ def test_complete_find_themes_owns_import_and_mapping(consultation):
 
 @pytest.mark.django_db
 def test_import_candidate_themes_job_imports_the_s3_run(consultation):
-    consultation.stage = Consultation.Stage.FINDING_THEMES
+    consultation.stage = Consultation.Stage.SETUP
     consultation.save(update_fields=["stage"])
 
     with (
         patch("data_pipeline.jobs.import_candidate_themes_from_s3") as import_,
-        patch("data_pipeline.jobs.export_candidate_themes_to_s3"),
-        patch("data_pipeline.batch.submit_job"),
+        patch("data_pipeline.jobs.export_candidate_themes_to_s3") as export,
+        patch("data_pipeline.batch.submit_job") as submit,
     ):
         import_candidate_themes(consultation.code, RUN_DATE, "123", "gpt-4.1")
 
     import_.assert_called_once_with(consultation.code, RUN_DATE)
+    export.assert_called_once()
+    submit.assert_called_once()
+    consultation.refresh_from_db()
+    assert consultation.stage == Consultation.Stage.FINALISING_THEMES
 
 
 @pytest.mark.django_db
@@ -156,7 +160,7 @@ def test_import_candidate_themes_job_skips_completed_find_themes(consultation):
     export.assert_not_called()
     submit.assert_not_called()
     logger.warning.assert_called_once_with(
-        "Consultation {consultation_code} not in FINDING_THEMES; skipping find-themes completion",
+        "Consultation {consultation_code} cannot complete find-themes from stage {stage}",
         consultation_code=consultation.code,
         stage=Consultation.Stage.FINALISING_THEMES,
     )
