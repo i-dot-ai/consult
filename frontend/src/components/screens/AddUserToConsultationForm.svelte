@@ -86,7 +86,7 @@
   <textarea
     id="emailsInput"
     rows="3"
-    class="rounded-sm border border-surface-light-50 px-3 py-2"
+    class="rounded-sm border border-surface-light-50 px-3 py-2 focus-highlighted-outline"
     placeholder="Enter one or more email addresses, separated by comma, space, or newline."
     bind:value={emailsInput}
     disabled={sending}></textarea>
