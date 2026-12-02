@@ -270,7 +270,7 @@
     <div class={clsx(["flex", "items-center", "gap-2"])}>
       <a
         href={Routes.Home}
-        class="block flex items-center gap-2"
+        class="block flex items-center gap-2 focus-highlighted"
         aria-label={title || "Logo"}
       >
         <div
@@ -331,6 +331,7 @@
           "border-surface-light-80",
           "transition-colors",
           "hover:bg-surface-light-95",
+          "focus-highlighted",
         ])}
         data-testid="mobile-menu-button"
         onclick={() => (mobileExpanded = !mobileExpanded)}
