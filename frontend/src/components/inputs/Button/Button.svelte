@@ -103,11 +103,13 @@
           variant !== "warning" &&
             variant !== "danger" &&
             variant !== "text" &&
+            variant !== "primary" &&
+            variant !== "approve" &&
             "hover:bg-surface-light-80",
         ]),
     fixedHoverColor && "fixed-hover-color",
-    variant === "primary" && "hover:border-primary hover:text-primary",
-    variant === "approve" && "hover:border-success hover:text-success",
+    variant === "primary" && "hover:bg-primary-dark-25",
+    variant === "approve" && "hover:bg-success-dark-25",
 
     disabled &&
       clsx([
@@ -168,12 +170,6 @@
 </svelte:element>
 
 <style>
-  *:is(button, a)[data-variant="approve"]:not(.disabled):hover :global(svg) {
-    fill: var(--color-success);
-  }
-  *:is(button, a)[data-variant="primary"]:not(.disabled):hover :global(svg) {
-    fill: var(--color-primary);
-  }
   *:is(button, a)[data-variant="danger"]:not(.disabled):hover :global(svg) {
     fill: white;
   }

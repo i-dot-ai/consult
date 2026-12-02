@@ -1,3 +1,4 @@
+import Star from "../../svg/material/Star.svelte";
 import ButtonTest from "./ButtonTest.svelte";
 import { createRawSnippet } from "svelte";
 
@@ -10,6 +11,8 @@ const children = createRawSnippet(() => ({
   render: () => "<p>Button Text</p>",
 }));
 const handleClick = () => console.log("handleClick is called");
+
+const icon = Star;
 
 export default {
   name: "Button",
@@ -49,6 +52,24 @@ export default {
     { name: "disabled", value: disabled, type: "bool" },
     { name: "handleClick", value: handleClick, type: "func" },
     { name: "children", value: children, type: "func" },
+    { name: "Icon", value: undefined, type: "func" },
   ],
-  stories: [],
+  stories: [
+    {
+      name: "Primary with Icon",
+      props: {
+        variant: "primary",
+        Icon: icon,
+        children: children,
+      }
+    },
+    {
+      name: "Approve with Icon",
+      props: {
+        variant: "approve",
+        Icon: icon,
+        children: children,
+      }
+    },
+  ],
 };
