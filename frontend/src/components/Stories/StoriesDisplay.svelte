@@ -226,7 +226,7 @@
                 {#if prop.type === "number"}
                   <input
                     id={inputId}
-                    class="rounded-lg border border-surface-light-50 p-2"
+                    class="rounded-lg border border-surface-light-50 p-2 focus-highlighted-outline"
                     type="number"
                     value={(prop.value as string).toString()}
                     oninput={(e) => {
