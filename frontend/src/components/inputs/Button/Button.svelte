@@ -132,7 +132,7 @@
         highlightVariant === "light" &&
           "border border-primary-light-80 bg-primary-light-95! text-surface-dark-25 hover:bg-primary-light-80",
         highlightVariant === "primary" &&
-          "bg-primary! text-white hover:bg-primary",
+          "bg-primary text-white hover:bg-primary!",
         highlightVariant === "approve" &&
           "border-success text-success hover:bg-success",
       ]),
