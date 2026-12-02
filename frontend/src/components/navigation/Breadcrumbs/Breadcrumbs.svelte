@@ -93,7 +93,7 @@
   >
     {#each items as item, i (i)}
       <li class="" aria-current={i === currStage ? "page" : undefined}>
-        <a href={item.url} class="block p-4 hover:bg-surface-light-95">
+        <a href={item.url} class="block p-4 hover:bg-surface-light-95 focus-highlighted-outline">
           <div class="flex flex-col items-center justify-start gap-4">
             <div
               data-testid={i > currStage
