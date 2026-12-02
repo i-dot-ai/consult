@@ -13,7 +13,7 @@ from consultations.api_v2.demographic_tokens import encode_demographic_token
 from consultations.api_v2.filters import (
     ResponseFilter,
     ResponseSearchFilter,
-    get_filtered_response_ids,
+    get_filtered_responses,
 )
 from consultations.api_v2.pagination import ResponsePagination
 from consultations.api_v2.permissions import CanSeeConsultationV2
@@ -129,10 +129,11 @@ class ResponseViewSet(ModelViewSet):
         straight back in the `?demographics=` filter param.
         """
         consultation_uuid = self.kwargs["consultation_pk"]
-        filtered_response_ids = get_filtered_response_ids(self.request.GET, consultation_uuid)
-        filtered_respondent_ids = models.Response.objects.filter(id__in=filtered_response_ids).values(
-            "respondent_id"
-        )
+        # A subquery, never a materialised id list: with no filters this is every response
+        # in the consultation.
+        filtered_respondent_ids = get_filtered_responses(
+            self.request.GET, consultation_uuid
+        ).values("respondent_id")
 
         # v1 parity: every answer value of every demographic question stays listed
         # (zero-count values included under filters); counts cover only the
