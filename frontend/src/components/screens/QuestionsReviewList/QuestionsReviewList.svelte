@@ -79,7 +79,7 @@
 <form class="pt-4">
   {#each questions as question (question.id)}
     {#if errors[question.id!]}
-      <div class="shrink grow pt-1 text-sm text-red-600">
+      <div class="shrink grow pt-1 text-sm text-error">
         {errors[question.id!]}
       </div>
     {/if}
@@ -96,7 +96,7 @@
           handleClick={() => handleShowNext(question.id!)}
           disabled={loadingStates[question.id!] || false}
         >
-          <MaterialIcon color="fill-neutral-500" size="1rem">
+          <MaterialIcon color="fill-surface" size="1rem">
             <Visibility />
           </MaterialIcon>
           {#if loadingStates[question.id!]}

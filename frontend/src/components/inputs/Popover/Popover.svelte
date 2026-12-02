@@ -39,7 +39,7 @@
     "w-full",
     "p-2",
     "bg-white",
-    border && clsx(["border", "border-neutral-100"]),
+    border && clsx(["border", "border-surface-light-95"]),
     "rounded-sm",
   ])}
   title={label || undefined}
@@ -52,7 +52,7 @@
       <div
         class={clsx(["transition-transform", "-rotate-90", open && "rotate-0"])}
       >
-        <MaterialIcon color="fill-neutral-400">
+        <MaterialIcon color="fill-surface-light-25">
           <KeyboardArrowDown />
         </MaterialIcon>
       </div>
@@ -64,7 +64,7 @@
   <div
     use:melt={$content}
     transition:fade={{ duration: 100 }}
-    class=" content bg-neutral-200"
+    class=" content bg-surface-light-80"
   >
     <slot name="panel" />
   </div>
@@ -74,23 +74,23 @@
   @reference "../../../styles/global.css";
 
   .input {
-    @apply flex h-8 w-full rounded-md border border-neutral-800 bg-transparent px-2.5 text-sm;
-    @apply ring-offset-neutral-300 focus-visible:ring;
-    @apply focus-visible:ring-neutral-400 focus-visible:ring-offset-1;
+    @apply flex h-8 w-full rounded-md border border-surface-dark-50 bg-transparent px-2.5 text-sm;
+    @apply ring-offset-surface-light-50 focus-visible:ring;
+    @apply focus-visible:ring-surface-light-25 focus-visible:ring-offset-1;
     @apply flex-1 items-center justify-center;
-    @apply px-2.5 text-sm leading-none text-neutral-700;
+    @apply px-2.5 text-sm leading-none text-surface-dark-25;
   }
 
   .trigger {
     /* @apply inline-flex items-center justify-center; */
-    @apply text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-200;
-    @apply focus-visible:ring-3 focus-visible:ring-neutral-400 focus-visible:ring-offset-2;
+    @apply text-sm font-medium text-surface-dark-50 transition-colors hover:bg-surface-light-80;
+    @apply focus-visible:ring-3 focus-visible:ring-surface-light-25 focus-visible:ring-offset-2;
   }
 
   .close {
     @apply absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full;
-    @apply text-neutral-900 transition-colors hover:bg-neutral-500/10;
-    @apply focus-visible:ring-3 focus-visible:ring-neutral-400 focus-visible:ring-offset-2;
+    @apply text-surface-dark-50 transition-colors hover:bg-surface/10;
+    @apply focus-visible:ring-3 focus-visible:ring-surface-light-25 focus-visible:ring-offset-2;
     @apply bg-white p-0 text-sm font-medium;
   }
 

@@ -73,8 +73,7 @@
       "leading-6",
       "transition-all",
       "duration-300",
-      editing &&
-        clsx(["outline-solid", "outline-4", "outline-secondary", "p-2"]),
+      editing && clsx(["outline-solid", "outline-4", "outline-success", "p-2"]),
     ])}
   >
     <header
@@ -104,7 +103,7 @@
               <div class="blink">
                 <Tag>
                   <span
-                    class="select-none bg-neutral-100 text-xs text-neutral-100"
+                    class="select-none bg-surface-light-95 text-xs text-surface-light-95"
                     >skeleton</span
                   >
                 </Tag>
@@ -120,7 +119,7 @@
 
           {#if evidenceRich && !skeleton}
             <Tag variant="warning">
-              <MaterialIcon size="1rem" color="fill-yellow-700">
+              <MaterialIcon size="1rem" color="fill-warning-dark-25">
                 <Diamond />
               </MaterialIcon>
 
@@ -170,7 +169,8 @@
           title="Respondent ID"
           class={clsx([
             "whitespace-nowrap",
-            skeleton && "blink select-none bg-neutral-100 text-neutral-100",
+            skeleton &&
+              "blink select-none bg-surface-light-95 text-surface-light-95",
           ])}
         >
           {#if skeleton}
@@ -186,7 +186,7 @@
                     `?themefinder_id=${respondentDisplayId}&question_id=${questionId}`;
                 }}
               >
-                <MaterialIcon color="fill-neutral-500" size="0.8rem">
+                <MaterialIcon color="fill-surface" size="0.8rem">
                   <Person />
                 </MaterialIcon>
 
@@ -201,8 +201,8 @@
     {#if skeleton}
       <p
         class={clsx([
-          "bg-neutral-100",
-          "text-neutral-100",
+          "bg-surface-light-95",
+          "text-surface-light-95",
           "select-none",
           "blink",
         ])}
@@ -227,7 +227,7 @@
 
     {#if themes && themes.length > 0 && !skeleton}
       <footer class={clsx(["flex", "items-center", "gap-1", "flex-wrap"])}>
-        <small class="text-neutral-500"> Themes: </small>
+        <small class="text-surface"> Themes: </small>
         {#each themes as theme (theme.id)}
           <Button
             handleClick={() => themeFilters.update(theme.id)}

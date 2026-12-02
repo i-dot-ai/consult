@@ -63,7 +63,7 @@
 <section>
   <StepTitle stepNo={3} title="Upload your file" Icon={Upload} />
 
-  <p class="text-neutral-500 mt-4 mb-6">
+  <p class="text-surface mt-4 mb-6">
     Provided data is in the correct format, Consult uploads it into the app.
   </p>
 </section>
@@ -74,9 +74,7 @@
       {#if deepValidation.query.isPending}
         <div class="my-4">
           <LoadingIndicator size="3rem" />
-          <p class="text-center text-neutral-500 text-sm">
-            Checking your file...
-          </p>
+          <p class="text-center text-surface text-sm">Checking your file...</p>
         </div>
       {:else}
         {#if showDeepValidationError}
@@ -120,7 +118,7 @@
       {#if !deepValidation.query.data?.valid}
         <div class="p-2">
           <div class="flex items-center gap-2">
-            <MaterialIcon color="fill-red-800" size="1.5rem">
+            <MaterialIcon color="fill-error-dark-25" size="1.5rem">
               <Warning />
             </MaterialIcon>
             <Title level={2}>
@@ -129,19 +127,19 @@
           </div>
 
           <div>
-            <p class="text-neutral-500 text-md my-4">
+            <p class="text-surface text-md my-4">
               The file {(fileChosen! as File).name} does not meet the requirements.
             </p>
 
             {#if deepValidation.query.data?.errors}
               <div
-                class="border border-2 border-red-500 p-4 rounded-lg mt-4 mb-8"
+                class="border border-2 border-error p-4 rounded-lg mt-4 mb-8"
               >
-                <p class="text-sm text-red-500 mb-4">There is a problem</p>
+                <p class="text-sm text-error mb-4">There is a problem</p>
 
                 <ul class="list-disc">
                   {#each deepValidation.query.data?.errors as error, i (i)}
-                    <li class="text-red-500 text-sm ml-8">
+                    <li class="text-error text-sm ml-8">
                       {#if error.cell}
                         <span>Cell {error.cell}:</span>
                       {/if}
@@ -184,7 +182,7 @@
 
         <div class="p-2">
           <div class="flex items-center gap-2">
-            <MaterialIcon color="fill-secondary" size="1.5rem">
+            <MaterialIcon color="fill-success" size="1.5rem">
               <CheckCircle />
             </MaterialIcon>
             <Title level={2}>
@@ -192,12 +190,12 @@
             </Title>
           </div>
 
-          <p class="text-neutral-500 text-md my-4">
+          <p class="text-surface text-md my-4">
             The file can be read and is laid out for Consult.
           </p>
 
           <div class="flex gap-2 items-center my-8">
-            <MaterialIcon color="fill-secondary" size="1.5rem">
+            <MaterialIcon color="fill-success" size="1.5rem">
               <Check />
             </MaterialIcon>
 
@@ -214,7 +212,7 @@
                     {number || 0}
                   {/if}
                 </span>
-                <span class="text-sm text-neutral-500">{text}</span>
+                <span class="text-sm text-surface">{text}</span>
               </p>
             {/snippet}
 
@@ -233,13 +231,13 @@
           </div>
 
           <div>
-            <p class="text-neutral-800 my-4">
+            <p class="text-surface-dark-25 my-4">
               Uploading adds the responses to Consult. This can take a few
               hours. You can leave once the file is uploaded. The consultation
               page shows when the responses are added.
             </p>
 
-            <p class="text-neutral-500">
+            <p class="text-surface">
               One file per consultation. It cannot be replaced after it is
               uploaded.
             </p>
@@ -256,7 +254,7 @@
           </div>
 
           <Panel bg={true} border={true}>
-            <p class="text-neutral-500">
+            <p class="text-surface">
               The content of the responses has not been read. Whether personal
               information has been removed, and whether the wording is right, is
               still yours to confirm. You'll see every question once the
