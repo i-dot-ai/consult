@@ -98,26 +98,25 @@ def send_slack_message(job: dict, consultation: dict, environment: str, user_id:
         )
 
     if job["status"] == "SUCCEEDED":
-        # Add S3 button to the actions block
         blocks = message["blocks"]
         assert isinstance(blocks, list)
-        actions_block = next(
-            (block for block in blocks if block.get("type") == "actions"), None
-        )
-        if actions_block is None:
-            actions_block = {"type": "actions", "elements": []}
-            blocks.append(actions_block)
-        elements = actions_block["elements"]
-        elements.append(
-            {
-                "type": "button",
-                "text": {
-                    "type": "plain_text",
-                    "text": "View data in S3",
-                },
-                "url": s3_url,
-            }
-        )
+        s3_button = {
+            "type": "button",
+            "text": {
+                "type": "plain_text",
+                "text": "View data in S3",
+            },
+            "url": s3_url,
+        }
+        if job_url:
+            try:
+                elements = blocks[-1]["elements"]
+            except (IndexError, KeyError, TypeError):
+                elements = []
+                blocks.append({"type": "actions", "elements": elements})
+            elements.append(s3_button)
+        else:
+            blocks.append({"type": "actions", "elements": [s3_button]})
 
     encoded_msg = json.dumps(message).encode("utf-8")
     if SLACK_WEBHOOK_URL is None:
@@ -156,28 +155,22 @@ def lambda_handler(event, context):
         detail = event["detail"]
         if event.get("source") == "consult.worker":
             parameters = detail
-            job = {
-                "id": detail.get("job_id", "unknown"),
-                "status": detail["status"],
-                "type": detail["job_type"],
-                "runtime": "worker",
-            }
-            consultation = {
-                "name": detail["consultation_name"],
-                "code": detail["consultation_code"],
-            }
+            job_id = detail.get("job_id", "unknown")
+            runtime = "worker"
         else:
             parameters = detail["parameters"]
-            job = {
-                "id": detail["jobId"],
-                "status": detail["status"],
-                "type": parameters["job_type"],
-                "runtime": "batch",
-            }
-            consultation = {
-                "name": parameters["consultation_name"],
-                "code": parameters["consultation_code"],
-            }
+            job_id = detail["jobId"]
+            runtime = "batch"
+        job = {
+            "id": job_id,
+            "status": detail["status"],
+            "type": parameters["job_type"],
+            "runtime": runtime,
+        }
+        consultation = {
+            "name": parameters["consultation_name"],
+            "code": parameters["consultation_code"],
+        }
         environment = os.environ.get("ENVIRONMENT", "unknown")
         user_id = parameters["user_id"]
 
