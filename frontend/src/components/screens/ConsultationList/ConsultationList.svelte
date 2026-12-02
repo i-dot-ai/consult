@@ -401,6 +401,7 @@
                   href={currentUser?.is_staff
                     ? getSupportUserDetail(teamMember.id.toString())
                     : undefined}
+                  class={currentUser?.is_staff ? "focus-highlighted-outline" : undefined}
                   aria-label={currentUser?.is_staff
                     ? `View details for ${teamMember.email}`
                     : undefined}
