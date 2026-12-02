@@ -243,19 +243,8 @@
       (themeId) => themeId !== newTheme.id,
     );
 
-    // Auto scrolling has been disabled for the time being
-
-    // get selectedtheme_id created after back end select action is complete
-    // const updatedTheme = flattenGeneratedThemes(
-    //   $generatedThemesStore.data?.results || [],
-    // ).find((generatedTheme) => generatedTheme.id === newTheme.id);
-
-    // scroll up to equivalent in selected themes list
-    // document
-    //   .querySelector(
-    //     `article[data-themeid="${updatedTheme?.selectedtheme_id}"]`,
-    //   )
-    //   ?.scrollIntoView();
+    // Auto scrolling has been disabled with PR #1940:
+    // https://github.com/i-dot-ai/consult/pull/1940
   };
 
   const refreshThemes = () => {
