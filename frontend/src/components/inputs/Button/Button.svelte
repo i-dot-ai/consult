@@ -16,8 +16,7 @@
     | "text" = "default";
   export let size: "xs" | "sm" | "md" | "lg" | "xl" = "md";
   export let highlighted: boolean = false;
-  export let highlightVariant:
-    "dark" | "light" | "approve" | "none" = "dark";
+  export let highlightVariant: "dark" | "light" | "approve" | "none" = "dark";
   export let handleClick: (e: MouseEvent) => void = () => {};
   export let disabled: boolean = false;
   export let fullWidth: boolean = false;
@@ -92,9 +91,7 @@
     "gap-1",
     "items-center",
     variant === "dot"
-      ? clsx([
-          highlightVariant === "approve" && "hover:text-success",
-        ])
+      ? clsx([highlightVariant === "approve" && "hover:text-success"])
       : clsx([
           variant === "warning" && "hover:bg-warning-light-80",
           variant === "danger" && "hover:bg-error hover:text-white",
@@ -144,9 +141,7 @@
     highlighted &&
       !disabled &&
       variant === "dot" &&
-      clsx([
-        highlightVariant === "approve" && "text-success",
-      ]),
+      clsx([highlightVariant === "approve" && "text-success"]),
 
     "focus-highlighted",
   ])}
