@@ -18,7 +18,6 @@
     "transition-colors",
     "duration-300",
 
-    variant === "inline" && "text-primary",
     variant === "inline" && "hover:underline",
 
     variant === "block" && "block",
