@@ -73,6 +73,10 @@
   @apply focus-visible:outline-highlight focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:not-active:bg-highlight focus-visible:not-active:outline-none focus-visible:not-active:border-b-2 focus-visible:not-active:border-b-plain-dark focus-visible:not-active:text-plain-dark;
 }
 
+@utility focus-highlighted-outline {
+  @apply focus-visible:outline-plain-dark focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:not-active:border-2 focus-visible:not-active:border-highlight focus-visible:not-active:text-plain-dark;
+}
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still

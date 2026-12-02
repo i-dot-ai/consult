@@ -131,6 +131,6 @@
   }
 
   .page-size :global(select) {
-    @apply h-8 w-auto rounded-md border-surface px-2 py-0 text-sm;
+    @apply h-8 w-auto rounded-md px-2 py-0 text-sm;
   }
 </style>
