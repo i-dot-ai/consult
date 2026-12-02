@@ -129,6 +129,7 @@
                   "items-center",
                   "justify-center",
                   "gap-0.5",
+                  "focus-highlighted",
                   isMobile &&
                     clsx([
                       "group",
