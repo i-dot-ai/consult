@@ -81,7 +81,7 @@ exports[`FileUpload > matches snapshot 1`] = `
       <!---->
        
       <label
-        class="flex flex-col items-center gap-2 p-4 border border-dashed border-surface-light-50 hover:border-primary rounded-lg transition-colors cursor-pointer text-md text-surface-dark-50"
+        class="flex flex-col items-center gap-2 p-4 border border-dashed border-surface-light-50 hover:border-primary rounded-lg transition-colors cursor-pointer text-md text-surface-dark-50 has-[input:focus-visible]:border-highlight has-[input:focus-visible]:border-4 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-4"
         id="file-upload"
       >
         <!---->
@@ -141,7 +141,7 @@ exports[`FileUpload > matches snapshot 1`] = `
           <!---->
           <button
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -178,7 +178,7 @@ exports[`FileUpload > matches snapshot 1`] = `
       <!---->
       <a
         aria-pressed="false"
-        class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+        class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
         data-variant="default"
         disabled="false"
         href="/consultations/test-consultation/data-upload/checks"

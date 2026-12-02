@@ -16,7 +16,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
       >
         <a
           aria-label="Consult"
-          class="block flex items-center gap-2"
+          class="block flex items-center gap-2 focus-highlighted"
           href="/"
         >
           <div
@@ -114,7 +114,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
         class="ml-4 flex items-center md:ml-auto"
       >
         <button
-          class="block md:hidden p-1 rounded-sm border border-surface-light-80 transition-colors hover:bg-surface-light-95"
+          class="block md:hidden p-1 rounded-sm border border-surface-light-80 transition-colors hover:bg-surface-light-95 focus-highlighted"
           data-testid="mobile-menu-button"
         >
           <svg
@@ -151,7 +151,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
                 <!---->
                 <a
                   aria-pressed="false"
-                  class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                  class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                   data-variant="ghost"
                   disabled="false"
                   href="/consultations"
@@ -185,7 +185,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
                 <button
                   aria-controls="link-support"
                   aria-expanded="false"
-                  class="nav-button flex items-center justify-center gap-0.5"
+                  class="nav-button flex items-center justify-center gap-0.5 focus-highlighted"
                 >
                   <span
                     class="block text-sm text-surface-dark-25 hover:text-primary transition-colors whitespace-nowrap"
@@ -230,7 +230,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/privacy"
@@ -269,7 +269,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
                 <button
                   aria-controls="link-manage"
                   aria-expanded="false"
-                  class="nav-button flex items-center justify-center gap-0.5"
+                  class="nav-button flex items-center justify-center gap-0.5 focus-highlighted"
                 >
                   <span
                     class="block text-sm text-surface-dark-25 hover:text-primary transition-colors whitespace-nowrap"
@@ -314,7 +314,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/support/consultations"
@@ -345,7 +345,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/support/users"
@@ -376,7 +376,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/support/data-pipeline"
@@ -407,7 +407,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/"
@@ -473,7 +473,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
               <button
                 aria-controls="breadcrumbs-panel"
                 aria-pressed="false"
-                class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                 data-variant="ghost"
                 role="button"
                 tabindex="0"
@@ -498,7 +498,7 @@ exports[`HeaderConsult > matches snapshot 1`] = `
                   aria-controls="profile-panel"
                   aria-expanded="false"
                   aria-label="View profile links"
-                  class="flex justify-center items-center w-8 h-8 ml-2 p-1 border-2 border-transparent rounded-full bg-surface-dark-25 text-xs transition-colors cursor-pointer hover:border-primary hover:bg-surface-dark-50"
+                  class="flex justify-center items-center w-8 h-8 ml-2 p-1 border-2 border-transparent rounded-full bg-surface-dark-25 text-xs transition-colors cursor-pointer hover:border-primary hover:bg-surface-dark-50 focus-highlighted"
                   title="Profile links"
                 >
                   <svg

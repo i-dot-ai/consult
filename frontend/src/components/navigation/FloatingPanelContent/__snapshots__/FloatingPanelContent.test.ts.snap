@@ -54,7 +54,7 @@ exports[`FloatingPanelContent > matches snapshot 1`] = `
         <!---->
         <a
           aria-pressed="false"
-          class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 fixed-hover-color svelte-1d0mdzt"
+          class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 fixed-hover-color hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-variant="ghost"
           disabled="false"
           href="#"
@@ -114,7 +114,7 @@ exports[`FloatingPanelContent > matches snapshot 1`] = `
         <!---->
         <a
           aria-pressed="false"
-          class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 fixed-hover-color svelte-1d0mdzt"
+          class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 fixed-hover-color hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-variant="ghost"
           disabled="false"
           href="/guidance"
@@ -173,7 +173,7 @@ exports[`FloatingPanelContent > matches snapshot 1`] = `
         <!---->
         <a
           aria-pressed="false"
-          class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 fixed-hover-color svelte-1d0mdzt"
+          class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 fixed-hover-color hover:active:mt-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-variant="ghost"
           disabled="false"
           href="/privacy"
