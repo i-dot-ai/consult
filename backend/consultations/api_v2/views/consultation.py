@@ -32,12 +32,14 @@ from consultations.api_v2.serializers import (
     ConsultationUpdateSerializerV2,
     ConsultationUserAssignmentSerializerV2,
 )
-from consultations.models import Consultation, FileUpload
-from data_pipeline.jobs import process_find_themes
+from consultations.constants import NO_REASON_GIVEN_THEME_NAME, OTHER_THEME_NAME
+from consultations.models import Consultation, FileUpload, SelectedTheme
+from data_pipeline.jobs import process_assign_themes, process_find_themes
 from data_pipeline.sync.consultation_inputs import (
     assign_consultation_code,
     sync_has_free_text_with_type,
 )
+from data_pipeline.sync.selected_themes import export_selected_themes_to_s3
 from ingest.consultation_file import read_consultation_file
 from ingest.deep_validation import deep_validate_file
 from ingest.jobs import add_consultation_job, delete_consultation_job
@@ -362,3 +364,121 @@ class ConsultationViewSet(
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
+
+    @action(
+        detail=True,
+        methods=["post"],
+        url_path="assign-themes",
+        permission_classes=[IsAuthenticated, CanSeeConsultationV2],
+    )
+    def assign_themes(self, request, pk=None) -> Response:
+        """Queue the worker that assigns selected themes to consultation responses.
+
+        Adds the default generic themes, exports the existing ThemeFinder S3 input
+        contract, and atomically advances the consultation to ``ASSIGNING_THEMES``
+        before enqueueing the worker.
+
+        URL: /api/v2/consultations/{consultation_id}/assign-themes/
+        """
+        consultation = self.get_object()
+        logger.set_context_field("consultation_id", str(consultation.id))
+
+        if (
+            consultation.stage != Consultation.Stage.FINALISING_THEMES
+            or consultation.running_job is not None
+        ):
+            return Response(
+                {
+                    "error": "Consultation must be ready in the Finalising Themes stage before assigning themes"
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        sync_has_free_text_with_type(consultation)
+        for question in consultation.question_set.filter(has_free_text=True):
+            SelectedTheme.objects.get_or_create(
+                question=question,
+                name=OTHER_THEME_NAME,
+                defaults={
+                    "description": "The response discusses an issue not covered by the listed themes"
+                },
+            )
+            SelectedTheme.objects.get_or_create(
+                question=question,
+                name=NO_REASON_GIVEN_THEME_NAME,
+                defaults={
+                    "description": "The response does not provide a substantive answer to the question"
+                },
+            )
+
+        try:
+            export_selected_themes_to_s3(consultation)
+        except ValueError as error:
+            return Response(
+                {
+                    "error": "No selected themes found for at least one question.",
+                    "detail": str(error),
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        except Exception as error:
+            logger.exception(
+                "Failed to export selected themes to S3 for consultation {consultation_code}",
+                consultation_code=consultation.code,
+            )
+            return Response(
+                {
+                    "error": "Failed to export themes to S3",
+                    "detail": str(error) if settings.DEBUG else "Export failed",
+                },
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
+
+        transitions = Consultation.objects.filter(
+            pk=consultation.pk,
+            stage=Consultation.Stage.FINALISING_THEMES,
+            running_job__isnull=True,
+        ).update(
+            stage=Consultation.Stage.ASSIGNING_THEMES,
+            running_job=Consultation.RunningJob.ASSIGN_THEMES,
+        )
+        if transitions == 0:
+            return Response(
+                {"error": "Theme assignment is already running or the consultation stage changed"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        model_name = consultation.model_name or Consultation.ModelName.GPT_41
+        try:
+            process_assign_themes.delay(
+                consultation.id,
+                request.user.id,
+                "selected_themes",
+                model_name,
+            )
+        except Exception as error:
+            Consultation.objects.filter(
+                pk=consultation.pk,
+                stage=Consultation.Stage.ASSIGNING_THEMES,
+                running_job=Consultation.RunningJob.ASSIGN_THEMES,
+            ).update(stage=Consultation.Stage.FINALISING_THEMES, running_job=None)
+            logger.exception(
+                "Failed to enqueue assign-themes worker for consultation {consultation_code}",
+                consultation_code=consultation.code,
+            )
+            return Response(
+                {
+                    "error": "Failed to start job to assign themes",
+                    "detail": str(error) if settings.DEBUG else "Job enqueue failed",
+                },
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
+
+        return Response(
+            {
+                "message": f"Assign Themes job queued for consultation '{consultation.title}'",
+                "consultation_id": str(consultation.id),
+                "consultation_code": consultation.code,
+            },
+            status=status.HTTP_202_ACCEPTED,
+        )

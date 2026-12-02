@@ -49,13 +49,12 @@ jobs:
               -e LITELLM_CONSULT_OPENAI_API_KEY=x
               -e SLACK_WEBHOOK_URL=x
               pipeline-sign-off:smoke --help
-          # backend has no --help entrypoint; importing the editable themefinder
-          # member from the installed venv exercises the workspace resolution and
-          # the runtime .pth pointing at /src/themefinder/src.
+          # backend has no --help entrypoint; importing both worker pipeline modules
+          # exercises their top-level dependencies and the editable themefinder member.
           - service: backend
             smoke_run: >-
               docker run --rm backend:smoke
-              venv/bin/python -c "import themefinder"
+              venv/bin/python -c "import data_pipeline.assign_themes; import data_pipeline.find_themes"
     steps:
       - uses: actions/checkout@v7
 

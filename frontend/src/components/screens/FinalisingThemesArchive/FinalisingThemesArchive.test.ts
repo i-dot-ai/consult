@@ -14,6 +14,11 @@ import {
   questionsMock,
 } from "./mocks";
 import userEvent from "@testing-library/user-event";
+import {
+  getApiAssignThemesV2Url,
+  getApiConsultationV2Url,
+  getApiQuestionsV2Url,
+} from "../../../global/routes";
 
 const RUNNING_JOB_ALERT =
   "We are currently processing theme assignment for this consultation. This may take a while.";
@@ -109,6 +114,44 @@ describe("FinalisingThemesArchive", () => {
     await waitFor(() => {
       expect(mockedUpdate.body).toHaveBeenCalled();
     });
+  });
+
+  it("should trigger assignment through the v2 endpoint", async () => {
+    process.env.PUBLIC_DATA_SETUP_V2_ENABLED = "true";
+    const mockedUpdate = {
+      url: getApiAssignThemesV2Url(CONSULTATION_ID),
+      method: "POST",
+      body: vi.fn(),
+    };
+    mockRoute({
+      url: getApiConsultationV2Url(CONSULTATION_ID),
+      body: consultationMock.body,
+    });
+    mockRoute({
+      url: getApiQuestionsV2Url(CONSULTATION_ID),
+      body: questionsAllSignedOffMock.body.results.map((question) => ({
+        ...question,
+        text: question.question_text,
+        type: "open",
+        status: "confirmed",
+      })),
+    });
+    mockRoute(mockedUpdate);
+
+    render(FinalisingThemesArchive, { consultationId: CONSULTATION_ID });
+
+    await waitFor(() => {
+      expect(screen.getAllByText("Signed off").length).toBeGreaterThan(0);
+    });
+    const user = userEvent.setup();
+    await user.click(
+      screen.getByRole("button", { name: "Confirm and Proceed to Assignment" }),
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Yes, Start AI Assignment" }),
+    );
+
+    await waitFor(() => expect(mockedUpdate.body).toHaveBeenCalled());
   });
 
   it("should render correct panel for analysis stage", async () => {
