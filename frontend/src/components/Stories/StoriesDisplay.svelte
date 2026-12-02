@@ -136,6 +136,7 @@
                       currStory?.name === story.name
                         ? "text-primary hover:text-primary"
                         : "text-surface hover:text-primary",
+                      "focus-highlighted",
                     ])}
                     onclick={(e) => {
                       e.preventDefault();
