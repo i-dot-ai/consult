@@ -74,7 +74,7 @@
 }
 
 @utility focus-highlighted-outline {
-  @apply focus-visible:outline-plain-dark focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:not-active:border-2 focus-visible:not-active:border-highlight focus-visible:not-active:text-plain-dark;
+  @apply focus-visible:rounded-none focus-visible:outline-plain-dark focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:not-active:border-2 focus-visible:not-active:border-highlight focus-visible:not-active:text-plain-dark;
 }
 
 /*
