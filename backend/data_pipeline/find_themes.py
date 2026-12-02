@@ -1,5 +1,4 @@
 import asyncio
-import datetime
 import json
 import os
 import tempfile
@@ -35,17 +34,22 @@ class ThemeNodeList(BaseModel):
     theme_nodes: list[ThemeNode]
 
 
-def download_consultation_inputs(consultation_code: str, destination: Path) -> None:
-    """Download a consultation's ThemeFinder inputs from S3.
+def download_question_inputs(
+    consultation_code: str, destination: Path, question_directory: str
+) -> None:
+    """Download one question's ThemeFinder inputs from S3.
 
-    Recreates the input directory structure beneath ``destination`` and downloads
-    only the CSV, JSON, and JSONL files consumed by the find-themes pipeline.
+    Per-question jobs fetch only their own question rather than every other
+    question's responses. Recreates the ``inputs/<question>`` structure beneath
+    ``destination`` and downloads only the CSV, JSON, and JSONL files the
+    find-themes pipeline consumes.
 
     Args:
         consultation_code: Code identifying the consultation's S3 prefix.
         destination: Local consultation directory in which to create ``inputs``.
+        question_directory: Name of the question directory beneath ``inputs``.
     """
-    prefix = f"{BASE_PREFIX}/{consultation_code}/inputs/"
+    prefix = f"{BASE_PREFIX}/{consultation_code}/inputs/{question_directory}/"
     s3 = boto3.client("s3")
     paginator = s3.get_paginator("list_objects_v2")
     pages = paginator.paginate(
@@ -257,110 +261,84 @@ def _send_quality_notification(
         )
 
 
-async def process_consultation(
-    consultation_directory: Path, consultation_code: str, model_name: str, run_date: str
-) -> Path:
-    """Generate and validate themes for every free-text question in a consultation.
-
-    Closed and multiple-choice questions are skipped. Each successful question is
-    written beneath the run-specific output directory and receives a quality
-    notification. Processing continues after a question failure, and successful
-    outputs remain available for upload after all questions have been attempted.
-
-    Args:
-        consultation_directory: Local root of the downloaded consultation data.
-        consultation_code: Code identifying the consultation in logs and notifications.
-        model_name: LLM Gateway model used by ThemeFinder.
-        run_date: Unique prefix identifying this find-themes run.
-
-    Returns:
-        The local run-specific directory containing per-question output files.
-    """
-    llm = OpenAILLM(
+def _make_llm(model_name: str) -> OpenAILLM:
+    """Build the LLM client in one place so every question job is configured identically."""
+    return OpenAILLM(
         model=model_name,
         request_kwargs={"temperature": 0},
         base_url=os.environ["LLM_GATEWAY_URL"],
         api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
     )
-    output_directory = consultation_directory / "outputs" / "sign_off" / run_date
-    skipped_questions: list[str] = []
-
-    for question_path in sorted((consultation_directory / "inputs").iterdir()):
-        if not question_path.is_dir() or "question" not in question_path.name:
-            logger.info(
-                "Skipping input entry {input_path}: not a question directory",
-                input_path=str(question_path),
-            )
-            continue
-        with structlog.contextvars.bound_contextvars(question_id=question_path.name):
-            # Closed and multiple-choice questions have no free-text responses to find
-            # themes in, so skip them rather than raising a FileNotFoundError.
-            responses_path = question_path / "responses.jsonl"
-            if not responses_path.exists():
-                logger.info(
-                    "Skipping closed question {question_id}", question_id=question_path.name
-                )
-                continue
-            try:
-                question, responses_df = load_question(consultation_directory, question_path.name)
-                refined = await generate_themes(question, responses_df, llm)
-                themes: list[ThemeNode]
-                if len(refined) > 20:
-                    clustered = await cluster_themes(refined, llm)
-                    if clustered is not None:
-                        themes = [ThemeNode(**row) for _, row in clustered.iterrows()]
-                    else:
-                        logger.info("Clustering failed, using unclustered themes")
-                        themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
-                else:
-                    themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
-
-                question_output = output_directory / question_path.name
-                if not question_output.exists():
-                    question_output.mkdir(parents=True)
-                    logger.info(
-                        "Created outputs directory at: {output_directory}",
-                        output_directory=str(question_output),
-                    )
-                (question_output / "clustered_themes.json").write_text(
-                    ThemeNodeList(theme_nodes=themes).model_dump_json()
-                )
-                _send_quality_notification(consultation_code, question_path.name, themes)
-            except Exception:
-                logger.exception(
-                    "Failed to find themes for {question_id}", question_id=question_path.name
-                )
-                skipped_questions.append(question_path.name)
-
-    if skipped_questions:
-        logger.warning(
-            "Skipped questions: {skipped_questions}",
-            skipped_questions=skipped_questions,
-        )
-    return output_directory
 
 
-def find_themes(consultation_code: str, model_name: str) -> str:
-    """Run theme discovery locally in the worker and upload its outputs to S3.
+async def process_question(
+    consultation_directory: Path,
+    consultation_code: str,
+    question_directory: str,
+    llm: OpenAILLM,
+    output_directory: Path,
+) -> None:
+    """Find themes for one question and write them under ``output_directory``.
 
-    Inputs are downloaded into a temporary directory and removed after processing.
-    Each invocation uses a unique timestamp prefix so retries cannot import stale
-    output from an earlier run.
-
-    Args:
-        consultation_code: Code identifying the consultation and its S3 data.
-        model_name: LLM Gateway model used by ThemeFinder.
-
-    Returns:
-        The unique S3 run prefix containing the uploaded outputs.
+    Raises on failure so each caller decides whether one bad question stops the run.
     """
-    # A unique run prefix prevents retries from importing stale files from an earlier run.
-    run_date = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d_%H-%M-%S-%f")
-    with tempfile.TemporaryDirectory(prefix=f"find-themes-{consultation_code}-") as temporary:
-        consultation_directory = Path(temporary) / consultation_code
-        download_consultation_inputs(consultation_code, consultation_directory)
-        output_directory = asyncio.run(
-            process_consultation(consultation_directory, consultation_code, model_name, run_date)
+    question, responses_df = load_question(consultation_directory, question_directory)
+    refined = await generate_themes(question, responses_df, llm)
+    themes: list[ThemeNode]
+    if len(refined) > 20:
+        clustered = await cluster_themes(refined, llm)
+        if clustered is not None:
+            themes = [ThemeNode(**row) for _, row in clustered.iterrows()]
+        else:
+            logger.info("Clustering failed, using unclustered themes")
+            themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
+    else:
+        themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
+
+    question_output = output_directory / question_directory
+    if not question_output.exists():
+        question_output.mkdir(parents=True)
+        logger.info(
+            "Created outputs directory at: {output_directory}",
+            output_directory=str(question_output),
         )
+    (question_output / "clustered_themes.json").write_text(
+        ThemeNodeList(theme_nodes=themes).model_dump_json()
+    )
+    _send_quality_notification(consultation_code, question_directory, themes)
+
+
+def find_themes_for_question(
+    consultation_code: str, question_directory: str, model_name: str, run_date: str
+) -> None:
+    """Run theme discovery for one question so questions can run as separate jobs.
+
+    Takes ``run_date`` from the caller so every question of a run shares one S3 prefix.
+    Raises on failure; the calling job decides how that affects the run.
+    """
+    with tempfile.TemporaryDirectory(
+        prefix=f"find-themes-{consultation_code}-{question_directory}-"
+    ) as temporary:
+        consultation_directory = Path(temporary) / consultation_code
+        download_question_inputs(consultation_code, consultation_directory, question_directory)
+        output_directory = consultation_directory / "outputs" / "sign_off" / run_date
+        with structlog.contextvars.bound_contextvars(question_id=question_directory):
+            # The export omits responses.jsonl when no row has usable text; nothing to find then.
+            if not (
+                consultation_directory / "inputs" / question_directory / "responses.jsonl"
+            ).exists():
+                logger.info(
+                    "Skipping question {question_id}: no responses to analyse",
+                    question_id=question_directory,
+                )
+                return
+            asyncio.run(
+                process_question(
+                    consultation_directory,
+                    consultation_code,
+                    question_directory,
+                    _make_llm(model_name),
+                    output_directory,
+                )
+            )
         upload_find_themes_outputs(consultation_code, run_date, output_directory)
-    return run_date
