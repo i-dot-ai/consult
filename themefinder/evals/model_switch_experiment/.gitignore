@@ -1,0 +1,5 @@
+# Generated chart assets are reproducible from the completed result CSV.
+results/
+
+# Python bytecode generated when the plotting script is run directly.
+scripts/__pycache__/
