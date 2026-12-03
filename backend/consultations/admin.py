@@ -13,7 +13,6 @@ from consultations.models import (
     CandidateTheme,
     Consultation,
     DemographicOption,
-    MultiChoiceAnswer,
     Question,
     Respondent,
     Response,
@@ -216,11 +215,6 @@ class ConsultationAdmin(admin.ModelAdmin):
         )
 
 
-class MultiChoiceAnswerInline(admin.StackedInline):
-    model = MultiChoiceAnswer
-    extra = 0
-
-
 class SelectedThemeInline(admin.StackedInline):
     model = SelectedTheme
     extra = 0
@@ -247,7 +241,6 @@ class QuestionAdmin(admin.ModelAdmin):
         "has_free_text",
         "has_multiple_choice",
     ]
-    inlines: ClassVar[list] = [MultiChoiceAnswerInline]
     actions: ClassVar[list] = [set_has_free_text_false, reset_sign_off]
     change_form_template = "admin/consultations/question/change_form.html"
 
