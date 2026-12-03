@@ -23,10 +23,10 @@ module "rds" {
   rds_vpn_access_ips                    = data.aws_wafv2_ip_set.ip_whitelist_internal.addresses
   enable_performance_insights           = var.env == "dev" ? false : true
   performance_insights_retention_period = var.env == "dev" ? null : 7
-  service_sg_ids = [
-    module.backend.ecs_sg_id,
-    module.worker.ecs_sg_id
-  ]
+  service_sg_ids = concat(
+    [module.backend.ecs_sg_id],
+    [for w in module.worker : w.ecs_sg_id]
+  )
 }
 
 module "rds_alarms" {
