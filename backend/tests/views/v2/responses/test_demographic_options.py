@@ -1,6 +1,8 @@
 import uuid
 
 import pytest
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from consultations.api_v2.demographic_tokens import (
@@ -168,3 +170,32 @@ def test_demographics_filter_passes_tokens_or_within_question_and_across_questio
     # Malformed tokens are ignored rather than filtering everything out
     response = _get(client, f"{url}?demographics=nonsense-token", non_staff_user_token)
     assert len(response.json()["all_respondents"]) == 3
+
+
+@pytest.mark.django_db
+def test_demographic_options_count_in_the_database_without_listing_response_ids(
+    client, consultation, non_staff_user_token
+):
+    nation = QuestionFactory(consultation=consultation, type="demographic", number=1)
+    answers = [
+        ResponseFactory(
+            question=nation, respondent=RespondentFactory(consultation=consultation), text="England"
+        )
+        for _ in range(3)
+    ]
+
+    with CaptureQueriesContext(connection) as queries:
+        response = _get(client, _options_url(consultation), non_staff_user_token)
+
+    assert response.status_code == 200
+    assert response.json() == [
+        {
+            "id": encode_demographic_token(str(nation.id), "England"),
+            "name": nation.text,
+            "value": "England",
+            "count": 3,
+        }
+    ]
+    executed_sql = "\n".join(query["sql"] for query in queries.captured_queries)
+    for answer in answers:
+        assert answer.id.hex not in executed_sql
