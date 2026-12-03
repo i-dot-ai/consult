@@ -24,9 +24,7 @@ class ResponseFilter(FilterSet):
     evidenceRich = BooleanFilter(field_name="annotation__evidence_rich")
     unseenResponsesOnly = BaseInFilter(method="filter_seen", lookup_expr="in")
     themeFilters = BaseInFilter(method="filter_themes", lookup_expr="in")
-    demographics = BaseInFilter(method="filter_demographic_answers", lookup_expr="in")
     is_flagged = BooleanFilter()
-    multiple_choice_answer = BaseInFilter(method="filter_answers", lookup_expr="in")
     answers = RepeatedValueFilter(method="filter_answers")
     demographic_answers = RepeatedValueFilter(method="filter_demographic_answers")
     respondent_id = UUIDFilter()
@@ -102,7 +100,7 @@ class ResponseFilter(FilterSet):
         return queryset.filter(respondent_id__in=respondents.values("id"))
 
     def filter_answers(self, queryset, name, value):
-        """Answer texts, from answers or the comma-separated multiple_choice_answer."""
+        """Answer texts from the repeated answers parameter."""
         if not value:
             return queryset
         return filter_responses_by_answers(queryset, value)

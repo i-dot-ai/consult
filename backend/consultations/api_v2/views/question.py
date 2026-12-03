@@ -29,11 +29,9 @@ SAMPLE_ANSWER_COUNT = 3
 # Query params that trigger filtered count recalculation on the dashboard question page
 DASHBOARD_FILTER_PARAMS = (
     "themeFilters",
-    "demographics",
     "evidenceRich",
     "unseenResponsesOnly",
     "is_flagged",
-    "multiple_choice_answer",
     "answers",
     "demographic_answers",
     "searchValue",
