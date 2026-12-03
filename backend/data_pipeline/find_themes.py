@@ -70,6 +70,46 @@ def download_consultation_inputs(consultation_code: str, destination: Path) -> N
             )
 
 
+def download_question_inputs(
+    consultation_code: str, destination: Path, question_directory: str
+) -> None:
+    """Download one question's ThemeFinder inputs from S3.
+
+    Per-question jobs fetch only their own question rather than every other
+    question's responses. Recreates the ``inputs/<question>`` structure beneath
+    ``destination`` and downloads only the CSV, JSON, and JSONL files the
+    find-themes pipeline consumes.
+
+    Args:
+        consultation_code: Code identifying the consultation's S3 prefix.
+        destination: Local consultation directory in which to create ``inputs``.
+        question_directory: Name of the question directory beneath ``inputs``.
+    """
+    prefix = f"{BASE_PREFIX}/{consultation_code}/inputs/{question_directory}/"
+    s3 = boto3.client("s3")
+    paginator = s3.get_paginator("list_objects_v2")
+    pages = paginator.paginate(
+        Bucket=settings.AWS_BUCKET_NAME,
+        Prefix=prefix,
+        ExpectedBucketOwner=settings.AWS_ACCOUNT_ID,
+    )
+
+    for page in pages:
+        for item in page.get("Contents", []):
+            key = item["Key"]
+            if not key.endswith((".csv", ".json", ".jsonl")):
+                continue
+            relative_path = Path(key).relative_to(f"{BASE_PREFIX}/{consultation_code}")
+            local_path = destination / relative_path
+            local_path.parent.mkdir(parents=True, exist_ok=True)
+            s3.download_file(
+                settings.AWS_BUCKET_NAME,
+                key,
+                str(local_path),
+                ExtraArgs={"ExpectedBucketOwner": settings.AWS_ACCOUNT_ID},
+            )
+
+
 def upload_find_themes_outputs(
     consultation_code: str, run_date: str, output_directory: Path
 ) -> None:
@@ -257,6 +297,53 @@ def _send_quality_notification(
         )
 
 
+def _make_llm(model_name: str) -> OpenAILLM:
+    """Build the LLM client in one place so every question job is configured identically."""
+    return OpenAILLM(
+        model=model_name,
+        request_kwargs={"temperature": 0},
+        base_url=os.environ["LLM_GATEWAY_URL"],
+        api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
+    )
+
+
+async def process_question(
+    consultation_directory: Path,
+    consultation_code: str,
+    question_directory: str,
+    llm: OpenAILLM,
+    output_directory: Path,
+) -> None:
+    """Find themes for one question and write them under ``output_directory``.
+
+    Raises on failure so each caller decides whether one bad question stops the run.
+    """
+    question, responses_df = load_question(consultation_directory, question_directory)
+    refined = await generate_themes(question, responses_df, llm)
+    themes: list[ThemeNode]
+    if len(refined) > 20:
+        clustered = await cluster_themes(refined, llm)
+        if clustered is not None:
+            themes = [ThemeNode(**row) for _, row in clustered.iterrows()]
+        else:
+            logger.info("Clustering failed, using unclustered themes")
+            themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
+    else:
+        themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
+
+    question_output = output_directory / question_directory
+    if not question_output.exists():
+        question_output.mkdir(parents=True)
+        logger.info(
+            "Created outputs directory at: {output_directory}",
+            output_directory=str(question_output),
+        )
+    (question_output / "clustered_themes.json").write_text(
+        ThemeNodeList(theme_nodes=themes).model_dump_json()
+    )
+    _send_quality_notification(consultation_code, question_directory, themes)
+
+
 async def process_consultation(
     consultation_directory: Path, consultation_code: str, model_name: str, run_date: str
 ) -> Path:
@@ -276,12 +363,7 @@ async def process_consultation(
     Returns:
         The local run-specific directory containing per-question output files.
     """
-    llm = OpenAILLM(
-        model=model_name,
-        request_kwargs={"temperature": 0},
-        base_url=os.environ["LLM_GATEWAY_URL"],
-        api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
-    )
+    llm = _make_llm(model_name)
     output_directory = consultation_directory / "outputs" / "sign_off" / run_date
     skipped_questions: list[str] = []
 
@@ -302,30 +384,13 @@ async def process_consultation(
                 )
                 continue
             try:
-                question, responses_df = load_question(consultation_directory, question_path.name)
-                refined = await generate_themes(question, responses_df, llm)
-                themes: list[ThemeNode]
-                if len(refined) > 20:
-                    clustered = await cluster_themes(refined, llm)
-                    if clustered is not None:
-                        themes = [ThemeNode(**row) for _, row in clustered.iterrows()]
-                    else:
-                        logger.info("Clustering failed, using unclustered themes")
-                        themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
-                else:
-                    themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
-
-                question_output = output_directory / question_path.name
-                if not question_output.exists():
-                    question_output.mkdir(parents=True)
-                    logger.info(
-                        "Created outputs directory at: {output_directory}",
-                        output_directory=str(question_output),
-                    )
-                (question_output / "clustered_themes.json").write_text(
-                    ThemeNodeList(theme_nodes=themes).model_dump_json()
+                await process_question(
+                    consultation_directory,
+                    consultation_code,
+                    question_path.name,
+                    llm,
+                    output_directory,
                 )
-                _send_quality_notification(consultation_code, question_path.name, themes)
             except Exception:
                 logger.exception(
                     "Failed to find themes for {question_id}", question_id=question_path.name
@@ -364,3 +429,39 @@ def find_themes(consultation_code: str, model_name: str) -> str:
         )
         upload_find_themes_outputs(consultation_code, run_date, output_directory)
     return run_date
+
+
+def find_themes_for_question(
+    consultation_code: str, question_directory: str, model_name: str, run_date: str
+) -> None:
+    """Run theme discovery for one question so questions can run as separate jobs.
+
+    Takes ``run_date`` from the caller so every question of a run shares one S3 prefix.
+    Raises on failure; the calling job decides how that affects the run.
+    """
+    with tempfile.TemporaryDirectory(
+        prefix=f"find-themes-{consultation_code}-{question_directory}-"
+    ) as temporary:
+        consultation_directory = Path(temporary) / consultation_code
+        download_question_inputs(consultation_code, consultation_directory, question_directory)
+        output_directory = consultation_directory / "outputs" / "sign_off" / run_date
+        with structlog.contextvars.bound_contextvars(question_id=question_directory):
+            # The export omits responses.jsonl when no row has usable text; nothing to find then.
+            if not (
+                consultation_directory / "inputs" / question_directory / "responses.jsonl"
+            ).exists():
+                logger.info(
+                    "Skipping question {question_id}: no responses to analyse",
+                    question_id=question_directory,
+                )
+                return
+            asyncio.run(
+                process_question(
+                    consultation_directory,
+                    consultation_code,
+                    question_directory,
+                    _make_llm(model_name),
+                    output_directory,
+                )
+            )
+        upload_find_themes_outputs(consultation_code, run_date, output_directory)
