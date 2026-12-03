@@ -84,7 +84,7 @@
       type="checkbox"
       class={clsx([
         "mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50",
-        "focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning",
+        "focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2",
         "shrink-0 disabled:cursor-not-allowed disabled:opacity-50",
         "checked:border-primary checked:bg-primary",
         "cursor-pointer",

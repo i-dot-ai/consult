@@ -130,6 +130,10 @@
     "cursor-pointer",
     "text-md",
     "text-surface-dark-50",
+    "has-[input:focus-visible]:border-highlight",
+    "has-[input:focus-visible]:border-4",
+    "has-[input:focus-visible]:outline-2",
+    "has-[input:focus-visible]:-outline-offset-4",
   ])}
   ondragover={(e) => {
     e.preventDefault();

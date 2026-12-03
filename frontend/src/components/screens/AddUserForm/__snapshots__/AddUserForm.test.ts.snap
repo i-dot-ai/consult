@@ -25,7 +25,7 @@ exports[`AddUserForm > should match snapshot initially 1`] = `
     </label>
      
     <textarea
-      class="rounded-sm border border-surface-light-50 px-3 py-2"
+      class="rounded-sm border border-surface-light-50 px-3 py-2 focus-highlighted-outline"
       id="emailsInput"
       placeholder="Enter one or more email addresses, separated by comma, space, or newline."
       rows="3"
@@ -39,7 +39,7 @@ exports[`AddUserForm > should match snapshot initially 1`] = `
       <!---->
       <button
         aria-pressed="false"
-        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:border-primary hover:text-primary svelte-1d0mdzt"
+        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
         data-variant="primary"
         role="button"
         tabindex="0"
@@ -59,7 +59,7 @@ exports[`AddUserForm > should match snapshot initially 1`] = `
       class="mt-4"
     >
       <a
-        class="text-surface-dark-25 underline"
+        class="text-surface-dark-25 underline focus-highlighted"
         href="/support/users"
       >
         ← Back to users

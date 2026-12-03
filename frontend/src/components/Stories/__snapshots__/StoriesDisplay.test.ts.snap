@@ -25,7 +25,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             </label>
              
             <input
-              class="h-9 w-full p-1 bg-white border border-surface-light-50 rounded-xs focus:outline-2 focus:outline-warning-light-50 pl-8 pr-4 svelte-1auzwdn"
+              class="h-9 w-full p-1 bg-white border border-surface-light-50 rounded-xs focus-highlighted-outline pl-8 pr-4 svelte-1auzwdn"
               id="story-search"
               placeholder="Search stories"
               type="text"
@@ -68,7 +68,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -130,49 +130,49 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Progress"
               >
                 Progress
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Header"
               >
                 Header
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Footer"
               >
                 Footer
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Accordion"
               >
                 Accordion
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Panel"
               >
                 Panel
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Chart"
               >
                 Chart
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=DataTable"
               >
                 DataTable
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Alert"
               >
                 Alert
@@ -188,7 +188,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -250,7 +250,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=DemographicGroup"
               >
                 DemographicGroup
@@ -266,7 +266,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -328,7 +328,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=RespondentSidebarItem"
               >
                 RespondentSidebarItem
@@ -344,7 +344,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -406,25 +406,25 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ThemeForm"
               >
                 ThemeForm
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=SelectedThemeCard"
               >
                 SelectedThemeCard
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ResponsesList"
               >
                 ResponsesList
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=GeneratedThemeCard"
               >
                 GeneratedThemeCard
@@ -440,7 +440,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -502,73 +502,73 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=FinalisingThemesDetail"
               >
                 FinalisingThemesDetail
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ConsultationList"
               >
                 ConsultationList
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ConsultationDetail"
               >
                 ConsultationDetail
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ConsultationAnalysis"
               >
                 ConsultationAnalysis
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=FinalisingThemesDetailCompleted"
               >
                 FinalisingThemesDetailCompleted
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=RespondentDetail"
               >
                 RespondentDetail
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=QuestionDetail"
               >
                 QuestionDetail
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=FinalisingThemesArchive"
               >
                 FinalisingThemesArchive
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ErrorScreen"
               >
                 ErrorScreen
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=AddConsultationForm"
               >
                 AddConsultationForm
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ConsultationView"
               >
                 ConsultationView
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ConsultationPeople"
               >
                 ConsultationPeople
@@ -584,7 +584,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -646,37 +646,37 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=NavigationHeader"
               >
                 NavigationHeader
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=HeaderConsult"
               >
                 HeaderConsult
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Breadcrumbs"
               >
                 Breadcrumbs
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ProfileButton"
               >
                 ProfileButton
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=FloatingPanel"
               >
                 FloatingPanel
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Pagination"
               >
                 Pagination
@@ -692,7 +692,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -754,55 +754,55 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Checklist"
               >
                 Checklist
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=IntroCard"
               >
                 IntroCard
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Learnings"
               >
                 Learnings
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=IntroPage"
               >
                 IntroPage
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=StepOneAPage"
               >
                 StepOneAPage
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=StepOneBPage"
               >
                 StepOneBPage
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=FileVerified"
               >
                 FileVerified
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=StepsTitle"
               >
                 StepsTitle
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ExportResponsesPage"
               >
                 ExportResponsesPage
@@ -818,7 +818,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -880,19 +880,19 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=FileInput"
               >
                 FileInput
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=RadioCards"
               >
                 RadioCards
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Button"
               >
                 Button
@@ -908,7 +908,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -970,49 +970,49 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=CreateConsultationForm"
               >
                 CreateConsultationForm
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=EditUser"
               >
                 EditUser
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=AddUserForm"
               >
                 AddUserForm
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=DeleteUserForm"
               >
                 DeleteUserForm
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=FindThemesForm"
               >
                 FindThemesForm
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ThemeSelectionForm"
               >
                 ThemeSelectionForm
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=QuestionsReviewList"
               >
                 QuestionsReviewList
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ManageConsultationsArchive"
               >
                 ManageConsultationsArchive
@@ -1028,7 +1028,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -1090,13 +1090,13 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=StepTitle"
               >
                 StepTitle
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=OutsideConsultTag"
               >
                 OutsideConsultTag
@@ -1112,7 +1112,7 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="gray"
               role="button"
               tabindex="0"
@@ -1174,31 +1174,31 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
             >
               <!---->
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=Overview"
               >
                 Overview
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=FileUpload"
               >
                 FileUpload
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ChecksPage"
               >
                 ChecksPage
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ReviewQuestionsPage"
               >
                 ReviewQuestionsPage
               </a>
               <a
-                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary"
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
                 href="/stories?selected=ChartsAndFiltersPage"
               >
                 ChartsAndFiltersPage

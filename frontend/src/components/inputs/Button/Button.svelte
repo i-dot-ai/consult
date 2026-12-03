@@ -16,8 +16,7 @@
     | "text" = "default";
   export let size: "xs" | "sm" | "md" | "lg" | "xl" = "md";
   export let highlighted: boolean = false;
-  export let highlightVariant:
-    "dark" | "light" | "primary" | "approve" | "none" = "dark";
+  export let highlightVariant: "dark" | "light" | "approve" | "none" = "dark";
   export let handleClick: (e: MouseEvent) => void = () => {};
   export let disabled: boolean = false;
   export let fullWidth: boolean = false;
@@ -92,10 +91,7 @@
     "gap-1",
     "items-center",
     variant === "dot"
-      ? clsx([
-          highlightVariant === "primary" && "hover:text-primary",
-          highlightVariant === "approve" && "hover:text-success",
-        ])
+      ? clsx([highlightVariant === "approve" && "hover:text-success"])
       : clsx([
           variant === "warning" && "hover:bg-warning-light-80",
           variant === "danger" && "hover:bg-error hover:text-white",
@@ -103,11 +99,16 @@
           variant !== "warning" &&
             variant !== "danger" &&
             variant !== "text" &&
+            variant !== "primary" &&
+            variant !== "approve" &&
             "hover:bg-surface-light-80",
         ]),
     fixedHoverColor && "fixed-hover-color",
-    variant === "primary" && "hover:border-primary hover:text-primary",
-    variant === "approve" && "hover:border-success hover:text-success",
+    variant === "primary" && "hover:bg-primary-dark-25",
+    variant === "approve" && "hover:bg-success-dark-25",
+
+    "hover:active:translate-y-[1px]",
+    "hover:active:brightness-90",
 
     disabled &&
       clsx([
@@ -115,6 +116,8 @@
         variant !== "text" && "disabled:bg-surface-light-80",
         "disabled:text-surface",
         "disabled:cursor-not-allowed",
+        "disabled:hover:active:translate-y-0",
+        "disabled:hover:active:brightness-100",
         variant !== "text" &&
           clsx([
             "disabled:hover:bg-surface-light-80",
@@ -131,8 +134,6 @@
           "bg-surface-dark-25! text-white hover:bg-surface-dark-50!",
         highlightVariant === "light" &&
           "border border-primary-light-80 bg-primary-light-95! text-surface-dark-25 hover:bg-primary-light-80",
-        highlightVariant === "primary" &&
-          "bg-primary! text-white hover:bg-primary",
         highlightVariant === "approve" &&
           "border-success text-success hover:bg-success",
       ]),
@@ -140,10 +141,9 @@
     highlighted &&
       !disabled &&
       variant === "dot" &&
-      clsx([
-        highlightVariant === "primary" && "text-primary",
-        highlightVariant === "approve" && "text-success",
-      ]),
+      clsx([highlightVariant === "approve" && "text-success"]),
+
+    "focus-highlighted",
   ])}
   {disabled}
   on:click={handleClick}
@@ -166,12 +166,6 @@
 </svelte:element>
 
 <style>
-  *:is(button, a)[data-variant="approve"]:not(.disabled):hover :global(svg) {
-    fill: var(--color-success);
-  }
-  *:is(button, a)[data-variant="primary"]:not(.disabled):hover :global(svg) {
-    fill: var(--color-primary);
-  }
   *:is(button, a)[data-variant="danger"]:not(.disabled):hover :global(svg) {
     fill: white;
   }

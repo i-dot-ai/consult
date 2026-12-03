@@ -31,7 +31,7 @@
       class="rounded cursor-pointer px-1.5 py-0.5 transition-colors {currentEmail ===
       user.email
         ? 'bg-warning font-medium text-white'
-        : 'text-warning-dark-25 hover:bg-warning-light-95'}"
+        : 'text-warning-dark-25 hover:bg-warning-light-95'} focus-highlighted"
       onclick={() => switchUser(user.email)}
     >
       {user.label}

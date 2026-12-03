@@ -245,7 +245,7 @@
 <div class="border-t border-surface-light-80 first:border-t-0">
   <button
     type="button"
-    class="group flex w-full flex-wrap items-start justify-between gap-4 py-4 text-left"
+    class="group flex w-full flex-wrap items-start justify-between gap-4 py-4 text-left focus-highlighted-outline"
     aria-expanded={expanded}
     aria-controls={`answers-${question.id}`}
     onclick={onToggle}

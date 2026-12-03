@@ -7,7 +7,6 @@
   let toggleButtonLightActive: boolean = true;
   let toggleButtonDarkActive: boolean = true;
   let toggleButtonLightOutlineActive: boolean = true;
-  let toggleButtonPrimaryActive: boolean = true;
 </script>
 
 <div>
@@ -76,17 +75,6 @@
     highlightVariant="light"
     handleClick={() =>
       (toggleButtonLightOutlineActive = !toggleButtonLightOutlineActive)}
-  >
-    Click Here
-  </Button>
-</div>
-
-<div>
-  <Title level={2} text="With Toggle - Primary" />
-  <Button
-    highlighted={toggleButtonPrimaryActive}
-    highlightVariant="primary"
-    handleClick={() => (toggleButtonPrimaryActive = !toggleButtonPrimaryActive)}
   >
     Click Here
   </Button>

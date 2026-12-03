@@ -130,6 +130,7 @@
                 "cursor-pointer",
                 $writableValue === tab.id && "bg-white",
                 "hover:bg-surface-light-80",
+                "focus-highlighted-outline",
               ])}
             >
               {#if tab.icon}
@@ -166,6 +167,7 @@
                   ? "bg-primary"
                   : "bg-surface-light-50",
                 "hover:bg-primary-light-50",
+                "focus-highlighted-outline",
               ])}
               aria-label={tab.title}
               title={tab.title}

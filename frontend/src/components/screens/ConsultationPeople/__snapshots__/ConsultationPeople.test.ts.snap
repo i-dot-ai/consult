@@ -8,7 +8,7 @@ exports[`ConsultationPeople > matches snapshot 1`] = `
     <!---->
     <a
       aria-label="Back to the consultation"
-      class="transition-colors duration-300 text-primary hover:underline"
+      class="transition-colors duration-300 focus-highlighted text-primary hover:underline"
       data-testid="Back to the consultation"
       href="/consultations/95ab7567-9381-48eb-8d20-ddeb43691b58"
       role="link"
@@ -44,7 +44,7 @@ exports[`ConsultationPeople > matches snapshot 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:border-primary hover:text-primary svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
       data-variant="primary"
       role="button"
       tabindex="0"
@@ -214,7 +214,7 @@ exports[`ConsultationPeople > matches snapshot 1`] = `
                 <button
                   aria-label="Remove sam.kaur@example.gov.uk"
                   aria-pressed="false"
-                  class="text-sm cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error hover:text-white svelte-1d0mdzt"
+                  class="text-sm cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error hover:text-white hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                   data-variant="danger"
                   role="button"
                   tabindex="0"
@@ -266,7 +266,7 @@ exports[`ConsultationPeople > matches snapshot 1`] = `
                 <button
                   aria-label="Remove priya.raghunathan@example.gov.uk"
                   aria-pressed="false"
-                  class="text-sm cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error hover:text-white svelte-1d0mdzt"
+                  class="text-sm cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error hover:text-white hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                   data-variant="danger"
                   role="button"
                   tabindex="0"

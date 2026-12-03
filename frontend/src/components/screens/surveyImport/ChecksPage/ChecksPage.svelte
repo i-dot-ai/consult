@@ -221,7 +221,7 @@ Addresses → delete, or keep the area name only</pre>
       {#if check.example}
         <button
           type="button"
-          class="shrink-0 text-sm text-primary hover:underline"
+          class="shrink-0 text-sm text-primary hover:underline focus-highlighted"
           onclick={() => toggleExample(check.id)}
         >
           {exampleOpen[check.id] ? "Hide example" : "Show example"}

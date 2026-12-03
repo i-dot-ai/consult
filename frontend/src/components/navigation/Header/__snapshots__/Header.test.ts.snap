@@ -13,7 +13,7 @@ exports[`Header > matches snapshot 1`] = `
       >
         <a
           aria-label="Consult"
-          class="block flex items-center gap-2"
+          class="block flex items-center gap-2 focus-highlighted"
           href="/"
         >
           <div
@@ -121,7 +121,7 @@ exports[`Header > matches snapshot 1`] = `
         class="ml-4 flex items-center md:ml-auto"
       >
         <button
-          class="block md:hidden p-1 rounded-sm border border-surface-light-80 transition-colors hover:bg-surface-light-95"
+          class="block md:hidden p-1 rounded-sm border border-surface-light-80 transition-colors hover:bg-surface-light-95 focus-highlighted"
           data-testid="mobile-menu-button"
         >
           <svg
@@ -158,7 +158,7 @@ exports[`Header > matches snapshot 1`] = `
                 <!---->
                 <a
                   aria-pressed="false"
-                  class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                  class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                   data-variant="ghost"
                   disabled="false"
                   href="/"
@@ -192,7 +192,7 @@ exports[`Header > matches snapshot 1`] = `
                 <button
                   aria-controls="link-support"
                   aria-expanded="false"
-                  class="nav-button flex items-center justify-center gap-0.5"
+                  class="nav-button flex items-center justify-center gap-0.5 focus-highlighted"
                 >
                   <span
                     class="block text-sm text-surface-dark-25 hover:text-primary transition-colors whitespace-nowrap"
@@ -237,7 +237,7 @@ exports[`Header > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/walkthrough"
@@ -268,7 +268,7 @@ exports[`Header > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/guidance"
@@ -299,7 +299,7 @@ exports[`Header > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/feedback"
@@ -330,7 +330,7 @@ exports[`Header > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/privacy"
@@ -369,7 +369,7 @@ exports[`Header > matches snapshot 1`] = `
                 <button
                   aria-controls="link-manage"
                   aria-expanded="false"
-                  class="nav-button flex items-center justify-center gap-0.5"
+                  class="nav-button flex items-center justify-center gap-0.5 focus-highlighted"
                 >
                   <span
                     class="block text-sm text-surface-dark-25 hover:text-primary transition-colors whitespace-nowrap"
@@ -414,7 +414,7 @@ exports[`Header > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/consultations"
@@ -445,7 +445,7 @@ exports[`Header > matches snapshot 1`] = `
                     <!---->
                     <a
                       aria-pressed="false"
-                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="w-full text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="ghost"
                       disabled="false"
                       href="/users"

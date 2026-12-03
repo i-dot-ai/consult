@@ -85,7 +85,7 @@
             size="sm"
             variant="ghost"
             highlighted={showBreadcrumbs}
-            highlightVariant="primary"
+            highlightVariant="dark"
             handleClick={() => (showBreadcrumbs = !showBreadcrumbs)}
             ariaControls="breadcrumbs-panel"
           >
