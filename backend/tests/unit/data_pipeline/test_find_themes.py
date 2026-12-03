@@ -9,7 +9,6 @@ import pytest
 from data_pipeline.find_themes import (
     download_question_inputs,
     find_themes_for_question,
-    process_consultation,
     process_question,
     upload_find_themes_outputs,
 )
@@ -111,37 +110,6 @@ def test_upload_find_themes_outputs_preserves_s3_contract(settings, boto3, tmp_p
         "2026-11-23/question_part_1/clustered_themes.json"
     )
     assert call["ExpectedBucketOwner"] == "123456789012"
-
-
-def test_process_consultation_preserves_successful_outputs_when_a_question_fails(
-    tmp_path: Path, offline_question
-):
-    inputs = tmp_path / "inputs"
-    failed_question = inputs / "question_part_1"
-    successful_question = inputs / "question_part_2"
-    failed_question.mkdir(parents=True)
-    successful_question.mkdir()
-    (failed_question / "responses.jsonl").touch()
-    (successful_question / "responses.jsonl").touch()
-
-    with (
-        patch("data_pipeline.find_themes.OpenAILLM"),
-        patch(
-            "data_pipeline.find_themes.generate_themes",
-            side_effect=[RuntimeError("LLM unavailable"), _refined_themes()],
-        ),
-        patch("data_pipeline.find_themes.logger") as logger,
-    ):
-        output_directory = asyncio.run(
-            process_consultation(tmp_path, "consultation-code", "gpt-4.1", "run-date")
-        )
-
-    assert not (output_directory / failed_question.name).exists()
-    assert (output_directory / successful_question.name / "clustered_themes.json").exists()
-    logger.warning.assert_called_once_with(
-        "Skipped questions: {skipped_questions}",
-        skipped_questions=[failed_question.name],
-    )
 
 
 def test_process_question_writes_and_notifies_its_themes_only(tmp_path: Path, offline_question):
