@@ -1,14 +1,16 @@
 import uuid
+from collections.abc import Iterable
 from dataclasses import dataclass
 from textwrap import shorten
 from typing import ClassVar
+from uuid import UUID
 
 from django.conf import settings
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVector, SearchVectorField
 from django.core.validators import BaseValidator
 from django.db import models
-from django.db.models import Count
+from django.db.models import Count, Q, QuerySet
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.utils import timezone
@@ -219,13 +221,39 @@ class Question(UUIDPrimaryKeyModel, TimeStampedModel):
     )
 
     @property
-    def multiple_choice_options(self) -> list:
-        """List of options when has_multiple_choice=True"""
-        return list(self.multichoiceanswer_set.all())
-
-    @property
     def is_chartable(self) -> bool:
         return self.type in (self.QuestionType.CLOSED, self.QuestionType.DEMOGRAPHIC)
+
+    @property
+    def answers_question_id(self) -> UUID | None:
+        """The question whose Response rows hold the selectable answers: a closed or
+        demographic question holds its own, an open question defers to its closed sibling."""
+        if self.is_chartable:
+            return self.id
+        if self.type == self.QuestionType.OPEN:
+            return self.closed_question_id
+        return None
+
+    @property
+    def answers_question(self) -> "Question | None":
+        """Reads the closed_question FK for an open question, so callers looping over
+        questions want select_related("closed_question"); answers_question_id is free."""
+        answers_question_id = self.answers_question_id
+        if answers_question_id is None:
+            return None
+        return self if answers_question_id == self.id else self.closed_question
+
+    def answer_rows(self, respondent_ids: Iterable[UUID] | None = None) -> "QuerySet[Response]":
+        """Blank answers are excluded."""
+        answers_question_id = self.answers_question_id
+        if answers_question_id is None:
+            return Response.objects.none()
+        rows = Response.objects.filter(question_id=answers_question_id).exclude(
+            Q(text__isnull=True) | Q(text="")
+        )
+        if respondent_ids is not None:
+            rows = rows.filter(respondent_id__in=respondent_ids)
+        return rows
 
     @property
     def proportion_of_audited_answers(self) -> float:
@@ -244,6 +272,7 @@ class Question(UUIDPrimaryKeyModel, TimeStampedModel):
 
     def calculate_response_counts(self, responses=None):
         """Calculate response counts from a queryset. Defaults to all responses for this question."""
+        filtered_respondent_ids = None if responses is None else responses.values("respondent_id")
         if responses is None:
             responses = self.response_set.all()
 
@@ -261,18 +290,20 @@ class Question(UUIDPrimaryKeyModel, TimeStampedModel):
         else:
             self.free_text_response_count = 0
 
-        if self.has_multiple_choice:
-            self.multi_choice_response_count = (
-                responses.filter(chosen_options__isnull=False).values("id").distinct().count()
-            )
-
-        else:
-            self.multi_choice_response_count = 0
+        # A respondent who answered only the closed part of a hybrid has no row on
+        # the open question, so the unfiltered count reads the answer rows directly.
+        self.multi_choice_response_count = (
+            self.answer_rows(filtered_respondent_ids).values("respondent_id").distinct().count()
+        )
 
         # total_response_count is the overall response count for the question.
         # For free-text questions this is the raw respondent row count; for multi-choice-only
         # questions we use the number of responses with at least one selected option.
-        self.total_response_count = responses.values("respondent_id").distinct().count()
+        respondents = responses.values("respondent_id").distinct()
+        if filtered_respondent_ids is None and self.answers_question_id not in (None, self.id):
+            # Either part of a hybrid counts as answering it
+            respondents = respondents.union(self.answer_rows().values("respondent_id").distinct())
+        self.total_response_count = respondents.count()
 
         if self.has_multiple_choice and not self.has_free_text:
             self.total_response_count = self.multi_choice_response_count
@@ -361,7 +392,6 @@ class Response(UUIDPrimaryKeyModel, TimeStampedModel):
 
     # Response content
     free_text = models.TextField(null=True, blank=True)  # Free text response
-    chosen_options = models.ManyToManyField("MultiChoiceAnswer", blank=True)
     embedding = VectorField(dimensions=settings.EMBEDDING_DIMENSION, null=True, blank=True)
     search_vector = SearchVectorField(null=True, blank=True)
     read_by = models.ManyToManyField(User, through="ResponseReadBy", blank=True)
@@ -373,9 +403,10 @@ class Response(UUIDPrimaryKeyModel, TimeStampedModel):
         ]
 
     def __str__(self):
-        if self.free_text:
-            return shorten(self.free_text, width=64, placeholder="...")
-        return "multi-choice response"
+        text = self.free_text or self.text
+        if text:
+            return shorten(text, width=64, placeholder="...")
+        return "response"
 
     def mark_as_read_by(self, user):
         """Mark this response as read by the given user"""
@@ -657,25 +688,6 @@ class ResponseAnnotation(UUIDPrimaryKeyModel, TimeStampedModel):
             )
 
         super().save(*args, **kwargs)
-
-
-class MultiChoiceAnswer(UUIDPrimaryKeyModel, TimeStampedModel):  # type: ignore[misc]
-    """a possible answer to a multi choice question"""
-
-    question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    text = models.TextField()
-    response_count = models.IntegerField(default=0)
-
-    @classmethod
-    def update_response_counts(cls, question):
-        """Update response_count for all answers belonging to a question."""
-        answers = list(cls.objects.filter(question=question).annotate(_count=Count("response")))
-        for answer in answers:
-            answer.response_count = answer._count
-        cls.objects.bulk_update(answers, ["response_count"])
-
-    def __str__(self):
-        return f"{self.question.number} = {self.text}"
 
 
 class FileUpload(UUIDPrimaryKeyModel, TimeStampedModel):  # type: ignore[misc]

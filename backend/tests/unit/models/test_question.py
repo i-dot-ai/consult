@@ -6,10 +6,11 @@ from consultations.models import (
     Response,
 )
 from factories import (
+    ClosedQuestionFactory,
     ConsultationFactory,
+    DemographicQuestionFactory,
+    OpenQuestionFactory,
     QuestionFactory,
-    QuestionWithBothFactory,
-    QuestionWithMultipleChoiceFactory,
     RespondentFactory,
     ResponseFactory,
 )
@@ -33,23 +34,13 @@ def test_unique_question_number():
 
 @pytest.mark.django_db
 def test_question_configuration(free_text_question):
-    # Test free text only question (default)
     assert free_text_question.has_free_text
     assert not free_text_question.has_multiple_choice
-    assert free_text_question.multiple_choice_options == []
+    assert free_text_question.answers_question is None
 
-    # Test multiple choice only question
-    mc_question = QuestionWithMultipleChoiceFactory()
-    assert mc_question.has_multiple_choice
-    assert not mc_question.has_free_text  # Factory sets this to False
-    assert isinstance(mc_question.multiple_choice_options, list)
-    assert len(mc_question.multiple_choice_options) >= 2
-
-    # Test question with both
-    both_question = QuestionWithBothFactory()
-    assert both_question.has_free_text
-    assert both_question.has_multiple_choice
-    assert isinstance(both_question.multiple_choice_options, list)
+    closed_question = ClosedQuestionFactory()
+    assert not closed_question.has_free_text
+    assert closed_question.answers_question == closed_question
 
 
 @pytest.mark.django_db
@@ -112,3 +103,81 @@ class TestSampleResponses:
             str(exc_info.value)
             == "Number of responses to keep (5) cannot exceed current number of responses (1)"
         )
+
+
+@pytest.mark.django_db
+def test_answers_question_is_self_for_chartable_questions():
+    closed_question = ClosedQuestionFactory()
+    demographic_question = DemographicQuestionFactory()
+    assert closed_question.answers_question == closed_question
+    assert demographic_question.answers_question == demographic_question
+
+
+@pytest.mark.django_db
+def test_answers_question_is_the_closed_sibling_for_a_hybrid():
+    closed_question = ClosedQuestionFactory()
+    open_question = OpenQuestionFactory(
+        consultation=closed_question.consultation, closed_question=closed_question
+    )
+    assert open_question.answers_question == closed_question
+
+
+@pytest.mark.django_db
+def test_answers_question_is_none_without_answers_to_read():
+    assert OpenQuestionFactory().answers_question is None
+    assert QuestionFactory().answers_question is None
+
+
+@pytest.mark.django_db
+def test_answers_question_id_reads_no_related_question(django_assert_num_queries):
+    closed_question = ClosedQuestionFactory()
+    open_question = OpenQuestionFactory(
+        consultation=closed_question.consultation, closed_question=closed_question
+    )
+    open_question = Question.objects.get(id=open_question.id)
+    with django_assert_num_queries(0):
+        assert open_question.answers_question_id == closed_question.id
+
+
+@pytest.mark.django_db
+def test_calculate_response_counts_counts_answering_respondents_for_a_hybrid(closed_answers):
+    open_question = closed_answers.open_question
+    open_question.has_multiple_choice = True
+
+    open_question.calculate_response_counts()
+    assert open_question.multi_choice_response_count == 2
+
+    single_only = open_question.response_set.filter(respondent=closed_answers.single)
+    open_question.calculate_response_counts(single_only)
+    assert open_question.multi_choice_response_count == 1
+
+
+@pytest.mark.django_db
+def test_calculate_response_counts_is_zero_for_an_open_question_without_a_sibling(
+    closed_answers,
+):
+    question = OpenQuestionFactory(
+        consultation=closed_answers.open_question.consultation, number=15
+    )
+    question.has_multiple_choice = True
+    question.calculate_response_counts()
+    assert question.multi_choice_response_count == 0
+
+
+@pytest.mark.django_db
+def test_unfiltered_counts_include_respondents_who_only_answered_the_closed_part(
+    closed_answers,
+):
+    closed_only = RespondentFactory(consultation=closed_answers.open_question.consultation)
+    ResponseFactory(
+        question=closed_answers.closed_question, respondent=closed_only, text="Blue", free_text=None
+    )
+
+    closed_answers.open_question.calculate_response_counts()
+    assert closed_answers.open_question.multi_choice_response_count == 3
+    assert closed_answers.open_question.total_response_count == 4
+
+    closed_answers.open_question.calculate_response_counts(
+        closed_answers.open_question.response_set.all()
+    )
+    assert closed_answers.open_question.multi_choice_response_count == 2

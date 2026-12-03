@@ -6,17 +6,10 @@
       "description": "This is the ID for the respondent, provided by ThemeFinder."
     },
     "text": {
-      "type": "string",
-      "description": "Free text response"
-    },
-    "options": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Options that have been chosen for a closed question."
+      "type": ["string", "null"],
+      "description": "Free text response to an open question. Absent or null when the respondent gave no answer; the importer skips the line."
     }
   },
   "required": ["themefinder_id"],
-  "additionalProperties": true
+  "additionalProperties": false
 }

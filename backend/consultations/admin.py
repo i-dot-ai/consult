@@ -13,7 +13,6 @@ from consultations.models import (
     CandidateTheme,
     Consultation,
     DemographicOption,
-    MultiChoiceAnswer,
     Question,
     Respondent,
     Response,
@@ -137,8 +136,6 @@ _MIGRATION_AUDIT_LABELS = {
     "questions_closed_only": "Questions that will become closed questions",
     "questions_hybrid": "Hybrid questions that will be split into an open question and a closed sibling",
     "questions_without_flags": "Questions with neither flag (left untyped for manual review)",
-    "multiple_choice_links": "Selected options that will become individual response rows",
-    "multi_choice_answers": "Multiple-choice option records (kept for v1 consumers)",
     "demographic_options": "Demographic records that will become demographic questions and responses",
     "respondent_demographic_links": "Respondent demographic links (kept for v1 consumers)",
     "missing_data_source": "This consultation is missing a survey provider",
@@ -216,11 +213,6 @@ class ConsultationAdmin(admin.ModelAdmin):
         )
 
 
-class MultiChoiceAnswerInline(admin.StackedInline):
-    model = MultiChoiceAnswer
-    extra = 0
-
-
 class SelectedThemeInline(admin.StackedInline):
     model = SelectedTheme
     extra = 0
@@ -247,7 +239,6 @@ class QuestionAdmin(admin.ModelAdmin):
         "has_free_text",
         "has_multiple_choice",
     ]
-    inlines: ClassVar[list] = [MultiChoiceAnswerInline]
     actions: ClassVar[list] = [set_has_free_text_false, reset_sign_off]
     change_form_template = "admin/consultations/question/change_form.html"
 
