@@ -93,6 +93,20 @@ def import_candidate_themes_from_s3_job(modeladmin, request, queryset):
             )
 
 
+@admin.action(description="Reset find themes to setup")
+def reset_find_themes(modeladmin, request, queryset):
+    """Unstick consultations whose find-themes workers were killed mid-run.
+
+    rq only notices a killed worker after the job timeout, so such a consultation sits in
+    FINDING_THEMES, where users can't retry, until then. Resetting to setup lets them
+    start find themes again normally. Only use it on a run that is really dead.
+    """
+    reset = queryset.filter(stage=Consultation.Stage.FINDING_THEMES).update(
+        stage=Consultation.Stage.SETUP, running_job=None
+    )
+    messages.success(request, f"Reset {reset} consultation(s) to setup.")
+
+
 @admin.action(description="Clone consultation")
 def create_cloned_consultation(modeladmin, request, queryset):
     if queryset.count() != 1:
@@ -147,6 +161,7 @@ class ConsultationAdmin(admin.ModelAdmin):
         create_small_dummy_consultation,
         create_large_dummy_consultation,
         import_candidate_themes_from_s3_job,
+        reset_find_themes,
         create_cloned_consultation,
         migrate_v1_consultation,
     ]
@@ -185,9 +200,7 @@ class ConsultationAdmin(admin.ModelAdmin):
                     consultation_id=consultation.id,
                 )
                 messages.error(request, f"Failed to start migration job: {e}")
-            return HttpResponseRedirect(
-                reverse("admin:consultations_consultation_changelist")
-            )
+            return HttpResponseRedirect(reverse("admin:consultations_consultation_changelist"))
 
         already_migrated = consultation.migrated_at is not None
         has_provider = consultation.data_source is not None
