@@ -16,6 +16,7 @@ SENTRY_DSN = env("SENTRY_DSN")
 # Re-read with no default on purpose: in deployed envs Terraform sets this per runtime,
 # so a missing value is a misconfiguration we want to fail loudly on rather than mask.
 EXECUTION_CONTEXT = env("EXECUTION_CONTEXT")
+THEMEFINDER_SLACK_WEBHOOK_URL = env("THEMEFINDER_SLACK_WEBHOOK_URL")
 
 
 STORAGES["default"] = {

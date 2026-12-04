@@ -15,8 +15,8 @@ from rq import get_current_job
 
 from consultations.models import Consultation
 from data_pipeline.assign_themes import assign_themes as run_assign_themes
-from data_pipeline.events import publish_find_themes_event
 from data_pipeline.find_themes import find_themes as run_find_themes
+from data_pipeline.notifications import JobStatus, JobType, notify_job_status
 from data_pipeline.sync.candidate_themes import (
     export_candidate_themes_to_s3,
     import_candidate_theme_responses_from_s3,
@@ -24,7 +24,6 @@ from data_pipeline.sync.candidate_themes import (
 )
 from data_pipeline.sync.consultation_inputs import export_consultation_inputs_to_s3
 from data_pipeline.sync.response_annotations import import_response_annotations_from_s3
-from logging_context import get_or_create_context_id
 from rq_context import job
 
 logger = settings.LOGGER
@@ -63,12 +62,28 @@ ASSIGNMENT_FLOWS: dict[AssignmentTarget, AssignmentFlow] = {
 }
 
 
+def notify_job_failed(rq_job, job_type: JobType) -> None:
+    consultation = Consultation.objects.filter(id=rq_job.args[0]).only("code", "title").first()
+    if consultation is None:
+        return
+    notify_job_status(
+        job_type=job_type,
+        status="FAILED",
+        consultation_code=consultation.code,
+        consultation_name=consultation.title,
+        user_id=rq_job.args[1],
+        job_id=rq_job.id,
+    )
+
+
 def reset_find_themes_after_worker_failure(rq_job, connection, exception_type, value, traceback):
-    """Recover state when RQ terminates the job before its own cleanup can run."""
+    """Recover state and notify on failure, including when RQ terminates the job before its
+    own cleanup can run."""
     consultation_id = rq_job.args[0]
     Consultation.objects.filter(id=consultation_id, stage=Consultation.Stage.FINDING_THEMES).update(
         stage=Consultation.Stage.SETUP, running_job=None
     )
+    notify_job_failed(rq_job, "FIND_THEMES")
 
 
 def _reset_assign_themes(consultation_id: UUID, assignment_target: AssignmentTarget) -> None:
@@ -82,9 +97,12 @@ def _reset_assign_themes(consultation_id: UUID, assignment_target: AssignmentTar
 
 
 def reset_assign_themes_after_worker_failure(rq_job, connection, exception_type, value, traceback):
-    """Return assignment to a retryable state after worker termination."""
+    """Return assignment to a retryable state and notify on failure, including when RQ
+    terminates the job before its own cleanup can run."""
     assignment_target = rq_job.args[2] if len(rq_job.args) > 2 else "selected_themes"
     _reset_assign_themes(rq_job.args[0], assignment_target)
+    if assignment_target == "selected_themes":
+        notify_job_failed(rq_job, "ASSIGN_THEMES")
 
 
 def complete_find_themes(
@@ -138,22 +156,18 @@ def complete_find_themes(
 )  # Theme discovery can run for several hours.
 def process_find_themes(consultation_id: UUID, user_id: int) -> str:
     """Run theme discovery, persist its results, then start candidate-theme mapping."""
-    context_id = get_or_create_context_id()
     rq_job = get_current_job()
     job_id = rq_job.id if rq_job else None
-    consultation = None
-    consultation_code = "unknown"
 
-    def publish(status: Literal["RUNNING", "SUCCEEDED", "FAILED"]) -> None:
-        if consultation is None:
-            return
-        publish_find_themes_event(
+    def notify(status: JobStatus, skipped_questions: list[str] | None = None) -> None:
+        notify_job_status(
+            job_type="FIND_THEMES",
             status=status,
-            consultation_code=consultation_code,
+            consultation_code=consultation.code,
             consultation_name=consultation.title,
             user_id=user_id,
             job_id=job_id,
-            context_id=context_id,
+            skipped_questions=skipped_questions,
         )
 
     try:
@@ -175,21 +189,21 @@ def process_find_themes(consultation_id: UUID, user_id: int) -> str:
         consultation_code = consultation.code
         model_name = consultation.model_name or Consultation.ModelName.GPT_41
         logger.set_context_field("consultation_id", str(consultation.id))
-        publish("RUNNING")
+        notify("RUNNING")
         question_parts = export_consultation_inputs_to_s3(consultation, consultation_code)
         logger.info(
             "Mirrored {question_parts} question parts to s3 for consultation '{consultation_code}'",
             question_parts=question_parts,
             consultation_code=consultation_code,
         )
-        run_date = run_find_themes(consultation_code, model_name)
+        run = run_find_themes(consultation_code, model_name)
         complete_find_themes(
             consultation_code=consultation_code,
-            run_date=run_date,
+            run_date=run.run_date,
             user_id=user_id,
             model_name=model_name,
         )
-        publish("SUCCEEDED")
+        notify("SUCCEEDED", skipped_questions=run.skipped_questions)
         return consultation_code
     except Exception:
         logger.exception(
@@ -201,7 +215,6 @@ def process_find_themes(consultation_id: UUID, user_id: int) -> str:
             Consultation.objects.filter(
                 id=consultation_id, stage=Consultation.Stage.FINDING_THEMES
             ).update(stage=Consultation.Stage.SETUP, running_job=None)
-        publish("FAILED")
         raise
 
 
@@ -222,6 +235,23 @@ def process_assign_themes(
     responses are available while users finalise themes. Selected assignment runs
     after finalisation and creates the annotations used for analysis.
     """
+    rq_job = get_current_job()
+    job_id = rq_job.id if rq_job else None
+
+    def notify(status: JobStatus, skipped_questions: list[str] | None = None) -> None:
+        # Candidate-theme mapping is an internal step of find-themes, which has its own messages.
+        if assignment_target != "selected_themes":
+            return
+        notify_job_status(
+            job_type="ASSIGN_THEMES",
+            status=status,
+            consultation_code=consultation.code,
+            consultation_name=consultation.title,
+            user_id=user_id,
+            job_id=job_id,
+            skipped_questions=skipped_questions,
+        )
+
     try:
         consultation = Consultation.objects.get(id=consultation_id)
     except Consultation.DoesNotExist:
@@ -244,16 +274,18 @@ def process_assign_themes(
     consultation_code = consultation.code
     resolved_model_name = model_name or consultation.model_name or Consultation.ModelName.GPT_41
     logger.set_context_field("consultation_id", str(consultation.id))
+    notify("RUNNING")
 
     try:
-        run_date = run_assign_themes(consultation_code, resolved_model_name)
-        flow.import_results(consultation_code, run_date)
+        run = run_assign_themes(consultation_code, resolved_model_name)
+        flow.import_results(consultation_code, run.run_date)
         # The selected importer advances to ANALYSIS; candidate mapping stays in FINALISING_THEMES.
         Consultation.objects.filter(
             id=consultation_id,
             stage=flow.completed_stage,
             running_job=Consultation.RunningJob.ASSIGN_THEMES,
         ).update(running_job=None)
+        notify("SUCCEEDED", skipped_questions=run.skipped_questions)
         return consultation_code
     except Exception:
         logger.exception(

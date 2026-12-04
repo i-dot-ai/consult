@@ -87,10 +87,11 @@ def test_process_consultation_writes_existing_output_contract(tmp_path: Path):
         patch("data_pipeline.assign_themes.detail_detection", return_value=(details, Mock())),
         patch("data_pipeline.assign_themes.theme_mapping", return_value=(mappings, Mock())),
     ):
-        output_directory = asyncio.run(
+        output_directory, skipped_questions = asyncio.run(
             process_consultation(tmp_path, "gpt-4.1", "run-date")
         )
 
+    assert skipped_questions == []
     question_output = output_directory / "question_part_1"
     assert json.loads((question_output / "themes.json").read_text()) == [
         {
@@ -127,10 +128,11 @@ def test_process_consultation_preserves_successful_outputs_when_a_question_fails
         patch("data_pipeline.assign_themes.process_question", side_effect=process_question),
         patch("data_pipeline.assign_themes.logger") as logger,
     ):
-        output_directory = asyncio.run(
+        output_directory, skipped_questions = asyncio.run(
             process_consultation(tmp_path, "gpt-4.1", "run-date")
         )
 
+    assert skipped_questions == [failed_question.name]
     assert not (output_directory / failed_question.name / "mapping.jsonl").exists()
     assert (output_directory / successful_question.name / "mapping.jsonl").exists()
     logger.warning.assert_called_once_with(
