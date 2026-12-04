@@ -3,6 +3,7 @@ import {
   formatDate,
   formatTimeDeltaText,
   getDataSetupV2Enabled,
+  getDataSetupActiveUrl,
   getEnv,
   getEnvironment,
   getRelease,
@@ -113,6 +114,57 @@ describe("getDataSetupV2Enabled", () => {
   it("is true when the flag is unset", () => {
     delete process.env.PUBLIC_DATA_SETUP_V2_ENABLED;
     expect(getDataSetupV2Enabled()).toBe(true);
+  });
+});
+
+describe("getDataSetupActiveUrl", () => {
+  const consultationId = "0fcec582-0af0-42ee-9482-9894abe64e1b";
+
+  it("returns overview for not_started and viewed_overview", () => {
+    expect(getDataSetupActiveUrl(consultationId, "not_started")).toEqual(
+      `/consultations/${consultationId}/data-upload`,
+    );
+    expect(getDataSetupActiveUrl(consultationId, "viewed_overview")).toEqual(
+      `/consultations/${consultationId}/data-upload`,
+    );
+  });
+
+  it("returns overview when status is undefined", () => {
+    expect(getDataSetupActiveUrl(consultationId, undefined)).toEqual(
+      `/consultations/${consultationId}/data-upload`,
+    );
+  });
+
+  it("returns select provider for viewed_provider", () => {
+    expect(getDataSetupActiveUrl(consultationId, "viewed_provider")).toEqual(
+      `/consultations/${consultationId}/data-upload/select-provider`,
+    );
+  });
+
+  it("returns checks for viewed_checklist", () => {
+    expect(getDataSetupActiveUrl(consultationId, "viewed_checklist")).toEqual(
+      `/consultations/${consultationId}/data-upload/checks`,
+    );
+  });
+
+  it("returns upload-file for viewed_upload", () => {
+    expect(getDataSetupActiveUrl(consultationId, "viewed_upload")).toEqual(
+      `/consultations/${consultationId}/data-upload/upload-file`,
+    );
+  });
+
+  it("returns delete-questions for pending_questions", () => {
+    expect(getDataSetupActiveUrl(consultationId, "pending_questions")).toEqual(
+      `/consultations/${consultationId}/data-upload/delete-questions`,
+    );
+  });
+
+  it("returns charts-and-filters for pending_demographics", () => {
+    expect(
+      getDataSetupActiveUrl(consultationId, "pending_demographics"),
+    ).toEqual(
+      `/consultations/${consultationId}/data-upload/charts-and-filters`,
+    );
   });
 });
 
