@@ -58,6 +58,7 @@ class Consultation(UUIDPrimaryKeyModel, TimeStampedModel):  # type:ignore
     class ModelName(models.TextChoices):
         GPT_4O = "gpt-4o-sweden"
         GPT_41 = "gpt-4.1"
+        CLAUDE_SONNET_55 = "bedrock-claude-sonnet-5-5-eu_low", "Claude Sonnet 5.5"
 
     class RunningJob(models.TextChoices):
         FIND_THEMES = "find-themes"
@@ -138,7 +139,11 @@ class Consultation(UUIDPrimaryKeyModel, TimeStampedModel):  # type:ignore
         help_text="does a user see the AI selected themes in the evaluations page?",
     )
     model_name = models.CharField(
-        choices=ModelName, default=ModelName.GPT_41, null=True, blank=True, help_text="llm to use"
+        choices=ModelName,
+        default=ModelName.CLAUDE_SONNET_55,
+        null=True,
+        blank=True,
+        help_text="llm to use",
     )
 
     pre_validated_file_upload = models.BooleanField(

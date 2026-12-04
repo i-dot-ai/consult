@@ -282,7 +282,7 @@ def process_find_themes(consultation_id: UUID, user_id: int) -> str:
                 stage=consultation.stage,
             )
             return ""
-        model_name = consultation.model_name or Consultation.ModelName.GPT_41
+        model_name = consultation.model_name or str(Consultation.ModelName.CLAUDE_SONNET_55)
         logger.set_context_field("consultation_id", str(consultation.id))
         notify_consultation_job("FIND_THEMES", "RUNNING", consultation, user_id, job_id)
         question_ids = list(
@@ -357,7 +357,9 @@ def process_assign_themes(
         )
         return ""
 
-    resolved_model_name = model_name or consultation.model_name or Consultation.ModelName.GPT_41
+    resolved_model_name = (
+        model_name or consultation.model_name or str(Consultation.ModelName.CLAUDE_SONNET_55)
+    )
     logger.set_context_field("consultation_id", str(consultation.id))
     if notifies_slack:
         notify_consultation_job("ASSIGN_THEMES", "RUNNING", consultation, user_id, job_id)
