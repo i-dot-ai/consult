@@ -10,7 +10,6 @@ import pandas as pd
 import structlog
 import urllib3
 from pipeline_common import bootstrap_logger, execution_span, flush_otel
-from themefinder.llm import OpenAILLM
 
 from themefinder import (
     detail_detection,
@@ -18,6 +17,7 @@ from themefinder import (
     rule_4_themes_should_not_overlap_slack,
     theme_mapping,
 )
+from themefinder.llm import OpenAILLM
 
 logger = bootstrap_logger(service_name="consult-pipeline-mapping")
 

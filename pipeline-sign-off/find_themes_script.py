@@ -12,11 +12,6 @@ import urllib3
 from openai import OpenAI
 from pipeline_common import bootstrap_logger, execution_span, flush_otel
 from pydantic import BaseModel
-from themefinder.advanced_tasks.theme_clustering_agent import ThemeClusteringAgent
-from themefinder.llm import OpenAILLM
-from themefinder.models import (
-    ThemeNode,
-)
 
 from themefinder import (
     rule_1_total_theme_number_less_than_70_slack,
@@ -24,6 +19,11 @@ from themefinder import (
     theme_condensation,
     theme_generation,
     theme_refinement,
+)
+from themefinder.advanced_tasks.theme_clustering_agent import ThemeClusteringAgent
+from themefinder.llm import OpenAILLM
+from themefinder.models import (
+    ThemeNode,
 )
 
 http = urllib3.PoolManager()
