@@ -11,7 +11,6 @@ import {
   getDataUploadChartsAndFiltersUrl,
   getDataUploadChecksUrl,
   getDataUploadDeleteQuestionsUrl,
-  getDataUploadDemographicsUrl,
   getDataUploadFileUploadUrl,
   getDataUploadSelectProviderUrl,
   getDataUploadUrl,
@@ -249,7 +248,7 @@ export function getDataSetupActiveUrl(
     return getDataUploadDeleteQuestionsUrl(consultationId);
   }
   if (surveyImportStatus === "pending_demographics") {
-    return getDataUploadDemographicsUrl(consultationId);
+    return getDataUploadChartsAndFiltersUrl(consultationId);
   }
   return getDataUploadUrl(consultationId);
 }
