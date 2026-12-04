@@ -81,8 +81,6 @@ module "backend" {
     ],
     [
       {
-        # Pull the LiteLLM gateway API key directly from the shared core SSM parameter,
-        # rather than copying it into this app's own /env_secrets namespace.
         name      = "LITELLM_CONSULT_OPENAI_API_KEY"
         valueFrom = data.aws_ssm_parameter.litellm_api_key.arn
       }
@@ -215,8 +213,6 @@ module "worker" {
     ],
     [
       {
-        # Pull the LiteLLM gateway API key directly from the shared core SSM parameter,
-        # rather than copying it into this app's own /env_secrets namespace.
         name      = "LITELLM_CONSULT_OPENAI_API_KEY"
         valueFrom = data.aws_ssm_parameter.litellm_api_key.arn
       }
