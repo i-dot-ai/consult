@@ -323,7 +323,10 @@ class Question(UUIDPrimaryKeyModel, TimeStampedModel):
         """
         Get queryset of non-empty responses for this question.
         """
-        return self.response_set.exclude(free_text__isnull=True).exclude(free_text="")
+        return self.response_set.filter(
+            (Q(text__isnull=False) & ~Q(text=""))
+            | (Q(text__isnull=True) & Q(free_text__isnull=False) & ~Q(free_text=""))
+        )
 
     def sample_responses(self, keep_count: int) -> SampleResult:
         """
