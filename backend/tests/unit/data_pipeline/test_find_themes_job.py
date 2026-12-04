@@ -129,7 +129,7 @@ def test_complete_find_themes_owns_import_and_mapping(consultation):
 
 
 @pytest.mark.django_db
-def test_complete_find_themes_defaults_to_claude_sonnet_55(consultation):
+def test_complete_find_themes_uses_default_model_when_model_name_is_missing(consultation):
     consultation.stage = Consultation.Stage.FINDING_THEMES
     consultation.model_name = None
     consultation.save(update_fields=["stage", "model_name"])
