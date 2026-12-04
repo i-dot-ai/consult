@@ -9,12 +9,10 @@ import boto3
 import pandas as pd
 import structlog
 from django.conf import settings
-from django.utils.functional import SimpleLazyObject
 from themefinder.llm import OpenAILLM
 from themefinder.tasks import detail_detection, theme_mapping
 
-# Keep module imports usable in image smoke tests without configuring all Django settings.
-logger = SimpleLazyObject(lambda: settings.LOGGER)
+logger = settings.LOGGER
 
 BASE_PREFIX = "app_data/consultations"
 

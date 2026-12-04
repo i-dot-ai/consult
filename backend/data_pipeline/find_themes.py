@@ -10,7 +10,6 @@ import pandas as pd
 import structlog
 import urllib3
 from django.conf import settings
-from django.utils.functional import SimpleLazyObject
 from openai import OpenAI
 from pydantic import BaseModel
 from themefinder.advanced_tasks.theme_clustering_agent import ThemeClusteringAgent
@@ -22,8 +21,7 @@ from themefinder.themeset_rules import (
     rule_3_semantic_similarity_must_be_less_than_90pc_slack,
 )
 
-# Keep module imports usable in image smoke tests without configuring all Django settings.
-logger = SimpleLazyObject(lambda: settings.LOGGER)
+logger = settings.LOGGER
 http = urllib3.PoolManager()
 
 BASE_PREFIX = "app_data/consultations"

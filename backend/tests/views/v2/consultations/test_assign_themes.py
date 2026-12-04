@@ -80,6 +80,9 @@ def test_v2_assign_themes_rolls_back_when_enqueue_fails(
 
 @pytest.mark.django_db
 def test_v2_assign_themes_rejects_wrong_stage(client, consultation, non_staff_user_token):
+    consultation.stage = Consultation.Stage.SETUP
+    consultation.save(update_fields=["stage"])
+
     with patch("consultations.api_v2.views.consultation.process_assign_themes.delay") as delay:
         response = client.post(
             assign_themes_url(consultation),
@@ -98,13 +101,17 @@ def test_v2_assign_themes_rejects_candidate_mapping_in_progress(
     consultation.running_job = Consultation.RunningJob.ASSIGN_THEMES
     consultation.save(update_fields=["stage", "running_job"])
 
-    with patch("consultations.api_v2.views.consultation.process_assign_themes.delay") as delay:
+    with (
+        patch("consultations.api_v2.views.consultation.export_selected_themes_to_s3") as export,
+        patch("consultations.api_v2.views.consultation.process_assign_themes.delay") as delay,
+    ):
         response = client.post(
             assign_themes_url(consultation),
             headers={"Authorization": f"Bearer {non_staff_user_token}"},
         )
 
     assert response.status_code == 400
+    export.assert_not_called()
     delay.assert_not_called()
 
 
@@ -123,3 +130,36 @@ def test_v2_assign_themes_rejects_missing_selected_themes(
 
     assert response.status_code == 400
     assert "No selected themes" in response.json()["error"]
+    consultation.refresh_from_db()
+    assert consultation.stage == Consultation.Stage.FINALISING_THEMES
+    assert consultation.running_job is None
+
+
+@pytest.mark.django_db
+def test_v2_assign_themes_rolls_back_when_export_fails(
+    client, consultation, non_staff_user_token
+):
+    consultation.stage = Consultation.Stage.FINALISING_THEMES
+    consultation.save(update_fields=["stage"])
+    question = QuestionFactory(
+        consultation=consultation, number=1, type="open", has_free_text=True
+    )
+    SelectedThemeFactory(question=question, name="Access")
+
+    with (
+        patch(
+            "consultations.api_v2.views.consultation.export_selected_themes_to_s3",
+            side_effect=RuntimeError("S3 unavailable"),
+        ),
+        patch("consultations.api_v2.views.consultation.process_assign_themes.delay") as delay,
+    ):
+        response = client.post(
+            assign_themes_url(consultation),
+            headers={"Authorization": f"Bearer {non_staff_user_token}"},
+        )
+
+    assert response.status_code == 500
+    delay.assert_not_called()
+    consultation.refresh_from_db()
+    assert consultation.stage == Consultation.Stage.FINALISING_THEMES
+    assert consultation.running_job is None

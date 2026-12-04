@@ -47,6 +47,14 @@ from ingest.jobs import add_consultation_job, delete_consultation_job
 logger = settings.LOGGER
 
 
+def _release_assign_themes_claim(consultation_id) -> None:
+    Consultation.objects.filter(
+        pk=consultation_id,
+        stage=Consultation.Stage.ASSIGNING_THEMES,
+        running_job=Consultation.RunningJob.ASSIGN_THEMES,
+    ).update(stage=Consultation.Stage.FINALISING_THEMES, running_job=None)
+
+
 class ConsultationViewSet(
     CreateModelMixin, UpdateModelMixin, DestroyModelMixin, ReadOnlyModelViewSet
 ):
@@ -394,6 +402,21 @@ class ConsultationViewSet(
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        # Claim before writing S3 inputs so concurrent requests cannot both export.
+        transitions = Consultation.objects.filter(
+            pk=consultation.pk,
+            stage=Consultation.Stage.FINALISING_THEMES,
+            running_job__isnull=True,
+        ).update(
+            stage=Consultation.Stage.ASSIGNING_THEMES,
+            running_job=Consultation.RunningJob.ASSIGN_THEMES,
+        )
+        if transitions == 0:
+            return Response(
+                {"error": "Theme assignment is already running or the consultation stage changed"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         sync_has_free_text_with_type(consultation)
         for question in consultation.question_set.filter(has_free_text=True):
             SelectedTheme.objects.get_or_create(
@@ -414,6 +437,7 @@ class ConsultationViewSet(
         try:
             export_selected_themes_to_s3(consultation)
         except ValueError as error:
+            _release_assign_themes_claim(consultation.id)
             return Response(
                 {
                     "error": "No selected themes found for at least one question.",
@@ -422,6 +446,7 @@ class ConsultationViewSet(
                 status=status.HTTP_400_BAD_REQUEST,
             )
         except Exception as error:
+            _release_assign_themes_claim(consultation.id)
             logger.exception(
                 "Failed to export selected themes to S3 for consultation {consultation_code}",
                 consultation_code=consultation.code,
@@ -434,20 +459,6 @@ class ConsultationViewSet(
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 
-        transitions = Consultation.objects.filter(
-            pk=consultation.pk,
-            stage=Consultation.Stage.FINALISING_THEMES,
-            running_job__isnull=True,
-        ).update(
-            stage=Consultation.Stage.ASSIGNING_THEMES,
-            running_job=Consultation.RunningJob.ASSIGN_THEMES,
-        )
-        if transitions == 0:
-            return Response(
-                {"error": "Theme assignment is already running or the consultation stage changed"},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
         model_name = consultation.model_name or Consultation.ModelName.GPT_41
         try:
             process_assign_themes.delay(
@@ -457,11 +468,7 @@ class ConsultationViewSet(
                 model_name,
             )
         except Exception as error:
-            Consultation.objects.filter(
-                pk=consultation.pk,
-                stage=Consultation.Stage.ASSIGNING_THEMES,
-                running_job=Consultation.RunningJob.ASSIGN_THEMES,
-            ).update(stage=Consultation.Stage.FINALISING_THEMES, running_job=None)
+            _release_assign_themes_claim(consultation.id)
             logger.exception(
                 "Failed to enqueue assign-themes worker for consultation {consultation_code}",
                 consultation_code=consultation.code,
