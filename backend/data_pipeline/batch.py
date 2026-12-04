@@ -5,6 +5,7 @@ import boto3
 from botocore.exceptions import BotoCoreError, ClientError
 from django.conf import settings
 
+from consultations.models import Consultation
 from logging_context import get_or_create_context_id
 
 logger = settings.LOGGER
@@ -81,6 +82,9 @@ def submit_job(
         "--context-id",
         context_id,
     ]
+    temperature = Consultation.task_model_temperature(model_name)
+    if temperature is not None:
+        command.extend(["--temperature", str(temperature)])
 
     def _log_submit_job_failure(prefix: str) -> None:
         logger.exception(

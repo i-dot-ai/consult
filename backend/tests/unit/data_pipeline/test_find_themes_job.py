@@ -30,7 +30,11 @@ def test_find_themes_job_runs_pipeline_and_starts_candidate_mapping(consultation
         process_find_themes(consultation.id, 123)
 
     export.assert_called_once()
-    run.assert_called_once_with(consultation.code, consultation.model_name)
+    run.assert_called_once_with(
+        consultation.code,
+        consultation.model_name,
+        Consultation.task_model_request_kwargs(consultation.model_name),
+    )
     import_.assert_called_once_with(consultation.code, RUN_DATE)
     export_themes.assert_called_once()
     assert submit.call_args.kwargs["assignment_target"] == "candidate_themes"
@@ -122,6 +126,26 @@ def test_complete_find_themes_owns_import_and_mapping(consultation):
     consultation.refresh_from_db()
     assert consultation.stage == Consultation.Stage.FINALISING_THEMES
     assert consultation.running_job is None
+
+
+@pytest.mark.django_db
+def test_complete_find_themes_uses_default_model_when_model_name_is_missing(consultation):
+    consultation.stage = Consultation.Stage.FINDING_THEMES
+    consultation.model_name = None
+    consultation.save(update_fields=["stage", "model_name"])
+
+    with (
+        patch("data_pipeline.jobs.import_candidate_themes_from_s3"),
+        patch("data_pipeline.jobs.export_candidate_themes_to_s3"),
+        patch("data_pipeline.batch.submit_job") as submit,
+    ):
+        complete_find_themes(
+            consultation_code=consultation.code,
+            run_date=RUN_DATE,
+            user_id=123,
+        )
+
+    assert submit.call_args.kwargs["model_name"] == Consultation.DEFAULT_MODEL_NAME
 
 
 @pytest.mark.django_db

@@ -53,7 +53,11 @@ def test_process_find_themes_happy_path_returns_code_and_keeps_stage():
 
     assert result == consultation.code
     export.assert_called_once_with(consultation, consultation.code)
-    run.assert_called_once_with(consultation.code, consultation.model_name)
+    run.assert_called_once_with(
+        consultation.code,
+        consultation.model_name,
+        Consultation.task_model_request_kwargs(consultation.model_name),
+    )
     complete.assert_called_once_with(
         consultation_code=consultation.code,
         run_date=RUN_DATE,

@@ -423,7 +423,7 @@ def create_consultation(
         code=name.lower().replace(" ", "-"),
         stage=stage_mapping.get(stage, Consultation.Stage.FINALISING_THEMES),
         display_ai_selected_themes=True,
-        model_name=Consultation.ModelName.GPT_41,
+        model_name=Consultation.DEFAULT_MODEL_NAME,
     )
     consultation.users.add(user)
 

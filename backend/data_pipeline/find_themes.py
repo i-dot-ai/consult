@@ -258,7 +258,11 @@ def _send_quality_notification(
 
 
 async def process_consultation(
-    consultation_directory: Path, consultation_code: str, model_name: str, run_date: str
+    consultation_directory: Path,
+    consultation_code: str,
+    model_name: str,
+    request_kwargs: dict[str, float],
+    run_date: str,
 ) -> Path:
     """Generate and validate themes for every free-text question in a consultation.
 
@@ -271,6 +275,7 @@ async def process_consultation(
         consultation_directory: Local root of the downloaded consultation data.
         consultation_code: Code identifying the consultation in logs and notifications.
         model_name: LLM Gateway model used by ThemeFinder.
+        request_kwargs: Supported sampling parameters for the selected task model.
         run_date: Unique prefix identifying this find-themes run.
 
     Returns:
@@ -278,7 +283,7 @@ async def process_consultation(
     """
     llm = OpenAILLM(
         model=model_name,
-        request_kwargs={"temperature": 0},
+        request_kwargs=request_kwargs,
         base_url=os.environ["LLM_GATEWAY_URL"],
         api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
     )
@@ -340,7 +345,9 @@ async def process_consultation(
     return output_directory
 
 
-def find_themes(consultation_code: str, model_name: str) -> str:
+def find_themes(
+    consultation_code: str, model_name: str, request_kwargs: dict[str, float]
+) -> str:
     """Run theme discovery locally in the worker and upload its outputs to S3.
 
     Inputs are downloaded into a temporary directory and removed after processing.
@@ -350,6 +357,7 @@ def find_themes(consultation_code: str, model_name: str) -> str:
     Args:
         consultation_code: Code identifying the consultation and its S3 data.
         model_name: LLM Gateway model used by ThemeFinder.
+        request_kwargs: Supported sampling parameters for the selected task model.
 
     Returns:
         The unique S3 run prefix containing the uploaded outputs.
@@ -360,7 +368,13 @@ def find_themes(consultation_code: str, model_name: str) -> str:
         consultation_directory = Path(temporary) / consultation_code
         download_consultation_inputs(consultation_code, consultation_directory)
         output_directory = asyncio.run(
-            process_consultation(consultation_directory, consultation_code, model_name, run_date)
+            process_consultation(
+                consultation_directory,
+                consultation_code,
+                model_name,
+                request_kwargs,
+                run_date,
+            )
         )
         upload_find_themes_outputs(consultation_code, run_date, output_directory)
     return run_date
