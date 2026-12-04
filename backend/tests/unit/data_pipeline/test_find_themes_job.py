@@ -20,19 +20,13 @@ def test_find_themes_job_runs_pipeline_and_starts_candidate_mapping(consultation
     consultation.save(update_fields=["stage", "running_job"])
 
     with (
-        patch("data_pipeline.jobs.run_find_themes", return_value=RUN_DATE) as run,
-        patch("data_pipeline.jobs.export_consultation_inputs_to_s3") as export,
-        patch("data_pipeline.jobs.import_candidate_themes_from_s3") as import_,
-        patch("data_pipeline.jobs.export_candidate_themes_to_s3") as export_themes,
+        patch("data_pipeline.jobs.run_find_themes") as run,
         patch("data_pipeline.jobs.process_assign_themes.delay") as delay,
         patch("data_pipeline.jobs.publish_find_themes_event") as publish,
     ):
         process_find_themes(consultation.id, 123)
 
-    export.assert_called_once()
-    run.assert_called_once_with(consultation.code, consultation.model_name)
-    import_.assert_called_once_with(consultation.code, RUN_DATE)
-    export_themes.assert_called_once()
+    run.assert_called_once_with(consultation, consultation.model_name)
     delay.assert_called_once_with(
         consultation.id,
         123,
@@ -52,10 +46,7 @@ def test_mapping_enqueue_failure_keeps_imported_themes_in_finalising(consultatio
     consultation.save(update_fields=["stage", "running_job"])
 
     with (
-        patch("data_pipeline.jobs.run_find_themes", return_value=RUN_DATE),
-        patch("data_pipeline.jobs.export_consultation_inputs_to_s3"),
-        patch("data_pipeline.jobs.import_candidate_themes_from_s3"),
-        patch("data_pipeline.jobs.export_candidate_themes_to_s3"),
+        patch("data_pipeline.jobs.run_find_themes"),
         patch(
             "data_pipeline.jobs.process_assign_themes.delay",
             side_effect=RuntimeError("Redis unavailable"),
@@ -77,12 +68,9 @@ def test_find_themes_job_is_retryable_after_failure(consultation):
     consultation.save(update_fields=["stage", "running_job"])
 
     with (
-        patch(
-            "data_pipeline.jobs.export_consultation_inputs_to_s3",
-            side_effect=RuntimeError("S3 unavailable"),
-        ),
+        patch("data_pipeline.jobs.run_find_themes", side_effect=RuntimeError("LLM unavailable")),
         patch("data_pipeline.jobs.publish_find_themes_event") as publish,
-        pytest.raises(RuntimeError, match="S3 unavailable"),
+        pytest.raises(RuntimeError, match="LLM unavailable"),
     ):
         process_find_themes(consultation.id, 123)
 

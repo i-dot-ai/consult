@@ -15,24 +15,13 @@ def test_process_assign_themes_imports_selected_theme_results():
         stage=Consultation.Stage.ASSIGNING_THEMES,
         running_job=Consultation.RunningJob.ASSIGN_THEMES,
     )
-    def import_results(*args):
-        Consultation.objects.filter(id=consultation.id).update(
-            stage=Consultation.Stage.ANALYSIS
-        )
-
-    with (
-        patch("data_pipeline.jobs.run_assign_themes", return_value=RUN_DATE) as run,
-        patch(
-            "data_pipeline.jobs.import_response_annotations_from_s3",
-            side_effect=import_results,
-        ) as import_,
-    ):
+    with patch("data_pipeline.jobs.run_assign_themes") as run:
         result = process_assign_themes(consultation.id, 1)
 
     assert result == consultation.code
-    run.assert_called_once_with(consultation.code, consultation.model_name)
-    import_.assert_called_once_with(consultation.code, RUN_DATE)
+    run.assert_called_once_with(consultation, consultation.model_name, "selected_themes")
     consultation.refresh_from_db()
+    assert consultation.stage == Consultation.Stage.ANALYSIS
     assert consultation.running_job is None
 
 
@@ -42,13 +31,10 @@ def test_process_assign_themes_imports_candidate_theme_results():
         stage=Consultation.Stage.FINALISING_THEMES,
         running_job=Consultation.RunningJob.ASSIGN_THEMES,
     )
-    with (
-        patch("data_pipeline.jobs.run_assign_themes", return_value=RUN_DATE),
-        patch("data_pipeline.jobs.import_candidate_theme_responses_from_s3") as import_,
-    ):
+    with patch("data_pipeline.jobs.run_assign_themes") as run:
         process_assign_themes(consultation.id, 1, "candidate_themes")
 
-    import_.assert_called_once_with(consultation.code, RUN_DATE)
+    run.assert_called_once_with(consultation, consultation.model_name, "candidate_themes")
     consultation.refresh_from_db()
     assert consultation.running_job is None
 
@@ -91,10 +77,7 @@ def test_candidate_completion_does_not_clear_selected_assignment_marker():
         stage=Consultation.Stage.ASSIGNING_THEMES,
         running_job=Consultation.RunningJob.ASSIGN_THEMES,
     )
-    with (
-        patch("data_pipeline.jobs.run_assign_themes", return_value=RUN_DATE),
-        patch("data_pipeline.jobs.import_candidate_theme_responses_from_s3"),
-    ):
+    with patch("data_pipeline.jobs.run_assign_themes"):
         result = process_assign_themes(consultation.id, 1, "candidate_themes")
 
     assert result == ""
