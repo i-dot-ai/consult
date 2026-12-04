@@ -28,6 +28,21 @@ locals {
   }
 
   additional_policy_arns = { for idx, arn in [aws_iam_policy.ecs_exec_custom_policy.arn] : idx => arn }
+
+  app_secrets = concat(
+    [
+      for k, v in aws_ssm_parameter.env_secrets : {
+        name      = regex("([^/]+$)", v.arn)[0] # Extract right-most string (param name) after the final slash
+        valueFrom = v.arn
+      }
+    ],
+    [
+      {
+        name      = "LITELLM_CONSULT_OPENAI_API_KEY"
+        valueFrom = data.aws_ssm_parameter.litellm_api_key.arn
+      }
+    ],
+  )
 }
 
 module "backend" {
@@ -72,20 +87,7 @@ module "backend" {
     "DATA_SETUP_V2_ENABLED"    = local.data_setup_v2_enabled
   })
 
-  secrets = concat(
-    [
-      for k, v in aws_ssm_parameter.env_secrets : {
-        name      = regex("([^/]+$)", v.arn)[0] # Extract right-most string (param name) after the final slash
-        valueFrom = v.arn
-      }
-    ],
-    [
-      {
-        name      = "LITELLM_CONSULT_OPENAI_API_KEY"
-        valueFrom = data.aws_ssm_parameter.litellm_api_key.arn
-      }
-    ],
-  )
+  secrets = local.app_secrets
 
   container_port = local.backend_port
 
@@ -204,20 +206,7 @@ module "worker" {
     "SENTRY_RELEASE"           = data.aws_ssm_parameter.image_tags["backend"].value
   })
 
-  secrets = concat(
-    [
-      for k, v in aws_ssm_parameter.env_secrets : {
-        name      = regex("([^/]+$)", v.arn)[0] # Extract right-most string (param name) after the final slash
-        valueFrom = v.arn
-      }
-    ],
-    [
-      {
-        name      = "LITELLM_CONSULT_OPENAI_API_KEY"
-        valueFrom = data.aws_ssm_parameter.litellm_api_key.arn
-      }
-    ],
-  )
+  secrets = local.app_secrets
 
   container_port = local.backend_port
 
