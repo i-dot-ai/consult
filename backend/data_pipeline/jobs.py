@@ -125,11 +125,9 @@ def complete_find_themes(
             resolved_model_name,
         )
     except Exception:
-        Consultation.objects.filter(
-            id=consultation.id,
-            stage=Consultation.Stage.FINALISING_THEMES,
-            running_job=Consultation.RunningJob.ASSIGN_THEMES,
-        ).update(stage=Consultation.Stage.SETUP, running_job=None)
+        # Candidate themes are already imported, so retain them in the retryable
+        # finalisation stage just as we do when the mapping worker itself fails.
+        _reset_assign_themes(consultation.id, "candidate_themes")
         raise
 
 

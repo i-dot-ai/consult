@@ -46,7 +46,7 @@ def test_find_themes_job_runs_pipeline_and_starts_candidate_mapping(consultation
 
 
 @pytest.mark.django_db
-def test_mapping_enqueue_failure_returns_consultation_to_setup(consultation):
+def test_mapping_enqueue_failure_keeps_imported_themes_in_finalising(consultation):
     consultation.stage = Consultation.Stage.FINDING_THEMES
     consultation.running_job = Consultation.RunningJob.FIND_THEMES
     consultation.save(update_fields=["stage", "running_job"])
@@ -66,7 +66,7 @@ def test_mapping_enqueue_failure_returns_consultation_to_setup(consultation):
         process_find_themes(consultation.id, 123)
 
     consultation.refresh_from_db()
-    assert consultation.stage == Consultation.Stage.SETUP
+    assert consultation.stage == Consultation.Stage.FINALISING_THEMES
     assert consultation.running_job is None
 
 
