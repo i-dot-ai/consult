@@ -36,20 +36,7 @@ module "batch_job_mapping" {
     "ENVIRONMENT"              = terraform.workspace
   })
   additional_iam_policies = { "batch" : aws_iam_policy.ecs_exec_custom_policy.arn }
-  secrets = concat(
-    [
-      for k, v in aws_ssm_parameter.env_secrets : {
-        name      = regex("([^/]+$)", v.arn)[0]
-        valueFrom = v.arn
-      }
-    ],
-    [
-      {
-        name      = "LITELLM_CONSULT_OPENAI_API_KEY"
-        valueFrom = data.aws_ssm_parameter.litellm_api_key.arn
-      }
-    ],
-  )
+  secrets                 = local.app_secrets
 }
 
 module "batch_job_sign_off" {
@@ -74,18 +61,5 @@ module "batch_job_sign_off" {
     "ENVIRONMENT"              = terraform.workspace
   })
   additional_iam_policies = { "batch" : aws_iam_policy.ecs_exec_custom_policy.arn }
-  secrets = concat(
-    [
-      for k, v in aws_ssm_parameter.env_secrets : {
-        name      = regex("([^/]+$)", v.arn)[0]
-        valueFrom = v.arn
-      }
-    ],
-    [
-      {
-        name      = "LITELLM_CONSULT_OPENAI_API_KEY"
-        valueFrom = data.aws_ssm_parameter.litellm_api_key.arn
-      }
-    ],
-  )
+  secrets                 = local.app_secrets
 }
