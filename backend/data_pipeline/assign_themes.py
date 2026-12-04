@@ -12,6 +12,8 @@ from django.conf import settings
 from themefinder.llm import OpenAILLM
 from themefinder.tasks import detail_detection, theme_mapping
 
+from data_pipeline.models import PipelineRun
+
 logger = settings.LOGGER
 
 BASE_PREFIX = "app_data/consultations"
@@ -161,7 +163,7 @@ async def process_question(
 
 async def process_consultation(
     consultation_directory: Path, model_name: str, run_date: str
-) -> Path:
+) -> tuple[Path, list[str]]:
     """Process all question directories and generate assignment outputs.
 
     Creates the following output structure::
@@ -178,7 +180,8 @@ async def process_consultation(
         run_date: Unique prefix identifying this assign-themes run.
 
     Returns:
-        The local run-specific output directory.
+        The local run-specific output directory, and the names of the question
+        directories that failed and were skipped.
     """
     llm = OpenAILLM(
         model=model_name,
@@ -239,10 +242,10 @@ async def process_consultation(
             "Skipped questions: {skipped_questions}",
             skipped_questions=skipped_questions,
         )
-    return output_directory
+    return output_directory, skipped_questions
 
 
-def assign_themes(consultation_code: str, model_name: str) -> str:
+def assign_themes(consultation_code: str, model_name: str) -> PipelineRun:
     """Run theme assignment in the worker and upload its outputs to S3.
 
     Inputs are downloaded into a temporary directory and removed after processing.
@@ -254,14 +257,14 @@ def assign_themes(consultation_code: str, model_name: str) -> str:
         model_name: Language model identifier used for processing.
 
     Returns:
-        The unique S3 run prefix containing the uploaded outputs.
+        The unique S3 run prefix containing the uploaded outputs and the skipped questions.
     """
     run_date = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d_%H-%M-%S-%f")
     with tempfile.TemporaryDirectory(prefix=f"assign-themes-{consultation_code}-") as temporary:
         consultation_directory = Path(temporary) / consultation_code
         download_consultation_inputs(consultation_code, consultation_directory)
-        output_directory = asyncio.run(
+        output_directory, skipped_questions = asyncio.run(
             process_consultation(consultation_directory, model_name, run_date)
         )
         upload_assign_themes_outputs(consultation_code, run_date, output_directory)
-    return run_date
+    return PipelineRun(run_date=run_date, skipped_questions=skipped_questions)
