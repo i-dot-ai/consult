@@ -446,6 +446,15 @@ export const getApiAssignThemesUrl = (consultationId: string) => {
   );
 };
 
+export const getApiAssignThemesV2Url = (consultationId: string) => {
+  return urlJoinTrailing(
+    Prefixes.ApiV2,
+    Suffixes.Consultations,
+    consultationId,
+    "assign-themes",
+  );
+};
+
 export const getApiAnswersUrl = (consultationId: string) => {
   return urlJoinTrailing(
     Routes.ApiConsultations,

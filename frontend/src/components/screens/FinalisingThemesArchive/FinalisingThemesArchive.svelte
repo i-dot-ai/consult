@@ -6,6 +6,7 @@
 
   import {
     getApiAssignThemesUrl,
+    getApiAssignThemesV2Url,
     getApiConsultationUrl,
     getApiConsultationV2Url,
     getApiQuestionsUrl,
@@ -212,7 +213,9 @@
         handleConfirm={async () => {
           if ($consultationUpdateStore.isLoading) return;
           await $consultationUpdateStore.fetch(
-            getApiAssignThemesUrl(consultationId as string),
+            isV2
+              ? getApiAssignThemesV2Url(consultationId as string)
+              : getApiAssignThemesUrl(consultationId as string),
             "POST",
           );
 

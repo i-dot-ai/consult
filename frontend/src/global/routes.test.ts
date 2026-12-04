@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  getApiAssignThemesV2Url,
   getApiDemographicOptionsV2Url,
   getApiShowNextResponseV2Url,
   getApiResponseFlagV2Url,
@@ -56,6 +57,12 @@ describe("v2 response routes", () => {
   it("builds the show-next url", () => {
     expect(getApiShowNextResponseV2Url(consultationId, questionId)).toBe(
       "/api/v2/consultations/consultation-id/questions/question-id/show-next/",
+    );
+  });
+
+  it("builds the assign-themes url", () => {
+    expect(getApiAssignThemesV2Url(consultationId)).toBe(
+      "/api/v2/consultations/consultation-id/assign-themes/",
     );
   });
 });

@@ -363,7 +363,7 @@ def import_candidate_themes_from_s3(
 
 
 # ============================================================================
-# EXPORT - Export candidate themes to S3 for the assign-themes batch job
+# EXPORT - Export candidate themes to S3 for the assign-themes processor
 # ============================================================================
 
 
@@ -371,8 +371,8 @@ def export_candidate_themes_to_s3(consultation: Consultation) -> int:
     """
     Export all candidate themes for a consultation to S3.
 
-    This prepares for the 'assign-themes' batch job during the finalising themes
-    phase, using the same S3 format as selected themes export so the batch job
+    This prepares for the assign-themes processor during the finalising themes
+    phase, using the same S3 format as selected themes export so the processor
     can process them identically.
 
     Args:
