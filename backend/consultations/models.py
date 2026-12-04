@@ -58,7 +58,7 @@ class Consultation(UUIDPrimaryKeyModel, TimeStampedModel):  # type:ignore
     class ModelName(models.TextChoices):
         GPT_4O = "gpt-4o-sweden"
         GPT_41 = "gpt-4.1"
-        CLAUDE_SONNET_55 = "bedrock-claude-sonnet-5-5-eu_low", "Claude Sonnet 5.5"
+        CLAUDE_SONNET_55 = "bedrock-claude-sonnet-5-5-eu", "Claude Sonnet 5.5"
 
     class RunningJob(models.TextChoices):
         FIND_THEMES = "find-themes"

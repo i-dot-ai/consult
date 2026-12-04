@@ -19,9 +19,9 @@ class Migration(migrations.Migration):
                 choices=[
                     ("gpt-4o-sweden", "Gpt 4O"),
                     ("gpt-4.1", "Gpt 41"),
-                    ("bedrock-claude-sonnet-5-5-eu_low", "Claude Sonnet 5.5"),
+                    ("bedrock-claude-sonnet-5-5-eu", "Claude Sonnet 5.5"),
                 ],
-                default="bedrock-claude-sonnet-5-5-eu_low",
+                default="bedrock-claude-sonnet-5-5-eu",
                 help_text="llm to use",
                 null=True,
             ),
