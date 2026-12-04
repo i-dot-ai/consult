@@ -103,6 +103,7 @@
         "border",
         "border-surface-light-50",
         "pl-8",
+        "focus-highlighted-outline",
       ])}
       {placeholder}
     />

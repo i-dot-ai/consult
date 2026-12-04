@@ -111,10 +111,20 @@
 
   <select
     class={clsx([
-      "h-9 w-full rounded-xs border border-surface-light-50 bg-white p-1 text-surface-dark-50",
-      "focus:outline-2 focus:outline-warning-light-50",
-      "disabled:cursor-not-allowed disabled:bg-surface-light-95 disabled:text-surface-dark-25 disabled:opacity-50",
+      "h-9",
+      "w-full",
+      "rounded-xs",
+      "border",
+      "border-surface-light-50",
+      "bg-white",
+      "p-1",
+      "text-surface-dark-50",
+      "disabled:cursor-not-allowed",
+      "disabled:bg-surface-light-95",
+      "disabled:text-surface-dark-25",
+      "disabled:opacity-50",
       errorMessage && "border-error",
+      "focus-highlighted-outline",
     ])}
     {id}
     {name}

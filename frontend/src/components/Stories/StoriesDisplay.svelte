@@ -136,6 +136,7 @@
                       currStory?.name === story.name
                         ? "text-primary hover:text-primary"
                         : "text-surface hover:text-primary",
+                      "focus-highlighted",
                     ])}
                     onclick={(e) => {
                       e.preventDefault();
@@ -184,7 +185,7 @@
                   fullWidth={true}
                   handleClick={() => (currStoryTab = story.name)}
                   highlighted={currStoryTab === story.name}
-                  highlightVariant="primary"
+                  highlightVariant="light"
                 >
                   <span class="w-full text-center"
                     >{toTitleCase(story.name)}</span
@@ -226,7 +227,7 @@
                 {#if prop.type === "number"}
                   <input
                     id={inputId}
-                    class="rounded-lg border border-surface-light-50 p-2"
+                    class="rounded-lg border border-surface-light-50 p-2 focus-highlighted-outline"
                     type="number"
                     value={(prop.value as string).toString()}
                     oninput={(e) => {

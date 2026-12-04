@@ -58,7 +58,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
             <button
               aria-label="close-learnings-panel"
               aria-pressed="false"
-              class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="ghost"
               role="button"
               tabindex="0"
@@ -163,7 +163,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                 aria-controls="learnings-component"
                 aria-label="Previous Learning"
                 aria-pressed="false"
-                class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                 data-variant="default"
                 role="button"
                 tabindex="0"
@@ -199,7 +199,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
               aria-controls="learnings-component"
               aria-label="Learning 1"
               aria-pressed="true"
-              class="text-md cursor-pointer rounded-md border border-transparent text-surface transition-colors duration-300 self-start inline-flex gap-1 items-center hover:text-success text-success svelte-1d0mdzt"
+              class="text-md cursor-pointer rounded-md border border-transparent text-surface transition-colors duration-300 self-start inline-flex gap-1 items-center hover:text-success hover:active:translate-y-[1px] hover:active:brightness-90 text-success focus-highlighted svelte-1d0mdzt"
               data-testid="Learnings Button"
               data-variant="dot"
               role="button"
@@ -217,7 +217,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
               aria-controls="learnings-component"
               aria-label="Learning 2"
               aria-pressed="false"
-              class="text-md cursor-pointer rounded-md border border-transparent text-surface transition-colors duration-300 self-start inline-flex gap-1 items-center hover:text-success svelte-1d0mdzt"
+              class="text-md cursor-pointer rounded-md border border-transparent text-surface transition-colors duration-300 self-start inline-flex gap-1 items-center hover:text-success hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-testid="Learnings Button"
               data-variant="dot"
               role="button"
@@ -235,7 +235,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
               aria-controls="learnings-component"
               aria-label="Learning 3"
               aria-pressed="false"
-              class="text-md cursor-pointer rounded-md border border-transparent text-surface transition-colors duration-300 self-start inline-flex gap-1 items-center hover:text-success svelte-1d0mdzt"
+              class="text-md cursor-pointer rounded-md border border-transparent text-surface transition-colors duration-300 self-start inline-flex gap-1 items-center hover:text-success hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-testid="Learnings Button"
               data-variant="dot"
               role="button"
@@ -258,7 +258,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                 aria-controls="learnings-component"
                 aria-label="Next Learning"
                 aria-pressed="false"
-                class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                 data-variant="default"
                 role="button"
                 tabindex="0"
@@ -296,7 +296,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
             <!---->
             <button
               aria-pressed="false"
-              class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="ghost"
               role="button"
               tabindex="0"
@@ -368,7 +368,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                   class="flex items-center gap-3"
                 >
                   <input
-                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
+                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
                     id="checklist-aa"
                     name="checklist-aa"
                     type="checkbox"
@@ -414,7 +414,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                     aria-controls="aa-details"
                     aria-label="Show/Hide aa-details"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -449,7 +449,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                   class="flex items-center gap-3"
                 >
                   <input
-                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
+                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
                     id="checklist-ab"
                     name="checklist-ab"
                     type="checkbox"
@@ -495,7 +495,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                     aria-controls="ab-details"
                     aria-label="Show/Hide ab-details"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -530,7 +530,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                   class="flex items-center gap-3"
                 >
                   <input
-                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
+                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
                     id="checklist-ac"
                     name="checklist-ac"
                     type="checkbox"
@@ -576,7 +576,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                     aria-controls="ac-details"
                     aria-label="Show/Hide ac-details"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -611,7 +611,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                   class="flex items-center gap-3"
                 >
                   <input
-                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
+                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
                     id="checklist-ad"
                     name="checklist-ad"
                     type="checkbox"
@@ -657,7 +657,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                     aria-controls="ad-details"
                     aria-label="Show/Hide ad-details"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -692,7 +692,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                   class="flex items-center gap-3"
                 >
                   <input
-                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
+                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
                     id="checklist-ae"
                     name="checklist-ae"
                     type="checkbox"
@@ -738,7 +738,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                     aria-controls="ae-details"
                     aria-label="Show/Hide ae-details"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -773,7 +773,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                   class="flex items-center gap-3"
                 >
                   <input
-                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
+                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
                     id="checklist-af"
                     name="checklist-af"
                     type="checkbox"
@@ -819,7 +819,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                     aria-controls="af-details"
                     aria-label="Show/Hide af-details"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -854,7 +854,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                   class="flex items-center gap-3"
                 >
                   <input
-                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
+                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
                     id="checklist-ag"
                     name="checklist-ag"
                     type="checkbox"
@@ -900,7 +900,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                     aria-controls="ag-details"
                     aria-label="Show/Hide ag-details"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -968,7 +968,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                   class="flex items-center gap-3"
                 >
                   <input
-                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
+                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
                     id="checklist-ba"
                     name="checklist-ba"
                     type="checkbox"
@@ -1014,7 +1014,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                     aria-controls="ba-details"
                     aria-label="Show/Hide ba-details"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -1049,7 +1049,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                   class="flex items-center gap-3"
                 >
                   <input
-                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
+                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
                     id="checklist-bb"
                     name="checklist-bb"
                     type="checkbox"
@@ -1095,7 +1095,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                     aria-controls="bb-details"
                     aria-label="Show/Hide bb-details"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -1130,7 +1130,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                   class="flex items-center gap-3"
                 >
                   <input
-                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-warning shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
+                    class="mt-0.5 rounded-sm border border-surface-light-50 bg-white text-surface-dark-50 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-highlight focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 disabled:cursor-not-allowed disabled:opacity-50 checked:border-primary checked:bg-primary cursor-pointer h-4 w-4"
                     id="checklist-bc"
                     name="checklist-bc"
                     type="checkbox"
@@ -1176,7 +1176,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
                     aria-controls="bc-details"
                     aria-label="Show/Hide bc-details"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                     data-variant="ghost"
                     role="button"
                     tabindex="0"
@@ -1224,7 +1224,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
       <!---->
       <button
         aria-pressed="false"
-        class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+        class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
         data-variant="default"
         role="button"
         tabindex="0"
@@ -1267,7 +1267,7 @@ exports[`StepOneBPage > should match snapshot 1`] = `
       <!---->
       <button
         aria-pressed="false"
-        class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-success text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:border-success hover:text-success disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface svelte-1d0mdzt"
+        class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-success text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-success-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:active:translate-y-0 disabled:hover:active:brightness-100 disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface focus-highlighted svelte-1d0mdzt"
         data-variant="approve"
         disabled=""
         role="button"

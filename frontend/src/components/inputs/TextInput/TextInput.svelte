@@ -39,8 +39,7 @@
       "border",
       "border-surface-light-50",
       "rounded-xs",
-      "focus:outline-2",
-      "focus:outline-warning-light-50",
+      "focus-highlighted-outline",
       variant === "search" && "pl-8 pr-4",
     ])}
     type={inputType}

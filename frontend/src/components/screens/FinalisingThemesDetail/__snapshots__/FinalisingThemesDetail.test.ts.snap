@@ -11,7 +11,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
       data-testid="back-button"
       data-variant="ghost"
       role="button"
@@ -114,7 +114,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
         <!---->
         <button
           aria-pressed="false"
-          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-variant="default"
           role="button"
           tabindex="0"
@@ -195,7 +195,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
           <!---->
           <button
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -284,7 +284,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
                     <!---->
                     <button
                       aria-pressed="false"
-                      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-testid="selected-theme-edit-button"
                       data-variant="default"
                       role="button"
@@ -319,7 +319,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
                     <!---->
                     <button
                       aria-pressed="false"
-                      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                       data-variant="default"
                       role="button"
                       tabindex="0"
@@ -371,7 +371,7 @@ exports[`FinalisingThemesDetail > should match snapshot after loading 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:border-primary hover:text-primary svelte-1d0mdzt"
+      class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
       data-variant="primary"
       role="button"
       tabindex="0"
@@ -564,7 +564,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+      class="text-sm cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
       data-testid="back-button"
       data-variant="ghost"
       role="button"
@@ -667,7 +667,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
         <!---->
         <button
           aria-pressed="false"
-          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+          class="text-xs cursor-pointer rounded-md py-0.5 px-1 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-variant="default"
           role="button"
           tabindex="0"
@@ -748,7 +748,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
           <!---->
           <button
             aria-pressed="false"
-            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+            class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
             data-variant="default"
             role="button"
             tabindex="0"
@@ -795,7 +795,7 @@ exports[`FinalisingThemesDetail > should match snapshot initially 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:border-primary hover:text-primary disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface svelte-1d0mdzt"
+      class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-primary text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-primary-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:active:translate-y-0 disabled:hover:active:brightness-100 disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface focus-highlighted svelte-1d0mdzt"
       data-variant="primary"
       disabled=""
       role="button"

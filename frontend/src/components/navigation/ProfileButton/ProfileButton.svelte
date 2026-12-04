@@ -18,13 +18,11 @@
 </script>
 
 {#snippet linkElement(text: string, url: string)}
-  <a href={url} class="block hover:text-primary">
-    <Button variant="ghost" fullWidth={true}>
-      <span class="w-full text-start">
-        {text}
-      </span>
-    </Button>
-  </a>
+  <Button variant="ghost" fullWidth={true} href={url}>
+    <span class="w-full text-start">
+      {text}
+    </span>
+  </Button>
 {/snippet}
 
 <div class="relative m-auto w-max">
@@ -52,6 +50,7 @@
         "cursor-pointer",
         "hover:border-primary",
         "hover:bg-surface-dark-50",
+        "focus-highlighted",
       ])}
     >
       <MaterialIcon size="1.5rem" color="fill-white">

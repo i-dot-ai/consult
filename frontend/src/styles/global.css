@@ -61,11 +61,20 @@
   --color-surface-light-95: var(--color-surface-light-95);
 
   --color-plain-dark: var(--color-plain-dark);
+  --color-highlight: var(--color-highlight);
 
   --color-consult-logo-dot: var(--color-consult-logo-dot);
   --color-consult-logo-text: var(--color-consult-logo-text);
 
   --breakpoint-3xl: 1920px;
+}
+
+@utility focus-highlighted {
+  @apply focus-visible:rounded-none focus-visible:outline-highlight focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:not-active:bg-highlight focus-visible:not-active:outline-none focus-visible:not-active:border-b-2 focus-visible:not-active:border-b-plain-dark focus-visible:not-active:text-plain-dark focus-visible:not-active:no-underline;
+}
+
+@utility focus-highlighted-outline {
+  @apply focus-visible:rounded-none focus-visible:outline-plain-dark focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:not-active:border-2 focus-visible:not-active:border-highlight focus-visible:not-active:text-plain-dark;
 }
 
 /*
@@ -173,6 +182,7 @@
   --color-surface-light-95: oklch(0.975 0.0062 255.47);
 
   --color-plain-dark: oklch(0.1532 0.0017 196.98);
+  --color-highlight: oklch(0.898 0.185 97.857);
 
   --color-consult-logo-dot: oklch(0.389 0.0889 153.22);
   --color-consult-logo-text: var(--color-plain-dark);

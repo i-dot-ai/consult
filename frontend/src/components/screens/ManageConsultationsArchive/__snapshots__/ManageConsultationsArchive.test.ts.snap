@@ -75,7 +75,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
             aria-expanded="false"
             aria-labelledby="data-table-visible-columns-select-label"
             autocomplete="off"
-            class="w-full leading-8 flex items-center justify-between rounded-sm bg-white px-3 pr-12 text-black border border-surface-light-50 pl-8 svelte-ekj0e2"
+            class="w-full leading-8 flex items-center justify-between rounded-sm bg-white px-3 pr-12 text-black border border-surface-light-50 pl-8 focus-highlighted-outline svelte-ekj0e2"
             data-melt-combobox-input=""
             data-melt-combobox-trigger=""
             data-state="closed"
@@ -124,7 +124,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
           </label>
            
           <input
-            class="h-9 w-full p-1 bg-white border border-surface-light-50 rounded-xs focus:outline-2 focus:outline-warning-light-50 pl-8 pr-4 svelte-1auzwdn"
+            class="h-9 w-full p-1 bg-white border border-surface-light-50 rounded-xs focus-highlighted-outline pl-8 pr-4 svelte-1auzwdn"
             id="data-table-search-input"
             placeholder="Search consultations"
             type="text"
@@ -185,7 +185,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
               <button
                 aria-label="Sort by Name"
                 aria-pressed="false"
-                class="text-xs cursor-pointer rounded-md py-0.5 px-1 border text-start border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                class="text-xs cursor-pointer rounded-md py-0.5 px-1 border text-start border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                 data-variant="ghost"
                 role="button"
                 tabindex="0"
@@ -234,7 +234,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
               <button
                 aria-label="Sorted descending by Date Created. Click to sort ascending."
                 aria-pressed="true"
-                class="text-xs cursor-pointer rounded-md py-0.5 px-1 border text-start border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+                class="text-xs cursor-pointer rounded-md py-0.5 px-1 border text-start border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
                 data-variant="ghost"
                 role="button"
                 tabindex="0"
@@ -298,7 +298,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
               <!---->
               <a
                 aria-label="View Consultation 4"
-                class="transition-colors duration-300 hover:underline"
+                class="transition-colors duration-300 focus-highlighted text-primary hover:underline"
                 data-testid="consultation-link"
                 href="/support/consultations/c-four"
                 role="button"
@@ -334,7 +334,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
               <!---->
               <a
                 aria-label="View Consultation 1"
-                class="transition-colors duration-300 hover:underline"
+                class="transition-colors duration-300 focus-highlighted text-primary hover:underline"
                 data-testid="consultation-link"
                 href="/support/consultations/c-one"
                 role="button"
@@ -370,7 +370,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
               <!---->
               <a
                 aria-label="View Consultation 3"
-                class="transition-colors duration-300 hover:underline"
+                class="transition-colors duration-300 focus-highlighted text-primary hover:underline"
                 data-testid="consultation-link"
                 href="/support/consultations/c-three"
                 role="button"
@@ -406,7 +406,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
               <!---->
               <a
                 aria-label="View Consultation 2"
-                class="transition-colors duration-300 hover:underline"
+                class="transition-colors duration-300 focus-highlighted text-primary hover:underline"
                 data-testid="consultation-link"
                 href="/support/consultations/c-two"
                 role="button"
@@ -458,7 +458,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
         <button
           aria-label="Previous page"
           aria-pressed="false"
-          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface svelte-1d0mdzt"
+          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:active:translate-y-0 disabled:hover:active:brightness-100 disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface focus-highlighted svelte-1d0mdzt"
           data-variant="ghost"
           disabled=""
           role="button"
@@ -480,7 +480,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
           aria-current="page"
           aria-label="Page 1"
           aria-pressed="false"
-          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-surface-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-testid="current-page"
           data-variant="gray"
           role="button"
@@ -501,7 +501,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
         <button
           aria-label="Next page"
           aria-pressed="false"
-          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface svelte-1d0mdzt"
+          class="text-sm cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 disabled disabled:bg-surface-light-80 disabled:text-surface disabled:cursor-not-allowed disabled:hover:active:translate-y-0 disabled:hover:active:brightness-100 disabled:hover:bg-surface-light-80 disabled:hover:border-surface-light-50 disabled:hover:text-surface focus-highlighted svelte-1d0mdzt"
           data-variant="ghost"
           disabled=""
           role="button"
@@ -537,7 +537,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
           <!---->
            
           <select
-            class="h-9 w-full rounded-xs border border-surface-light-50 bg-white p-1 text-surface-dark-50 focus:outline-2 focus:outline-warning-light-50 disabled:cursor-not-allowed disabled:bg-surface-light-95 disabled:text-surface-dark-25 disabled:opacity-50"
+            class="h-9 w-full rounded-xs border border-surface-light-50 bg-white p-1 text-surface-dark-50 disabled:cursor-not-allowed disabled:bg-surface-light-95 disabled:text-surface-dark-25 disabled:opacity-50 focus-highlighted-outline"
             id="data-table-page-size-select"
             name="data-table-page-size-select"
           >

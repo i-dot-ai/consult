@@ -17,6 +17,7 @@
   class={clsx([
     "transition-colors",
     "duration-300",
+    "focus-highlighted",
 
     variant === "inline" && "hover:underline",
 

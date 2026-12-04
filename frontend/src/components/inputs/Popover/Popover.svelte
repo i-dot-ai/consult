@@ -41,6 +41,7 @@
     "bg-white",
     border && clsx(["border", "border-surface-light-95"]),
     "rounded-sm",
+    "focus-highlighted",
   ])}
   title={label || undefined}
   aria-label={label}
@@ -84,7 +85,6 @@
   .trigger {
     /* @apply inline-flex items-center justify-center; */
     @apply text-sm font-medium text-surface-dark-50 transition-colors hover:bg-surface-light-80;
-    @apply focus-visible:ring-3 focus-visible:ring-surface-light-25 focus-visible:ring-offset-2;
   }
 
   .close {

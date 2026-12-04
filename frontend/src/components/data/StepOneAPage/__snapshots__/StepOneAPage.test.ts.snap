@@ -26,7 +26,7 @@ exports[`StepOneAPage > should match snapshot 1`] = `
       <button
         aria-label="hint-accordion"
         aria-pressed="false"
-        class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-warning-light-50 bg-warning-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-warning-light-80 svelte-1d0mdzt"
+        class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-warning-light-50 bg-warning-light-95 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-warning-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
         data-variant="warning"
         role="button"
         tabindex="0"
@@ -111,7 +111,7 @@ exports[`StepOneAPage > should match snapshot 1`] = `
             <button
               aria-label="close hint-accordion"
               aria-pressed="false"
-              class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+              class="text-md cursor-pointer rounded-md py-1 px-2 border border-transparent hover:bg-surface-light-80 transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
               data-variant="ghost"
               role="button"
               tabindex="0"
@@ -183,7 +183,7 @@ exports[`StepOneAPage > should match snapshot 1`] = `
       <button
         aria-label="Qualtrics tab"
         aria-pressed="true"
-        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 border-success text-success hover:bg-success svelte-1d0mdzt"
+        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 border-success text-success hover:bg-success focus-highlighted svelte-1d0mdzt"
         data-variant="default"
         role="button"
         tabindex="0"
@@ -210,7 +210,7 @@ exports[`StepOneAPage > should match snapshot 1`] = `
       <button
         aria-label="Smart Survey tab"
         aria-pressed="false"
-        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
         data-variant="default"
         role="button"
         tabindex="0"
@@ -237,7 +237,7 @@ exports[`StepOneAPage > should match snapshot 1`] = `
       <button
         aria-label="Citizen Space tab"
         aria-pressed="false"
-        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
         data-variant="default"
         role="button"
         tabindex="0"
@@ -484,7 +484,7 @@ exports[`StepOneAPage > should match snapshot 1`] = `
     <!---->
     <button
       aria-pressed="false"
-      class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+      class="w-full text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
       data-variant="default"
       role="button"
       tabindex="0"
@@ -555,7 +555,7 @@ exports[`StepOneAPage > should match snapshot 1`] = `
       <!---->
       <button
         aria-pressed="false"
-        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 svelte-1d0mdzt"
+        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
         data-variant="default"
         role="button"
         tabindex="0"
@@ -598,7 +598,7 @@ exports[`StepOneAPage > should match snapshot 1`] = `
       <!---->
       <button
         aria-pressed="false"
-        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-success text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:border-success hover:text-success svelte-1d0mdzt"
+        class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-success text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-success-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
         data-variant="approve"
         role="button"
         tabindex="0"

@@ -57,7 +57,7 @@
             checked
               ? "border-surface-dark-50 bg-surface-light-95 ring-1 ring-surface-dark-50 ring-inset"
               : "border-surface-light-50 bg-white hover:bg-surface-light-95",
-            "peer-focus-visible:outline-3 peer-focus-visible:outline-warning peer-focus-visible:outline-offset-0",
+            "peer-focus-visible:outline-3 peer-focus-visible:outline-highlight peer-focus-visible:outline-offset-0",
           ])}
         >
           <span class="flex flex-col">
