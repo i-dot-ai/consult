@@ -1,9 +1,9 @@
-import pickle
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import Mock
 from uuid import uuid4
 
 import pytest
+from rq.serializers import DefaultSerializer
 
 from data_pipeline.run_tracker import TTL_SECONDS, RunContext, RunTracker
 
@@ -50,8 +50,8 @@ def test_unknown_run_never_completes_and_not_all_failed():
 
 def test_each_job_gets_its_own_pickled_copy_but_they_share_the_counters(run):
     """rq pickles job arguments, so every job holds a copy of the same run."""
-    copy_for_job_a = pickle.loads(pickle.dumps(run))
-    copy_for_job_b = pickle.loads(pickle.dumps(run))
+    copy_for_job_a = DefaultSerializer.loads(DefaultSerializer.dumps(run))
+    copy_for_job_b = DefaultSerializer.loads(DefaultSerializer.dumps(run))
 
     assert copy_for_job_a.context == run.context
     assert not copy_for_job_a.mark_done("a")
