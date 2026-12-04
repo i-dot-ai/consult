@@ -832,9 +832,7 @@ class TestFindThemesEndpoint:
             )
 
         assert response.status_code == 202
-        assert mock_submit.call_args.kwargs["model_name"] == str(
-            Consultation.ModelName.CLAUDE_SONNET_55
-        )
+        assert mock_submit.call_args.kwargs["model_name"] == Consultation.DEFAULT_MODEL_NAME
 
     def test_find_themes_no_free_text_questions(self, client, staff_user_token, consultation):
         """Test find themes endpoint requires free text questions"""

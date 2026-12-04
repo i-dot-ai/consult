@@ -4,6 +4,7 @@ import pytest
 import structlog
 from botocore.exceptions import ClientError
 
+from consultations.models import Consultation
 from data_pipeline.batch import submit_job
 
 
@@ -51,7 +52,7 @@ class TestSubmitBatchJob:
                 consultation_code="test-code",
                 consultation_name="Test Consultation",
                 user_id=123,
-                model_name="my-model",
+                model_name="gpt-4.1",
             )
         finally:
             structlog.contextvars.unbind_contextvars("context_id")
@@ -70,9 +71,11 @@ class TestSubmitBatchJob:
             "--job-type",
             "FIND_THEMES",
             "--model-name",
-            "my-model",
+            "gpt-4.1",
             "--context-id",
             "request-context-id",
+            "--temperature",
+            "0",
         ]
         assert call_args["parameters"]["consultation_code"] == "test-code"
         assert call_args["parameters"]["consultation_name"] == "Test Consultation"
@@ -102,7 +105,7 @@ class TestSubmitBatchJob:
                 consultation_code="test-code-2",
                 consultation_name="Test Consultation 2",
                 user_id=456,
-                model_name="my-model",
+                model_name=Consultation.DEFAULT_MODEL_NAME,
             )
         finally:
             structlog.contextvars.unbind_contextvars("context_id")
@@ -118,7 +121,7 @@ class TestSubmitBatchJob:
             "--job-type",
             "ASSIGN_THEMES",
             "--model-name",
-            "my-model",
+            Consultation.DEFAULT_MODEL_NAME,
             "--context-id",
             "request-context-id-2",
         ]
