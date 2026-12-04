@@ -4,6 +4,7 @@ import pytest
 
 from consultations.models import Consultation
 from data_pipeline.jobs import process_find_themes
+from data_pipeline.models import PipelineRun
 from factories import ConsultationFactory
 
 RUN_DATE = "2026-11-25_12-34-56-000000"
@@ -31,7 +32,7 @@ def test_process_find_themes_rolls_stage_back_when_batch_submit_fails():
     with (
         patch("data_pipeline.jobs.export_consultation_inputs_to_s3", return_value=1),
         patch("data_pipeline.jobs.run_find_themes", side_effect=RuntimeError("LLM unavailable")),
-        patch("data_pipeline.jobs.publish_find_themes_event"),
+        patch("data_pipeline.jobs.notify_job_status"),
         pytest.raises(RuntimeError, match="LLM unavailable"),
     ):
         process_find_themes(consultation.id, user_id=1)
@@ -45,9 +46,11 @@ def test_process_find_themes_happy_path_returns_code_and_keeps_stage():
     consultation = ConsultationFactory(stage=Consultation.Stage.FINDING_THEMES)
     with (
         patch("data_pipeline.jobs.export_consultation_inputs_to_s3", return_value=1) as export,
-        patch("data_pipeline.jobs.run_find_themes", return_value=RUN_DATE) as run,
+        patch(
+            "data_pipeline.jobs.run_find_themes", return_value=PipelineRun(run_date=RUN_DATE)
+        ) as run,
         patch("data_pipeline.jobs.complete_find_themes") as complete,
-        patch("data_pipeline.jobs.publish_find_themes_event"),
+        patch("data_pipeline.jobs.notify_job_status"),
     ):
         result = process_find_themes(consultation.id, user_id=1)
 
