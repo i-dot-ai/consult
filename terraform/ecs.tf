@@ -5,10 +5,10 @@ locals {
   data_setup_v2_enabled = true
 
   base_env_vars = {
-    "ENVIRONMENT"                 = terraform.workspace
-    "DEBUG"                       = var.env == "prod" ? false : true
-    "REPO"                        = var.project_name
-    "AWS_ACCOUNT_ID"              = data.aws_caller_identity.current.account_id
+    "ENVIRONMENT"    = terraform.workspace
+    "DEBUG"          = var.env == "prod" ? false : true
+    "REPO"           = var.project_name
+    "AWS_ACCOUNT_ID" = data.aws_caller_identity.current.account_id
     # OTel PoC is dev only; other envs (prod included) stay Sentry-only.
     "OTEL_ENABLED"                = false
     "OTEL_EXPORTER_OTLP_ENDPOINT" = local.otel_exporter_otlp_endpoint
@@ -72,12 +72,22 @@ module "backend" {
     "DATA_SETUP_V2_ENABLED"    = local.data_setup_v2_enabled
   })
 
-  secrets = [
-    for k, v in aws_ssm_parameter.env_secrets : {
-      name      = regex("([^/]+$)", v.arn)[0], # Extract right-most string (param name) after the final slash
-      valueFrom = v.arn
-    }
-  ]
+  secrets = concat(
+    [
+      for k, v in aws_ssm_parameter.env_secrets : {
+        name      = regex("([^/]+$)", v.arn)[0] # Extract right-most string (param name) after the final slash
+        valueFrom = v.arn
+      }
+    ],
+    [
+      {
+        # Pull the LiteLLM gateway API key directly from the shared core SSM parameter,
+        # rather than copying it into this app's own /env_secrets namespace.
+        name      = "LITELLM_CONSULT_OPENAI_API_KEY"
+        valueFrom = data.aws_ssm_parameter.litellm_api_key.arn
+      }
+    ],
+  )
 
   container_port = local.backend_port
 
@@ -101,7 +111,7 @@ module "backend" {
 }
 
 module "frontend" {
-  name                         = "${local.name}-frontend"
+  name = "${local.name}-frontend"
   # checkov:skip=CKV_SECRET_4:Skip secret check as these have to be used within the Github Action
   # checkov:skip=CKV_TF_1: We're using semantic versions instead of commit hash
   #source                      = "../../i-dot-ai-core-terraform-modules//modules/infrastructure/ecs" # For testing local changes
@@ -137,7 +147,7 @@ module "frontend" {
 
   secrets = [
     for k, v in aws_ssm_parameter.env_secrets : {
-      name      = regex("([^/]+$)", v.arn)[0], # Extract right-most string (param name) after the final slash
+      name      = regex("([^/]+$)", v.arn)[0] # Extract right-most string (param name) after the final slash
       valueFrom = v.arn
     }
   ]
@@ -164,7 +174,7 @@ module "frontend" {
   }
 
   task_additional_iam_policies = local.additional_policy_arns
-  entrypoint = ["npm", "start"]
+  entrypoint                   = ["npm", "start"]
 }
 
 module "worker" {
@@ -196,12 +206,22 @@ module "worker" {
     "SENTRY_RELEASE"           = data.aws_ssm_parameter.image_tags["backend"].value
   })
 
-  secrets = [
-    for k, v in aws_ssm_parameter.env_secrets : {
-      name      = regex("([^/]+$)", v.arn)[0], # Extract right-most string (param name) after the final slash
-      valueFrom = v.arn
-    }
-  ]
+  secrets = concat(
+    [
+      for k, v in aws_ssm_parameter.env_secrets : {
+        name      = regex("([^/]+$)", v.arn)[0] # Extract right-most string (param name) after the final slash
+        valueFrom = v.arn
+      }
+    ],
+    [
+      {
+        # Pull the LiteLLM gateway API key directly from the shared core SSM parameter,
+        # rather than copying it into this app's own /env_secrets namespace.
+        name      = "LITELLM_CONSULT_OPENAI_API_KEY"
+        valueFrom = data.aws_ssm_parameter.litellm_api_key.arn
+      }
+    ],
+  )
 
   container_port = local.backend_port
 

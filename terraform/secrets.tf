@@ -31,10 +31,6 @@ locals {
       value = "placeholder" # Update value in SSM - Do not hardcode
     },
     {
-      name  = "LITELLM_CONSULT_OPENAI_API_KEY"
-      value = data.aws_ssm_parameter.litellm_api_key.value
-    },
-    {
       name  = "DJANGO_SECRET_KEY"
       value = random_password.django_pass.result
     },
