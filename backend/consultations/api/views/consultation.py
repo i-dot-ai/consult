@@ -326,7 +326,7 @@ class ConsultationViewSet(ModelViewSet):
                 consultation_code=consultation.code,
                 consultation_name=consultation.title,
                 user_id=request.user.id,
-                model_name=consultation.model_name,
+                model_name=consultation.model_name or str(Consultation.ModelName.CLAUDE_SONNET_55),
             )
 
             logger.info(
@@ -433,7 +433,7 @@ class ConsultationViewSet(ModelViewSet):
                 consultation_code=consultation.code,
                 consultation_name=consultation.title,
                 user_id=request.user.id,
-                model_name=consultation.model_name,
+                model_name=consultation.model_name or str(Consultation.ModelName.CLAUDE_SONNET_55),
             )
         except Exception as e:
             logger.exception(

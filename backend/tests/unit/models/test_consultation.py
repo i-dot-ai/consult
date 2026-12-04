@@ -15,6 +15,11 @@ def test_initial_consultation_data_source_is_none():
     assert consultation.data_source is None
 
 
+def test_initial_consultation_uses_claude_sonnet_55():
+    consultation = Consultation()
+    assert consultation.model_name == Consultation.ModelName.CLAUDE_SONNET_55
+
+
 def test_consultation_data_source_choices():
     assert Consultation.DataSource.QUALTRICS == "qualtrics"
     assert Consultation.DataSource.CITIZEN_SPACE == "citizen-space"

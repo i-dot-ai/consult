@@ -125,6 +125,26 @@ def test_complete_find_themes_owns_import_and_mapping(consultation):
 
 
 @pytest.mark.django_db
+def test_complete_find_themes_defaults_to_claude_sonnet_55(consultation):
+    consultation.stage = Consultation.Stage.FINDING_THEMES
+    consultation.model_name = None
+    consultation.save(update_fields=["stage", "model_name"])
+
+    with (
+        patch("data_pipeline.jobs.import_candidate_themes_from_s3"),
+        patch("data_pipeline.jobs.export_candidate_themes_to_s3"),
+        patch("data_pipeline.batch.submit_job") as submit,
+    ):
+        complete_find_themes(
+            consultation_code=consultation.code,
+            run_date=RUN_DATE,
+            user_id=123,
+        )
+
+    assert submit.call_args.kwargs["model_name"] == str(Consultation.ModelName.CLAUDE_SONNET_55)
+
+
+@pytest.mark.django_db
 def test_import_candidate_themes_job_imports_the_s3_run(consultation):
     consultation.stage = Consultation.Stage.SETUP
     consultation.save(update_fields=["stage"])

@@ -814,6 +814,28 @@ class TestFindThemesEndpoint:
                 model_name=consultation.model_name,
             )
 
+    def test_find_themes_uses_default_model_when_model_name_is_missing(
+        self, client, staff_user_token, free_text_question
+    ):
+        consultation = free_text_question.consultation
+        consultation.model_name = None
+        consultation.save(update_fields=["model_name"])
+
+        url = reverse("consultations-find-themes", kwargs={"pk": consultation.id})
+
+        with patch("data_pipeline.batch.submit_job") as mock_submit:
+            mock_submit.return_value = {"jobId": "test-job-123"}
+
+            response = client.post(
+                url,
+                headers={"Authorization": f"Bearer {staff_user_token}"},
+            )
+
+        assert response.status_code == 202
+        assert mock_submit.call_args.kwargs["model_name"] == str(
+            Consultation.ModelName.CLAUDE_SONNET_55
+        )
+
     def test_find_themes_no_free_text_questions(self, client, staff_user_token, consultation):
         """Test find themes endpoint requires free text questions"""
         Question.objects.create(

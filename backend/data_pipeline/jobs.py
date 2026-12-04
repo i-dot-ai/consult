@@ -59,7 +59,9 @@ def complete_find_themes(
         raise ValueError(
             f"No user available to start candidate-theme mapping for '{consultation_code}'"
         )
-    resolved_model_name = model_name or consultation.model_name or Consultation.ModelName.GPT_41
+    resolved_model_name = (
+        model_name or consultation.model_name or str(Consultation.ModelName.CLAUDE_SONNET_55)
+    )
     with transaction.atomic():
         consultation.stage = Consultation.Stage.FINALISING_THEMES
         consultation.running_job = None
@@ -116,7 +118,7 @@ def process_find_themes(consultation_id: UUID, user_id: int) -> str:
             )
             return ""
         consultation_code = consultation.code
-        model_name = consultation.model_name or Consultation.ModelName.GPT_41
+        model_name = consultation.model_name or str(Consultation.ModelName.CLAUDE_SONNET_55)
         logger.set_context_field("consultation_id", str(consultation.id))
         publish("RUNNING")
         question_parts = export_consultation_inputs_to_s3(consultation, consultation_code)
