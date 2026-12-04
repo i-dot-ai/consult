@@ -4,7 +4,6 @@ RQ job wrappers for data pipeline operations.
 These functions are designed to be executed asynchronously via RQ (Redis Queue).
 """
 
-from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal, cast
 from uuid import UUID
@@ -14,16 +13,13 @@ from django.db import transaction
 from rq import get_current_job
 
 from consultations.models import Consultation
-from data_pipeline.assign_themes import assign_themes as run_assign_themes
+from data_pipeline.database_pipeline import assign_themes as run_assign_themes
+from data_pipeline.database_pipeline import find_themes as run_find_themes
 from data_pipeline.events import publish_find_themes_event
-from data_pipeline.find_themes import find_themes as run_find_themes
 from data_pipeline.sync.candidate_themes import (
     export_candidate_themes_to_s3,
-    import_candidate_theme_responses_from_s3,
     import_candidate_themes_from_s3,
 )
-from data_pipeline.sync.consultation_inputs import export_consultation_inputs_to_s3
-from data_pipeline.sync.response_annotations import import_response_annotations_from_s3
 from logging_context import get_or_create_context_id
 from rq_context import job
 
@@ -36,15 +32,6 @@ AssignmentTarget = Literal["selected_themes", "candidate_themes"]
 class AssignmentFlow:
     expected_stage: str
     completed_stage: str
-    import_results: Callable[[str, str], None]
-
-
-def _import_candidate_assignment(consultation_code: str, run_date: str) -> None:
-    import_candidate_theme_responses_from_s3(consultation_code, run_date)
-
-
-def _import_selected_assignment(consultation_code: str, run_date: str) -> None:
-    import_response_annotations_from_s3(consultation_code, run_date)
 
 
 # Candidate mapping supports representative responses during theme finalisation.
@@ -53,12 +40,10 @@ ASSIGNMENT_FLOWS: dict[AssignmentTarget, AssignmentFlow] = {
     "candidate_themes": AssignmentFlow(
         expected_stage=cast(str, Consultation.Stage.FINALISING_THEMES),
         completed_stage=cast(str, Consultation.Stage.FINALISING_THEMES),
-        import_results=_import_candidate_assignment,
     ),
     "selected_themes": AssignmentFlow(
         expected_stage=cast(str, Consultation.Stage.ASSIGNING_THEMES),
         completed_stage=cast(str, Consultation.Stage.ANALYSIS),
-        import_results=_import_selected_assignment,
     ),
 }
 
@@ -87,26 +72,13 @@ def reset_assign_themes_after_worker_failure(rq_job, connection, exception_type,
     _reset_assign_themes(rq_job.args[0], assignment_target)
 
 
-def complete_find_themes(
-    consultation_code: str,
-    run_date: str,
+def start_candidate_theme_mapping(
+    consultation: Consultation,
     user_id: int | str | None = None,
     model_name: str | None = None,
 ) -> None:
-    """Import discovered themes and start mapping without enqueueing another worker job."""
-    consultation = Consultation.objects.get(code=consultation_code)
-    allowed_stages = {Consultation.Stage.SETUP, Consultation.Stage.FINDING_THEMES}
-    if consultation.stage not in allowed_stages:
-        logger.warning(
-            "Consultation {consultation_code} cannot complete find-themes from stage {stage}",
-            consultation_code=consultation_code,
-            stage=consultation.stage,
-        )
-        return
-
-    import_candidate_themes_from_s3(consultation_code, run_date)
-    export_candidate_themes_to_s3(consultation)
-
+    """Advance to finalising themes and enqueue candidate-theme assignment."""
+    consultation_code = consultation.code
     resolved_user_id = int(user_id) if user_id is not None else consultation.created_by_id
     if resolved_user_id is None:
         raise ValueError(
@@ -129,6 +101,28 @@ def complete_find_themes(
         # finalisation stage just as we do when the mapping worker itself fails.
         _reset_assign_themes(consultation.id, "candidate_themes")
         raise
+
+
+def complete_find_themes(
+    consultation_code: str,
+    run_date: str,
+    user_id: int | str | None = None,
+    model_name: str | None = None,
+) -> None:
+    """Import a legacy S3 result and start candidate-theme mapping."""
+    consultation = Consultation.objects.get(code=consultation_code)
+    allowed_stages = {Consultation.Stage.SETUP, Consultation.Stage.FINDING_THEMES}
+    if consultation.stage not in allowed_stages:
+        logger.warning(
+            "Consultation {consultation_code} cannot complete find-themes from stage {stage}",
+            consultation_code=consultation_code,
+            stage=consultation.stage,
+        )
+        return
+
+    import_candidate_themes_from_s3(consultation_code, run_date)
+    export_candidate_themes_to_s3(consultation)
+    start_candidate_theme_mapping(consultation, user_id, model_name)
 
 
 @job(
@@ -176,19 +170,8 @@ def process_find_themes(consultation_id: UUID, user_id: int) -> str:
         model_name = consultation.model_name or Consultation.ModelName.GPT_41
         logger.set_context_field("consultation_id", str(consultation.id))
         publish("RUNNING")
-        question_parts = export_consultation_inputs_to_s3(consultation, consultation_code)
-        logger.info(
-            "Mirrored {question_parts} question parts to s3 for consultation '{consultation_code}'",
-            question_parts=question_parts,
-            consultation_code=consultation_code,
-        )
-        run_date = run_find_themes(consultation_code, model_name)
-        complete_find_themes(
-            consultation_code=consultation_code,
-            run_date=run_date,
-            user_id=user_id,
-            model_name=model_name,
-        )
+        run_find_themes(consultation, model_name)
+        start_candidate_theme_mapping(consultation, user_id, model_name)
         publish("SUCCEEDED")
         return consultation_code
     except Exception:
@@ -246,14 +229,13 @@ def process_assign_themes(
     logger.set_context_field("consultation_id", str(consultation.id))
 
     try:
-        run_date = run_assign_themes(consultation_code, resolved_model_name)
-        flow.import_results(consultation_code, run_date)
-        # The selected importer advances to ANALYSIS; candidate mapping stays in FINALISING_THEMES.
+        run_assign_themes(consultation, resolved_model_name, assignment_target)
+        # Candidate mapping stays in FINALISING_THEMES; selected mapping advances to ANALYSIS.
         Consultation.objects.filter(
             id=consultation_id,
-            stage=flow.completed_stage,
+            stage=flow.expected_stage,
             running_job=Consultation.RunningJob.ASSIGN_THEMES,
-        ).update(running_job=None)
+        ).update(stage=flow.completed_stage, running_job=None)
         return consultation_code
     except Exception:
         logger.exception(

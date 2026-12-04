@@ -8,7 +8,7 @@ from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVector, SearchVectorField
 from django.core.validators import BaseValidator
 from django.db import models
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.utils import timezone
@@ -292,7 +292,10 @@ class Question(UUIDPrimaryKeyModel, TimeStampedModel):
         """
         Get queryset of non-empty responses for this question.
         """
-        return self.response_set.exclude(free_text__isnull=True).exclude(free_text="")
+        return self.response_set.filter(
+            (Q(text__isnull=False) & ~Q(text=""))
+            | (Q(text__isnull=True) & Q(free_text__isnull=False) & ~Q(free_text=""))
+        )
 
     def sample_responses(self, keep_count: int) -> SampleResult:
         """
