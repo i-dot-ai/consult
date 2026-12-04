@@ -299,6 +299,11 @@ RQ_QUEUES = {
         "USE_REDIS_CACHE": "redis",
         "ASYNC": True,
     },
+    # Long-running pipeline jobs, kept apart so they can't queue ahead of lightweight jobs.
+    "pipeline": {
+        "USE_REDIS_CACHE": "redis",
+        "ASYNC": True,
+    },
 }
 
 if DEBUG:

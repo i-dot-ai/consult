@@ -5,9 +5,10 @@ module "elasticache" {
   name            = local.name
   vpc_id          = data.terraform_remote_state.vpc.outputs.vpc_id
   private_subnets = data.terraform_remote_state.vpc.outputs.private_subnets
-  security_group_ids = tomap(
+  security_group_ids = merge(
+    # "general" keeps the key "worker" so the existing rule isn't recreated.
+    { for k, w in module.worker : (k == "general" ? "worker" : "worker-${k}") => w.ecs_sg_id },
     {
-      "worker" = module.worker.ecs_sg_id
       "ecs"    = module.backend.ecs_sg_id
       "lambda" = aws_security_group.lambda_sg.id
     }
