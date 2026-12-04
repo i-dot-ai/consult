@@ -58,10 +58,11 @@ def test_process_consultation_preserves_successful_outputs_when_a_question_fails
         patch("data_pipeline.find_themes._send_quality_notification"),
         patch("data_pipeline.find_themes.logger") as logger,
     ):
-        output_directory = asyncio.run(
+        output_directory, skipped_questions = asyncio.run(
             process_consultation(tmp_path, "consultation-code", "gpt-4.1", "run-date")
         )
 
+    assert skipped_questions == [failed_question.name]
     assert not (output_directory / failed_question.name).exists()
     assert (output_directory / successful_question.name / "clustered_themes.json").exists()
     logger.warning.assert_called_once_with(
