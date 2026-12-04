@@ -28,28 +28,6 @@ resource "aws_cloudwatch_event_rule" "batch_job_import_candidate_themes" {
   tags = var.universal_tags
 }
 
-resource "aws_cloudwatch_event_rule" "batch_job_state_change" {
-  name        = "${local.name}-batch-job-state"
-  description = "Capture AWS Batch job state changes for notifications"
-
-  event_pattern = jsonencode({
-    source      = ["aws.batch"],
-    detail-type = ["Batch Job State Change"],
-    detail = {
-      status  = ["SUCCEEDED", "FAILED", "RUNNING"],
-      jobName = ["${local.name}-assign-themes-job", "${local.name}-find-themes-job"]
-    }
-  })
-  tags = var.universal_tags
-}
-
-resource "aws_cloudwatch_event_target" "slack_lambda_target" {
-  rule      = aws_cloudwatch_event_rule.batch_job_state_change.name
-  target_id = "SlackNotifierLambdaTarget"
-  arn       = module.slack_notifier_lambda.arn
-  role_arn  = aws_iam_role.eventbridge_invoke_role.arn
-}
-
 resource "aws_cloudwatch_event_target" "import_response_annotations_target" {
   rule      = aws_cloudwatch_event_rule.batch_job_import_response_annotations.name
   target_id = "ImportResponseAnnotationsLambdaTarget"
@@ -62,14 +40,6 @@ resource "aws_cloudwatch_event_target" "import_candidate_themes_target" {
   target_id = "ImportCandidateThemesLambdaTarget"
   arn       = module.import_candidate_themes_lambda.arn
   role_arn  = aws_iam_role.eventbridge_invoke_role.arn
-}
-
-resource "aws_lambda_permission" "allow_eventbridge_slack" {
-  statement_id  = "AllowExecutionFromEventBridge"
-  action        = "lambda:InvokeFunction"
-  function_name = module.slack_notifier_lambda.function_name
-  principal     = "events.amazonaws.com"
-  source_arn    = aws_cloudwatch_event_rule.batch_job_state_change.arn
 }
 
 resource "aws_lambda_permission" "allow_eventbridge_import_response_annotations" {
@@ -118,7 +88,6 @@ resource "aws_iam_role_policy" "eventbridge_policy" {
           "lambda:InvokeFunction"
         ],
         Resource = [
-          module.slack_notifier_lambda.arn,
           module.import_response_annotations_lambda.arn,
           module.import_candidate_themes_lambda.arn
         ]

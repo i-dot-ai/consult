@@ -1,1 +1,0 @@
-i-dot-ai-utilities[otel]==0.7.0rc1

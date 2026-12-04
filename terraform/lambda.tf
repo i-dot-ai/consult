@@ -27,39 +27,6 @@ resource "aws_security_group" "lambda_sg" {
   }
 }
 
-data "archive_file" "slack_notifier_archive" {
-  type        = "zip"
-  source_dir  = "${path.root}/../lambda/build/slack_notifier"
-  output_path = "${path.root}/../lambda/out/slack_notifier.zip"
-}
-
-module "slack_notifier_lambda" {
-  #source         = "../../i-dot-ai-core-terraform-modules//modules/lambda" # For testing local changes
-  source = "git::https://github.com/i-dot-ai/i-dot-ai-core-terraform-modules.git//modules/infrastructure/lambda?ref=v2.2.0-lambda"
-
-  file_path                     = data.archive_file.slack_notifier_archive.output_path
-  handler                       = "main.lambda_handler"
-  runtime                       = "python3.12"
-  function_name                 = "${local.name}-slack-notifier-lambda"
-  package_type                  = "Zip"
-  memory_size                   = 1024
-  source_code_hash              = data.archive_file.slack_notifier_archive.output_base64sha256
-  account_id                    = data.aws_caller_identity.current.account_id
-  lambda_additional_policy_arns = { for idx, arn in [aws_iam_policy.lambda_exec_custom_policy.arn] : idx => arn }
-  environment_variables = {
-    "SLACK_WEBHOOK_URL"           = data.aws_ssm_parameter.slack_webhook_url.value,
-    "LAMBDA_AWS_REGION"           = data.aws_region.current.id,
-    "ENVIRONMENT"                 = terraform.workspace,
-    "APP_NAME"                    = "${var.project_name}-slack-notifier",
-    "REPO"                        = var.project_name,
-    "AWS_BUCKET_NAME"             = module.app_bucket.id,
-    "AWS_ACCOUNT_ID"              = data.aws_caller_identity.current.account_id,
-    "EXECUTION_CONTEXT"           = "lambda",
-    "OTEL_ENABLED"                = false,
-    "OTEL_EXPORTER_OTLP_ENDPOINT" = local.otel_exporter_otlp_endpoint,
-  }
-}
-
 data "archive_file" "import_candidate_themes_archive" {
   type        = "zip"
   source_dir  = "${path.root}/../lambda/build/import_candidate_themes"
@@ -162,14 +129,6 @@ module "import_response_annotations_lambda" {
     OTEL_ENABLED                = false
     OTEL_EXPORTER_OTLP_ENDPOINT = local.otel_exporter_otlp_endpoint
   }
-}
-
-module "slack_notifier_lambda_alarm" {
-  # checkov:skip=CKV_TF_1: We're using semantic versions instead of commit hash
-  source          = "git::https://github.com/i-dot-ai/i-dot-ai-core-terraform-modules.git//modules/observability/lambda-alarms?ref=v1.3.0-lambda-alarms"
-  name            = "${local.name}-slack-notifier"
-  lambda_function = module.slack_notifier_lambda.function_name
-  sns_topic_arn   = [module.sns_topic.sns_topic_arn]
 }
 
 module "import_candidate_themes_lambda_alarm" {
