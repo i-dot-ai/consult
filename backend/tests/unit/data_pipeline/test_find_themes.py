@@ -59,12 +59,18 @@ def test_process_consultation_preserves_successful_outputs_when_a_question_fails
         patch("data_pipeline.find_themes.logger") as logger,
     ):
         output_directory = asyncio.run(
-            process_consultation(tmp_path, "consultation-code", "gpt-4.1", "run-date")
+            process_consultation(
+                tmp_path,
+                "consultation-code",
+                "gpt-4.1",
+                {"temperature": 0},
+                "run-date",
+            )
         )
 
+    assert openai_llm.call_args.kwargs["request_kwargs"] == {"temperature": 0}
     assert not (output_directory / failed_question.name).exists()
     assert (output_directory / successful_question.name / "clustered_themes.json").exists()
-    assert "request_kwargs" not in openai_llm.call_args.kwargs
     logger.warning.assert_called_once_with(
         "Skipped questions: {skipped_questions}",
         skipped_questions=[failed_question.name],

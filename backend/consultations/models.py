@@ -2,7 +2,7 @@ import uuid
 from collections.abc import Iterable
 from dataclasses import dataclass
 from textwrap import shorten
-from typing import ClassVar
+from typing import ClassVar, cast
 from uuid import UUID
 
 from django.conf import settings
@@ -59,6 +59,22 @@ class Consultation(UUIDPrimaryKeyModel, TimeStampedModel):  # type:ignore
         GPT_4O = "gpt-4o-sweden"
         GPT_41 = "gpt-4.1"
         CLAUDE_SONNET_55 = "bedrock-claude-sonnet-5-5-eu", "Claude Sonnet 5.5"
+
+    DEFAULT_MODEL_NAME: ClassVar[str] = cast(str, ModelName.CLAUDE_SONNET_55)
+    TASK_MODEL_TEMPERATURES: ClassVar[dict[str, float | None]] = {
+        cast(str, ModelName.CLAUDE_SONNET_55): None,
+    }
+
+    @classmethod
+    def task_model_temperature(cls, model_name: str) -> float | None:
+        """Return the task-model temperature, if the gateway accepts one."""
+        return cls.TASK_MODEL_TEMPERATURES.get(model_name, 0)
+
+    @classmethod
+    def task_model_request_kwargs(cls, model_name: str) -> dict[str, float]:
+        """Return supported sampling parameters for a task model."""
+        temperature = cls.task_model_temperature(model_name)
+        return {"temperature": temperature} if temperature is not None else {}
 
     class RunningJob(models.TextChoices):
         FIND_THEMES = "find-themes"
@@ -140,7 +156,7 @@ class Consultation(UUIDPrimaryKeyModel, TimeStampedModel):  # type:ignore
     )
     model_name = models.CharField(
         choices=ModelName,
-        default=ModelName.CLAUDE_SONNET_55,
+        default=DEFAULT_MODEL_NAME,
         null=True,
         blank=True,
         help_text="llm to use",
