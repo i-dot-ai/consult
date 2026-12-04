@@ -49,7 +49,7 @@ def test_process_consultation_preserves_successful_outputs_when_a_question_fails
     )
 
     with (
-        patch("data_pipeline.find_themes.OpenAILLM"),
+        patch("data_pipeline.find_themes.OpenAILLM") as openai_llm,
         patch("data_pipeline.find_themes.load_question", return_value=("Question", Mock())),
         patch(
             "data_pipeline.find_themes.generate_themes",
@@ -64,6 +64,7 @@ def test_process_consultation_preserves_successful_outputs_when_a_question_fails
 
     assert not (output_directory / failed_question.name).exists()
     assert (output_directory / successful_question.name / "clustered_themes.json").exists()
+    assert "request_kwargs" not in openai_llm.call_args.kwargs
     logger.warning.assert_called_once_with(
         "Skipped questions: {skipped_questions}",
         skipped_questions=[failed_question.name],

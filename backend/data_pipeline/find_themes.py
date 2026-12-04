@@ -278,7 +278,6 @@ async def process_consultation(
     """
     llm = OpenAILLM(
         model=model_name,
-        request_kwargs={"temperature": 0},
         base_url=os.environ["LLM_GATEWAY_URL"],
         api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
     )
