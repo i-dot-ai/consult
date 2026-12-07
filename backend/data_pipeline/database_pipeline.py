@@ -87,6 +87,20 @@ async def _find_themes_for_question(
     return [_refined_theme_to_node(row) for _, row in refined.iterrows()]
 
 
+def _send_quality_notification_best_effort(
+    consultation_code: str, question_number: int, themes: list[ThemeNode]
+) -> None:
+    try:
+        _send_quality_notification(consultation_code, f"question_part_{question_number}", themes)
+    except Exception:
+        # Theme persistence has already committed, so reporting must not make the
+        # question appear failed or reset the consultation to SETUP.
+        logger.exception(
+            "Failed to send theme quality notification for question {question_number}",
+            question_number=question_number,
+        )
+
+
 def find_themes(consultation: Consultation, model_name: str) -> None:
     """Find themes and commit each question's complete result independently."""
     _record_run_timestamp(consultation)
@@ -108,9 +122,7 @@ def find_themes(consultation: Consultation, model_name: str) -> None:
                 with transaction.atomic():
                     _import_candidate_themes_for_question(question, themes)
                 processed_questions += 1
-                _send_quality_notification(
-                    consultation.code, f"question_part_{question.number}", themes
-                )
+                _send_quality_notification_best_effort(consultation.code, question.number, themes)
             except Exception:
                 logger.exception("Failed to find themes for {question_id}", question_id=question.id)
                 failed_questions.append(str(question.id))
@@ -165,18 +177,25 @@ def _persist_assignments(
             evidence_by_themefinder_id = {
                 detail.themefinder_id: detail.as_bool for detail in details
             }
+            annotations = []
             for response in question.get_non_empty_responses().select_related("respondent"):
                 themefinder_id = response.respondent.themefinder_id
                 if themefinder_id not in evidence_by_themefinder_id:
                     continue
-                ResponseAnnotation.objects.update_or_create(
-                    response=response,
-                    defaults={
-                        "evidence_rich": evidence_by_themefinder_id[themefinder_id],
-                        "sentiment": ResponseAnnotation.Sentiment.UNCLEAR,
-                        "human_reviewed": False,
-                    },
+                annotations.append(
+                    ResponseAnnotation(
+                        response=response,
+                        evidence_rich=evidence_by_themefinder_id[themefinder_id],
+                        sentiment=ResponseAnnotation.Sentiment.UNCLEAR,
+                        human_reviewed=False,
+                    )
                 )
+            ResponseAnnotation.objects.bulk_create(
+                annotations,
+                update_conflicts=True,
+                update_fields=["evidence_rich", "sentiment", "human_reviewed"],
+                unique_fields=["response"],
+            )
             return
 
         selected_theme_lookup = _build_batch_key_to_db_theme_lookup(question, themes)
