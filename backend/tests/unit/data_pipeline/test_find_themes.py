@@ -209,6 +209,7 @@ def _fake_download(*, with_responses: bool):
     def download(consultation_code, destination, question_directory):
         question = destination / "inputs" / question_directory
         question.mkdir(parents=True)
+        (question / "question.json").touch()
         if with_responses:
             (question / "responses.jsonl").touch()
 
