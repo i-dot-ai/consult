@@ -15,7 +15,7 @@ from django.conf import settings
 from django.db import transaction
 from rq import get_current_job
 
-from consultations.models import Consultation
+from consultations.models import Consultation, Question
 from data_pipeline import batch
 from data_pipeline.assign_themes import assign_themes as run_assign_themes
 from data_pipeline.find_themes import find_themes_for_question
@@ -296,11 +296,11 @@ def process_find_themes(consultation_id: UUID, user_id: int) -> str:
         )
         # A unique run prefix stops retries importing stale files from an earlier run.
         run_date = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d_%H-%M-%S-%f")
-        # Questions with no free-text rows have no responses.jsonl, so they have nothing to find.
+        # Filter for only open questions as they are the focus of finding themes.
         question_directories = [
             f"question_part_{number}"
             for number in consultation.question_set.filter(
-                has_free_text=True, response__isnull=False
+                type=Question.QuestionType.OPEN, response__isnull=False
             )
             .order_by("number")
             .values_list("number", flat=True)
