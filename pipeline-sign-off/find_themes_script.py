@@ -470,8 +470,6 @@ if __name__ == "__main__":
                 process_consultation(args.subdir, args.model_name, args.request_kwargs)
             )
             upload_directory_to_s3(output_dir)
-            logger.info(
-                "Processing completed for subdirectory: {subdir}", subdir=args.subdir
-            )
+            logger.info("Processing completed for subdirectory: {subdir}", subdir=args.subdir)
     finally:
         flush_otel()
