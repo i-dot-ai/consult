@@ -187,7 +187,16 @@ def find_themes_for_question(question_id: UUID, model_name: str) -> None:
         )
         return
     with structlog.contextvars.bound_contextvars(question_id=str(question.id)):
-        themes = asyncio.run(process_question(question, responses_df, create_llm(model_name)))
+        themes = asyncio.run(
+            process_question(
+                question,
+                responses_df,
+                create_llm(
+                    model_name,
+                    question.consultation.task_model_request_kwargs(model_name),
+                ),
+            )
+        )
         with transaction.atomic():
             _import_candidate_themes_for_question(question, themes)
         try:

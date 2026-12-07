@@ -28,7 +28,8 @@ def test_initial_consultation_uses_default_model():
     ],
 )
 def test_task_model_request_kwargs(model_name, expected_request_kwargs):
-    assert Consultation.task_model_request_kwargs(model_name) == expected_request_kwargs
+    consultation = Consultation(model_name=model_name)
+    assert consultation.task_model_request_kwargs() == expected_request_kwargs
 
 
 def test_consultation_data_source_choices():

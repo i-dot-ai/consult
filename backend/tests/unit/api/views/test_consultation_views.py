@@ -812,6 +812,7 @@ class TestFindThemesEndpoint:
                 consultation_name=consultation.title,
                 user_id=mock_submit.call_args.kwargs["user_id"],
                 model_name=consultation.model_name,
+                request_kwargs=consultation.task_model_request_kwargs(),
             )
 
     def test_find_themes_uses_default_model_when_model_name_is_missing(
@@ -905,6 +906,7 @@ class TestAssignThemesEndpoint:
                 consultation_name=consultation.title,
                 user_id=mock_batch.submit_job.call_args.kwargs["user_id"],
                 model_name=consultation.model_name,
+                request_kwargs=consultation.task_model_request_kwargs(),
             )
 
             # Verify the default themes were created

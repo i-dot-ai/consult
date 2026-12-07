@@ -150,7 +150,7 @@ def assign_themes(
     consultation: Consultation, model_name: str, assignment_target: AssignmentTarget
 ) -> None:
     """Assign themes from database inputs and persist each question independently."""
-    llm = _llm(model_name)
+    llm = _llm(model_name, consultation.task_model_request_kwargs(model_name))
     failed_questions = []
 
     for question in consultation.question_set.filter(has_free_text=True).order_by("number"):

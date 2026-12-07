@@ -1,11 +1,11 @@
 import datetime
+import json
 from typing import Literal
 
 import boto3
 from botocore.exceptions import BotoCoreError, ClientError
 from django.conf import settings
 
-from consultations.models import Consultation
 from logging_context import get_or_create_context_id
 
 logger = settings.LOGGER
@@ -17,6 +17,7 @@ def submit_job(
     consultation_name: str,
     user_id: int,
     model_name: str,
+    request_kwargs: dict[str, object],
     assignment_target: Literal["selected_themes", "candidate_themes"] = "selected_themes",
     context_id: str | None = None,
 ) -> dict | None:
@@ -81,10 +82,9 @@ def submit_job(
         model_name,
         "--context-id",
         context_id,
+        "--request-kwargs",
+        json.dumps(request_kwargs),
     ]
-    temperature = Consultation.task_model_temperature(model_name)
-    if temperature is not None:
-        command.extend(["--temperature", str(temperature)])
 
     def _log_submit_job_failure(prefix: str) -> None:
         logger.exception(

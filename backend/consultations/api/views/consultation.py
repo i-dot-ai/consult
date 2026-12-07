@@ -327,6 +327,7 @@ class ConsultationViewSet(ModelViewSet):
                 consultation_name=consultation.title,
                 user_id=request.user.id,
                 model_name=consultation.model_name or Consultation.DEFAULT_MODEL_NAME,
+                request_kwargs=consultation.task_model_request_kwargs(),
             )
 
             logger.info(
@@ -434,6 +435,7 @@ class ConsultationViewSet(ModelViewSet):
                 consultation_name=consultation.title,
                 user_id=request.user.id,
                 model_name=consultation.model_name or Consultation.DEFAULT_MODEL_NAME,
+                request_kwargs=consultation.task_model_request_kwargs(),
             )
         except Exception as e:
             logger.exception(

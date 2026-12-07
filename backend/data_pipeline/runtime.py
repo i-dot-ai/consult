@@ -17,11 +17,11 @@ def load_responses(question: Question) -> pd.DataFrame:
     return pd.DataFrame(responses, columns=["response_id", "response"])
 
 
-def create_llm(model_name: str) -> OpenAILLM:
-    """Create the zero-temperature LLM shared by both pipeline stages."""
+def create_llm(model_name: str, request_kwargs: dict[str, object]) -> OpenAILLM:
+    """Create the LLM shared by both pipeline stages."""
     return OpenAILLM(
         model=model_name,
-        request_kwargs={"temperature": 0},
+        request_kwargs=request_kwargs,
         base_url=os.environ["LLM_GATEWAY_URL"],
         api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
     )
