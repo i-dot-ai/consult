@@ -15,7 +15,7 @@ dependencies = [
   "django-storages>=1.14.6",
   "djangorestframework>=3.18.3",
   "djangorestframework-simplejwt[crypto]>=5.5.1",
-  "drf-nested-routers>=0.95.3",
+  "drf-nested-routers>=0.96.0",
   "drf-orjson-renderer>=1.8.0",
   "drf-spectacular==0.30.0",
   "factory_boy>=3.3.3",
