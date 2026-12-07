@@ -208,7 +208,7 @@ module "worker" {
     "APP_NAME"                 = var.project_name
     "EXECUTION_CONTEXT"        = "worker"
     "RQ_QUEUES"                = each.value.queues
-    "OTEL_SERVICE_NAME"        = "consult-worker"
+    "OTEL_SERVICE_NAME"        = "consult-worker-${each.key}"
     "DOCKER_BUILDER_CONTAINER" = "${var.project_name}-worker"
     "SENTRY_DSN"               = var.backend_sentry_dsn
     "SENTRY_RELEASE"           = data.aws_ssm_parameter.image_tags["backend"].value
