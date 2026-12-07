@@ -7,6 +7,7 @@ import pandas as pd
 import structlog
 from django.conf import settings
 from django.db import transaction
+from django.utils import timezone
 from themefinder.llm import OpenAILLM
 from themefinder.models import ThemeNode
 from themefinder.tasks import detail_detection, theme_mapping
@@ -24,16 +25,12 @@ from data_pipeline.find_themes import (
     cluster_themes,
     generate_themes,
 )
-from data_pipeline.models import DetailDetectionInput, SelectedThemeInput, ThemeMappingInput
+from data_pipeline.models import DetailDetectionInput, ThemeMappingInput
 from data_pipeline.sync.candidate_themes import (
-    _build_candidate_theme_lookup,
     _import_candidate_theme_responses,
     _import_candidate_themes_for_question,
 )
-from data_pipeline.sync.response_annotations import (
-    _build_batch_key_to_db_theme_lookup,
-    _import_response_annotations,
-)
+from data_pipeline.sync.response_annotations import _import_response_annotations
 
 logger = settings.LOGGER
 AssignmentTarget = Literal["selected_themes", "candidate_themes"]
@@ -54,16 +51,47 @@ def _load_responses(question: Question) -> pd.DataFrame:
     return pd.DataFrame(responses, columns=["response_id", "response"])
 
 
-def _load_themes(question: Question, assignment_target: AssignmentTarget) -> pd.DataFrame:
+def _load_themes(
+    question: Question, assignment_target: AssignmentTarget
+) -> tuple[pd.DataFrame, dict[str, CandidateTheme | SelectedTheme]]:
     model = CandidateTheme if assignment_target == "candidate_themes" else SelectedTheme
-    themes = [
-        {"Theme Name": theme.name, "Theme Description": theme.description}
-        for theme in model.objects.filter(question=question).order_by("created_at")
-    ]
-    themes_df = pd.DataFrame(themes, columns=["Theme Name", "Theme Description"])
-    themes_df["topic_id"] = [chr(65 + index) for index in range(len(themes_df))]
+    themes = list(model.objects.filter(question=question).order_by("created_at"))
+    theme_lookup = {chr(65 + index): theme for index, theme in enumerate(themes)}
+    themes_df = pd.DataFrame(
+        [
+            {
+                "topic_id": topic_id,
+                "Theme Name": theme.name,
+                "Theme Description": theme.description,
+            }
+            for topic_id, theme in theme_lookup.items()
+        ],
+        columns=["topic_id", "Theme Name", "Theme Description"],
+    )
     themes_df["topic"] = themes_df["Theme Name"] + ": " + themes_df["Theme Description"]
-    return themes_df
+    return themes_df, theme_lookup
+
+
+def _assignment_already_persisted(question: Question, assignment_target: AssignmentTarget) -> bool:
+    response_count = question.get_non_empty_responses().count()
+    if response_count == 0:
+        return False
+    annotation_count = ResponseAnnotation.objects.filter(response__question=question).count()
+    if annotation_count != response_count:
+        return False
+    theme_model = CandidateTheme if assignment_target == "candidate_themes" else SelectedTheme
+    latest_theme = theme_model.objects.filter(question=question).order_by("-modified_at").first()
+    if latest_theme is None:
+        return False
+    annotations_are_current = not ResponseAnnotation.objects.filter(
+        response__question=question, modified_at__lt=latest_theme.modified_at
+    ).exists()
+    if assignment_target == "candidate_themes":
+        return annotations_are_current
+    return (
+        annotations_are_current
+        and not SelectedTheme.objects.filter(question=question, key__isnull=True).exists()
+    )
 
 
 def _llm(model_name: str) -> OpenAILLM:
@@ -106,9 +134,16 @@ def find_themes(consultation: Consultation, model_name: str) -> None:
     _record_run_timestamp(consultation)
     llm = _llm(model_name)
     failed_questions = []
-    processed_questions = 0
+    completed_questions = 0
 
     for question in consultation.question_set.filter(has_free_text=True).order_by("number"):
+        if CandidateTheme.objects.filter(question=question).exists():
+            logger.info(
+                "Skipping question {question_id}: candidate themes already persisted",
+                question_id=question.id,
+            )
+            completed_questions += 1
+            continue
         responses_df = _load_responses(question)
         if responses_df.empty:
             logger.info(
@@ -121,7 +156,7 @@ def find_themes(consultation: Consultation, model_name: str) -> None:
                 themes = asyncio.run(_find_themes_for_question(question, responses_df, llm))
                 with transaction.atomic():
                     _import_candidate_themes_for_question(question, themes)
-                processed_questions += 1
+                completed_questions += 1
                 _send_quality_notification_best_effort(consultation.code, question.number, themes)
             except Exception:
                 logger.exception("Failed to find themes for {question_id}", question_id=question.id)
@@ -129,7 +164,7 @@ def find_themes(consultation: Consultation, model_name: str) -> None:
 
     if failed_questions:
         raise RuntimeError(f"Failed to find themes for questions: {', '.join(failed_questions)}")
-    if processed_questions == 0:
+    if completed_questions == 0:
         raise ValueError(f"No free-text responses found for consultation '{consultation.code}'")
 
 
@@ -148,19 +183,11 @@ async def _assign_themes_for_question(
 
 def _persist_assignments(
     question: Question,
-    themes_df: pd.DataFrame,
+    theme_lookup: dict[str, CandidateTheme | SelectedTheme],
     details_df: pd.DataFrame,
     mappings_df: pd.DataFrame,
     assignment_target: AssignmentTarget,
 ) -> None:
-    themes = [
-        SelectedThemeInput(
-            theme_key=row["topic_id"],
-            theme_name=row["Theme Name"],
-            theme_description=row["Theme Description"],
-        )
-        for _, row in themes_df.iterrows()
-    ]
     mappings = [
         ThemeMappingInput(themefinder_id=row["response_id"], theme_keys=row["labels"])
         for _, row in mappings_df.iterrows()
@@ -172,12 +199,17 @@ def _persist_assignments(
 
     with transaction.atomic():
         if assignment_target == "candidate_themes":
-            candidate_theme_lookup = _build_candidate_theme_lookup(question, themes)
+            candidate_theme_lookup = {
+                topic_id: theme
+                for topic_id, theme in theme_lookup.items()
+                if isinstance(theme, CandidateTheme)
+            }
             _import_candidate_theme_responses(question, mappings, candidate_theme_lookup)
             evidence_by_themefinder_id = {
                 detail.themefinder_id: detail.as_bool for detail in details
             }
             annotations = []
+            persisted_at = timezone.now()
             for response in question.get_non_empty_responses().select_related("respondent"):
                 themefinder_id = response.respondent.themefinder_id
                 if themefinder_id not in evidence_by_themefinder_id:
@@ -188,17 +220,25 @@ def _persist_assignments(
                         evidence_rich=evidence_by_themefinder_id[themefinder_id],
                         sentiment=ResponseAnnotation.Sentiment.UNCLEAR,
                         human_reviewed=False,
+                        modified_at=persisted_at,
                     )
                 )
             ResponseAnnotation.objects.bulk_create(
                 annotations,
                 update_conflicts=True,
-                update_fields=["evidence_rich", "sentiment", "human_reviewed"],
+                update_fields=["evidence_rich", "sentiment", "human_reviewed", "modified_at"],
                 unique_fields=["response"],
             )
             return
 
-        selected_theme_lookup = _build_batch_key_to_db_theme_lookup(question, themes)
+        selected_theme_lookup = {
+            topic_id: theme
+            for topic_id, theme in theme_lookup.items()
+            if isinstance(theme, SelectedTheme)
+        }
+        for topic_id, theme in selected_theme_lookup.items():
+            theme.key = topic_id
+        SelectedTheme.objects.bulk_update(selected_theme_lookup.values(), ["key"])
         _import_response_annotations(question, [], details, mappings, selected_theme_lookup)
 
 
@@ -211,8 +251,14 @@ def assign_themes(
     failed_questions = []
 
     for question in consultation.question_set.filter(has_free_text=True).order_by("number"):
+        if _assignment_already_persisted(question, assignment_target):
+            logger.info(
+                "Skipping question {question_id}: assignments already persisted",
+                question_id=question.id,
+            )
+            continue
         responses_df = _load_responses(question)
-        themes_df = _load_themes(question, assignment_target)
+        themes_df, theme_lookup = _load_themes(question, assignment_target)
         if responses_df.empty or themes_df.empty:
             logger.info(
                 "Skipping question {question_id}: no responses or themes",
@@ -226,7 +272,7 @@ def assign_themes(
                 )
                 _persist_assignments(
                     question,
-                    themes_df,
+                    theme_lookup,
                     details_df,
                     mappings_df,
                     assignment_target,
