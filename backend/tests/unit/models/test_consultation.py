@@ -18,6 +18,8 @@ def test_initial_consultation_data_source_is_none():
 def test_initial_consultation_uses_default_model():
     consultation = Consultation()
     assert consultation.model_name == Consultation.DEFAULT_MODEL_NAME
+    assert consultation.resolved_model_name == Consultation.DEFAULT_MODEL_NAME
+    assert Consultation(model_name=None).resolved_model_name == Consultation.DEFAULT_MODEL_NAME
 
 
 @pytest.mark.parametrize(
@@ -25,6 +27,7 @@ def test_initial_consultation_uses_default_model():
     [
         (Consultation.ModelName.CLAUDE_SONNET_55, {}),
         (Consultation.ModelName.GPT_41, {"temperature": 0}),
+        (None, {}),
     ],
 )
 def test_task_model_request_kwargs(model_name, expected_request_kwargs):

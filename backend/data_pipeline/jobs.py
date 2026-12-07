@@ -139,7 +139,7 @@ def complete_legacy_find_themes(
         raise ValueError(
             f"No user available to start candidate-theme mapping for '{consultation_code}'"
         )
-    resolved_model_name = model_name or consultation.model_name or Consultation.DEFAULT_MODEL_NAME
+    resolved_model_name = model_name or consultation.resolved_model_name
     with transaction.atomic():
         # Conditional update so a duplicate completion can't submit mapping twice.
         moved = Consultation.objects.filter(pk=consultation.pk, stage__in=allowed_stages).update(
@@ -282,7 +282,7 @@ def process_find_themes(consultation_id: UUID, user_id: int) -> str:
                 stage=consultation.stage,
             )
             return ""
-        model_name = consultation.model_name or Consultation.DEFAULT_MODEL_NAME
+        model_name = consultation.resolved_model_name
         logger.set_context_field("consultation_id", str(consultation.id))
         notify_consultation_job("FIND_THEMES", "RUNNING", consultation, user_id, job_id)
         question_ids = list(
@@ -357,7 +357,7 @@ def process_assign_themes(
         )
         return ""
 
-    resolved_model_name = model_name or consultation.model_name or Consultation.DEFAULT_MODEL_NAME
+    resolved_model_name = model_name or consultation.resolved_model_name
     logger.set_context_field("consultation_id", str(consultation.id))
     if notifies_slack:
         notify_consultation_job("ASSIGN_THEMES", "RUNNING", consultation, user_id, job_id)
