@@ -44,10 +44,10 @@
       {errors.general}
     </small>
   {/if}
-  <Text
-    >Are you sure you want to delete this consultation:
-    <strong>{consultation.title}</strong>?</Text
-  >
+  <Text>
+    Are you sure you want to delete this consultation:
+    <strong>{consultation.title}</strong>?
+  </Text>
   <Button
     type="submit"
     variant="primary"

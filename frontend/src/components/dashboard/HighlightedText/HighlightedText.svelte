@@ -16,7 +16,9 @@
   {#if highlight.toLowerCase() === part.toLowerCase()}
     <span
       class="bg-warning-light-80"
-      data-testid={testId ? testId : "highlighted-text"}>{part}</span
+      data-testid={testId ? testId : "highlighted-text"}
     >
+      {part}
+    </span>
   {:else}{part}{/if}
 {/each}

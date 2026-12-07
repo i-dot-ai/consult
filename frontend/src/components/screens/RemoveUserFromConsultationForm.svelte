@@ -51,10 +51,10 @@
       {errors.general}
     </small>
   {/if}
-  <Text
-    >Are you sure you want to remove <strong>{user.email}</strong> from
-    <strong>{consultation.title}</strong>?</Text
-  >
+  <Text>
+    Are you sure you want to remove <strong>{user.email}</strong> from
+    <strong>{consultation.title}</strong>?
+  </Text>
   <Button
     type="button"
     variant="primary"

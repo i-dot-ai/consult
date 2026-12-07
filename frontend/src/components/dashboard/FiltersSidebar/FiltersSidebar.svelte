@@ -45,16 +45,19 @@
                   <div class="mb-1 grid grid-cols-3 gap-1">
                     <span
                       class="blink select-none bg-surface-light-95 text-left text-surface-light-95"
-                      >skeleton</span
                     >
+                      skeleton
+                    </span>
                     <span
                       class="blink select-none bg-surface-light-95 text-right text-surface-light-95"
-                      >000%</span
                     >
+                      000%
+                    </span>
                     <span
                       class="blink select-none bg-surface-light-95 text-right text-surface-light-95"
-                      >00000</span
                     >
+                      00000
+                    </span>
                   </div>
                   <div
                     class="blink w-full select-none bg-surface-light-95 text-surface-light-95"

@@ -206,9 +206,9 @@
     <hr class="my-4" />
 
     {#if $responseUpdateStore.error}
-      <small class="my-2 block text-error" transition:slide
-        >{$responseUpdateStore.error}</small
-      >
+      <small class="my-2 block text-error" transition:slide>
+        {$responseUpdateStore.error}
+      </small>
     {/if}
 
     <div class="flex w-full justify-end">

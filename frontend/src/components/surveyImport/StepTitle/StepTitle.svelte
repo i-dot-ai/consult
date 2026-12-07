@@ -42,9 +42,9 @@
     </div>
   </div>
   <div>
-    <small class="text-surface"
-      >Step {clampStepNumberText(stepNo, maxStepNo)} of {maxStepNo}</small
-    >
+    <small class="text-surface">
+      Step {clampStepNumberText(stepNo, maxStepNo)} of {maxStepNo}
+    </small>
     <div class="flex gap-2 items-center flex-wrap">
       <Title>{title}</Title>
       {#if isExternal}

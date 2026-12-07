@@ -58,9 +58,9 @@
   {/if}
 
   <Text>
-    This question is part of the consultation with title: <strong
-      >{consultation.title}</strong
-    >
+    This question is part of the consultation with title: <strong>
+      {consultation.title}
+    </strong>
   </Text>
 
   <Text>Are you sure you want to delete the following question?</Text>

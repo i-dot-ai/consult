@@ -27,20 +27,24 @@
             All content is available under the
             <a
               href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-              rel="license">Open Government Licence v3.0</a
-            >, except where otherwise stated
+              rel="license"
+            >
+              Open Government Licence v3.0
+            </a>, except where otherwise stated
           </span>
         </div>
       </div>
     </div>
     <div class={clsx(["flex", "items-center", "gap-2", "mt-4"])}>
       <AnnounceIcon />
-      <span
-        >This is a new service your&nbsp;<a
-          href="https://www.smartsurvey.co.uk/s/GESFSF/">feedback</a
+      <span>
+        This is a new service your&nbsp;<a
+          href="https://www.smartsurvey.co.uk/s/GESFSF/"
         >
-        will help us to <span>improve it</span></span
-      >
+          feedback
+        </a>
+        will help us to <span>improve it</span>
+      </span>
     </div>
   </div>
 </footer>

@@ -350,8 +350,10 @@
             variant="text"
             size="sm"
             noPadding={true}
-            handleClick={onRetry}>Try again</Button
+            handleClick={onRetry}
           >
+            Try again
+          </Button>
         </p>
       {:else if answers === undefined}
         <p class="mt-1 text-sm text-surface">Loading answers...</p>
@@ -390,8 +392,10 @@
               variant="text"
               size="sm"
               noPadding={true}
-              handleClick={clearSelection}>Clear selection</Button
+              handleClick={clearSelection}
             >
+              Clear selection
+            </Button>
           {:else}
             <span class="text-xs text-surface">
               Tick two or more answers to merge them
@@ -443,9 +447,9 @@
 
         <div class="rounded-lg bg-surface-light-95 px-3 py-1">
           <table class="w-full">
-            <caption class="sr-only"
-              >Answers to question {question.number}</caption
-            >
+            <caption class="sr-only">
+              Answers to question {question.number}
+            </caption>
             <tbody>
               {#each ordered.answers as answer, index (answer.text)}
                 {@const note = getGroupedNote(answer)}

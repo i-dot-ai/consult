@@ -283,9 +283,9 @@
   >
     {#snippet title()}
       <div class="mx-2 my-2 text-sm">
-        Using another tool? <small
-          >(Microsoft Forms, Google Forms, spreadsheet, etc.)</small
-        >
+        Using another tool? <small>
+          (Microsoft Forms, Google Forms, spreadsheet, etc.)
+        </small>
       </div>
     {/snippet}
 

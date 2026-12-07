@@ -7,10 +7,10 @@
   aria-label="Consult"
 >
   <title>Consult</title>
-  <desc
-    >The Consult mark — four gathered lines tracing a C — beside the wordmark,
-    closed with a full stop in the settled green.</desc
-  >
+  <desc>
+    The Consult mark — four gathered lines tracing a C — beside the wordmark,
+    closed with a full stop in the settled green.
+  </desc>
   <g
     stroke="var(--color-consult-logo-text)"
     stroke-width="2.4"
@@ -30,6 +30,7 @@
     font-size="17"
     font-weight="700"
     fill="var(--color-consult-logo-text)"
-    >Consult<tspan fill="var(--color-consult-logo-dot)">.</tspan></text
   >
+    Consult<tspan fill="var(--color-consult-logo-dot)">.</tspan>
+  </text>
 </svg>

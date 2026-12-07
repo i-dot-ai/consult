@@ -130,8 +130,10 @@
                 "text-xs",
                 "lg:min-h-0",
                 i < currStage ? "text-success" : "text-surface",
-              ])}>{item.text}</span
+              ])}
             >
+              {item.text}
+            </span>
           </div>
         </a>
       </li>
