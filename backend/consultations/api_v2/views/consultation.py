@@ -427,9 +427,11 @@ class ConsultationViewSet(
                 },
             )
 
-        generic_theme_names = [OTHER_THEME_NAME, NO_REASON_GIVEN_THEME_NAME]
+        generic_themes = Q(name__iexact=OTHER_THEME_NAME) | Q(
+            name__iexact=NO_REASON_GIVEN_THEME_NAME
+        )
         questions_without_themes = any(
-            not question.selectedtheme_set.exclude(name__in=generic_theme_names).exists()
+            not question.selectedtheme_set.exclude(generic_themes).exists()
             for question in consultation.question_set.filter(has_free_text=True)
         )
         if questions_without_themes:

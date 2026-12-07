@@ -64,6 +64,38 @@ def test_find_themes_persists_each_question_before_processing_the_next():
 
 
 @pytest.mark.django_db
+def test_find_themes_keeps_persisted_result_when_quality_notification_fails():
+    consultation = ConsultationFactory(stage=Consultation.Stage.FINDING_THEMES)
+    question = QuestionFactory(consultation=consultation, number=1)
+    create_response(question, 1, "Improve access")
+    themes = [
+        ThemeNode(
+            topic_id="A",
+            topic_label="Access",
+            topic_description="Improving access",
+            source_topic_count=1,
+            parent_id="0",
+            children=[],
+        )
+    ]
+
+    with (
+        patch("data_pipeline.database_pipeline._llm"),
+        patch(
+            "data_pipeline.database_pipeline._find_themes_for_question",
+            new=AsyncMock(return_value=themes),
+        ),
+        patch(
+            "data_pipeline.database_pipeline._send_quality_notification",
+            side_effect=RuntimeError("Slack unavailable"),
+        ),
+    ):
+        find_themes(consultation, consultation.model_name)
+
+    assert CandidateTheme.objects.filter(question=question, name="Access").exists()
+
+
+@pytest.mark.django_db
 def test_assign_candidate_themes_persists_mapping_and_detail_detection():
     consultation = ConsultationFactory(stage=Consultation.Stage.FINALISING_THEMES)
     question = QuestionFactory(consultation=consultation, number=1)
@@ -72,6 +104,12 @@ def test_assign_candidate_themes_persists_mapping_and_detail_detection():
         question=question,
         name="Access",
         description="Improving access",
+    )
+    ResponseAnnotation.objects.create(
+        response=response,
+        evidence_rich=False,
+        sentiment=ResponseAnnotation.Sentiment.AGREEMENT,
+        human_reviewed=True,
     )
 
     details = pd.DataFrame([{"response_id": 10, "evidence_rich": "YES"}])
@@ -95,6 +133,8 @@ def test_assign_candidate_themes_persists_mapping_and_detail_detection():
     assert consultation.timestamp is not None
     assert annotation.evidence_rich is True
     assert annotation.sentiment == ResponseAnnotation.Sentiment.UNCLEAR
+    assert annotation.human_reviewed is False
+    assert ResponseAnnotation.objects.filter(response=response).count() == 1
 
 
 @pytest.mark.django_db

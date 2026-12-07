@@ -114,3 +114,25 @@ def test_v2_assign_themes_rejects_missing_selected_themes(
     consultation.refresh_from_db()
     assert consultation.stage == Consultation.Stage.FINALISING_THEMES
     assert consultation.running_job is None
+
+
+@pytest.mark.django_db
+def test_v2_assign_themes_treats_generic_theme_names_case_insensitively(
+    client, consultation, non_staff_user_token
+):
+    consultation.stage = Consultation.Stage.FINALISING_THEMES
+    consultation.save(update_fields=["stage"])
+    question = QuestionFactory(consultation=consultation, number=1, type="open", has_free_text=True)
+    SelectedThemeFactory(question=question, name=OTHER_THEME_NAME.lower())
+
+    with patch("consultations.api_v2.views.consultation.process_assign_themes.delay") as delay:
+        response = client.post(
+            assign_themes_url(consultation),
+            headers={"Authorization": f"Bearer {non_staff_user_token}"},
+        )
+
+    assert response.status_code == 400
+    delay.assert_not_called()
+    consultation.refresh_from_db()
+    assert consultation.stage == Consultation.Stage.FINALISING_THEMES
+    assert consultation.running_job is None
