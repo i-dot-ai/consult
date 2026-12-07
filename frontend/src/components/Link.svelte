@@ -19,7 +19,6 @@
     "duration-300",
     "focus-highlighted",
 
-    variant === "inline" && "text-primary",
     variant === "inline" && "hover:underline",
 
     variant === "block" && "block",
