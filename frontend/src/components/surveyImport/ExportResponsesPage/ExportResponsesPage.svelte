@@ -155,9 +155,9 @@
       </p>
       <p>
         Select Continue to try again. If it happens again,
-        <a href={`mailto:${Routes.SupportEmail}`} class="underline"
-          >contact support</a
-        >.
+        <a href={`mailto:${Routes.SupportEmail}`} class="underline">
+          contact support
+        </a>.
       </p>
     </Alert>
   </div>

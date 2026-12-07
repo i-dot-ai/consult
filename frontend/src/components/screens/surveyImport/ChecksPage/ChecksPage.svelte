@@ -132,9 +132,9 @@
   <table class="text-sm">
     <thead>
       <tr class="border-b border-surface-light-50">
-        <th class="pb-1 pr-8 text-left font-normal text-surface"
-          >Exported from</th
-        >
+        <th class="pb-1 pr-8 text-left font-normal text-surface">
+          Exported from
+        </th>
         <th class="pb-1 pr-8 text-left font-normal text-surface">Questions</th>
         <th class="pb-1 text-left font-normal text-surface">Responses start</th>
       </tr>
@@ -284,9 +284,9 @@ Addresses → delete, or keep the area name only</pre>
 
   <div class="rounded-xl border border-surface-light-50 bg-white p-7">
     <Title level={2}>
-      <span class="text-base font-medium text-surface-dark-50"
-        >Consult checks these when you upload</span
-      >
+      <span class="text-base font-medium text-surface-dark-50">
+        Consult checks these when you upload
+      </span>
     </Title>
     <p class="mt-1 text-sm leading-relaxed text-surface">
       No need to check these yourself.

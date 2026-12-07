@@ -187,9 +187,9 @@
                   highlighted={currStoryTab === story.name}
                   highlightVariant="light"
                 >
-                  <span class="w-full text-center"
-                    >{toTitleCase(story.name)}</span
-                  >
+                  <span class="w-full text-center">
+                    {toTitleCase(story.name)}
+                  </span>
                 </Button>
 
                 <hr />

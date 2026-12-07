@@ -104,8 +104,9 @@
                 <Tag>
                   <span
                     class="select-none bg-surface-light-95 text-xs text-surface-light-95"
-                    >skeleton</span
                   >
+                    skeleton
+                  </span>
                 </Tag>
               </div>
             {/each}

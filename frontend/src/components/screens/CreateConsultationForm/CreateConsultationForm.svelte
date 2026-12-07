@@ -78,8 +78,10 @@
       role="status"
     >
       {consultationName} is being set up. Monitor progress in the <Link
-        href={Routes.SupportQueue}>Django RQ dashboard</Link
-      >.
+        href={Routes.SupportQueue}
+      >
+        Django RQ dashboard
+      </Link>.
     </div>
   {/if}
 

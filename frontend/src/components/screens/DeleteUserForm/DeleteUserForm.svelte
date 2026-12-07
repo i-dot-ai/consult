@@ -50,10 +50,10 @@
       {errors.general}
     </small>
   {/if}
-  <Text
-    >Are you sure you want to delete this user:
-    <strong>{user.email}</strong>?</Text
-  >
+  <Text>
+    Are you sure you want to delete this user:
+    <strong>{user.email}</strong>?
+  </Text>
   <Button
     type="submit"
     variant="primary"

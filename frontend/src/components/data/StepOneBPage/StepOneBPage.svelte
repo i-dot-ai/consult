@@ -230,11 +230,11 @@
       />
     </div>
 
-    <small class={clsx(["block", "mt-4", "text-xs", "text-surface"])}
-      >As you review, note which questions are open (free-text) and which are
+    <small class={clsx(["block", "mt-4", "text-xs", "text-surface"])}>
+      As you review, note which questions are open (free-text) and which are
       closed (yes/no, multiple choice) — Consult will handle these differently
-      during analysis.</small
-    >
+      during analysis.
+    </small>
   </Panel>
 </section>
 

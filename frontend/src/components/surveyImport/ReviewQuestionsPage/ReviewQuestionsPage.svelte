@@ -287,8 +287,9 @@
 
 {#if saveError}
   <div class="mb-6" role="alert">
-    <Alert variant="error" onTimeout={() => (saveError = "")}>{saveError}</Alert
-    >
+    <Alert variant="error" onTimeout={() => (saveError = "")}>
+      {saveError}
+    </Alert>
   </div>
 {/if}
 

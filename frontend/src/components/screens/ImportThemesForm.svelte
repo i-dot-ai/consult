@@ -203,9 +203,9 @@
           {#each preview.questions as question (question.question_number)}
             <tr class="border-t hover:bg-surface-light-95">
               <td class="py-2 pr-2">{question.question_number}</td>
-              <td class="max-w-xs wrap-break-word py-2 pr-2"
-                >{question.question_text}</td
-              >
+              <td class="max-w-xs wrap-break-word py-2 pr-2">
+                {question.question_text}
+              </td>
               <td class="py-2 pr-2">
                 <span
                   class={clsx([
@@ -297,9 +297,9 @@
           {#each result.questions as question (question.question_number)}
             <tr class="border-t hover:bg-surface-light-95">
               <td class="py-2 pr-2">{question.question_number}</td>
-              <td class="max-w-xs wrap-break-word py-2 pr-2"
-                >{question.question_text}</td
-              >
+              <td class="max-w-xs wrap-break-word py-2 pr-2">
+                {question.question_text}
+              </td>
               <td class="py-2 pr-2">
                 <span
                   class={clsx([

@@ -329,15 +329,12 @@
               {/if}
             </td>
             <td class="py-2 pr-4">{question.responses}</td>
-            <td class="py-2 pr-4"
-              >{formatCount(question.responses_read, question.responses)}</td
-            >
-            <td class="py-2 pr-4"
-              >{formatCount(
-                question.responses_edited,
-                question.responses_read,
-              )}</td
-            >
+            <td class="py-2 pr-4">
+              {formatCount(question.responses_read, question.responses)}
+            </td>
+            <td class="py-2 pr-4">
+              {formatCount(question.responses_edited, question.responses_read)}
+            </td>
             <td class="py-2 pr-4">{formatF1(question.f1)}</td>
             <td class="py-2 pr-4">{formatF1(question.f1_all_themes)}</td>
           </tr>

@@ -232,8 +232,9 @@
       {@const person = row.user}
       {#if column.key === "email"}
         <span class="flex flex-wrap items-center gap-2 text-surface-dark-50">
-          <span>{person.email}{person.id === userData?.id ? " (you)" : ""}</span
-          >
+          <span>
+            {person.email}{person.id === userData?.id ? " (you)" : ""}
+          </span>
           {#if person.id === creatorId}
             <Tag>Creator</Tag>
           {/if}
