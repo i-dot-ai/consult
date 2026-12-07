@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from data_pipeline.find_themes import (
+    download_question_inputs,
     find_themes_for_question,
     process_consultation,
     process_question,
@@ -56,6 +57,37 @@ def offline_question():
 def _written_themes(output_directory: Path, question_directory: str) -> list[dict]:
     path = output_directory / question_directory / "clustered_themes.json"
     return json.loads(path.read_text())["theme_nodes"]
+
+
+@patch("data_pipeline.find_themes.boto3")
+@patch("data_pipeline.find_themes.settings")
+def test_download_question_inputs_copies_only_pipeline_files(settings, boto3, tmp_path: Path):
+    settings.AWS_BUCKET_NAME = "bucket"
+    settings.AWS_ACCOUNT_ID = "123456789012"
+    prefix = "app_data/consultations/code/inputs/question_part_1"
+    should_be_downloaded = ["question.json", "responses.jsonl", "themes.csv"]
+    should_not_be_downloaded = ["notes.txt", "export.xlsx"]
+    client = boto3.client.return_value
+    paginate = client.get_paginator.return_value.paginate
+    paginate.return_value = [
+        {
+            "Contents": [
+                {"Key": f"{prefix}/{name}"}
+                for name in should_be_downloaded + should_not_be_downloaded
+            ]
+        }
+    ]
+
+    download_question_inputs("code", tmp_path, "question_part_1")
+
+    paginate.assert_called_once_with(
+        Bucket="bucket", Prefix=f"{prefix}/", ExpectedBucketOwner="123456789012"
+    )
+    downloaded = {call.args[1]: call.args[2] for call in client.download_file.call_args_list}
+    assert downloaded == {
+        f"{prefix}/{name}": str(tmp_path / "inputs/question_part_1" / name)
+        for name in should_be_downloaded
+    }
 
 
 @patch("data_pipeline.find_themes.boto3")
