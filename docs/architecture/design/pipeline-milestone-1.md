@@ -19,27 +19,52 @@ Stage 2 (replacing RQ with Temporal) and job visibility (milestone 3) are out of
 | One worker pool on one queue | Two worker groups, so short jobs always have a free worker |
 | Worker count fixed (and reset on every deploy) | Worker scales on RQ queue depth |
 
+The whole flow after milestone 1, from set up to analysis. Each coordinator runs on `default`; each per-question
+job runs on `pipeline`. Every job reads from and writes to PostgreSQL, and nothing goes through S3.
+
 ```mermaid
-flowchart LR
-    subgraph before["Before"]
-        direction LR
-        A1[API] --> W1[RQ worker]
-        W1 -->|export inputs| S3[(S3)]
-        W1 -->|submit| B[AWS Batch]
-        B <--> S3
-        B -->|state change| EB[EventBridge]
-        EB --> L[Lambdas]
-        L -->|import job| W1
-        L --> SL1[Slack]
-        W1 --> DB1[(PostgreSQL)]
-    end
-    subgraph after["After milestone 1"]
-        direction LR
-        A2[API] --> W2[RQ workers]
-        W2 <--> DB2[(PostgreSQL)]
-        W2 --> SL2[Slack]
-    end
+flowchart TD
+    U1(["User uploads consultation"]) --> IMP["import_consultation<br/>(default)"]
+    IMP -->|"responses, embeddings"| DB[(PostgreSQL)]
+    IMP --> SETUP["stage: SETUP"]
+
+    SETUP --> U2(["User starts find themes"])
+    U2 -->|"stage → FINDING_THEMES"| FTC["process_find_themes<br/>coordinator (default)"]
+    FTC -->|"Slack: RUNNING"| SL[Slack]
+    FTC -->|"create, total = N questions"| RT1[("run tracker<br/>(Redis)")]
+    FTC --> FQ1["find themes: question 1<br/>(pipeline)"]
+    FTC --> FQ2["find themes: question 2<br/>(pipeline)"]
+    FTC --> FQN["find themes: question N<br/>(pipeline)"]
+    FQ1 & FQ2 & FQN -->|"candidate themes"| DB
+    FQ1 & FQ2 & FQN -->|"done / failed"| RT1
+    RT1 -->|"last job out"| FTF["finalise find themes"]
+    FTF -->|"Slack: SUCCEEDED / FAILED"| SL
+    FTF --> FIN["stage: FINALISING_THEMES"]
+
+    FIN --> U3(["User reviews and selects themes"])
+    U3 -->|"selected themes"| DB
+    U3 --> U4(["User starts assign themes"])
+    U4 -->|"stage → ASSIGNING_THEMES"| ATC["assign themes<br/>coordinator (default)"]
+    ATC -->|"Slack: RUNNING"| SL
+    ATC -->|"create, total = N questions"| RT2[("run tracker<br/>(Redis)")]
+    ATC --> AQ1["assign themes: question 1<br/>(pipeline)"]
+    ATC --> AQ2["assign themes: question 2<br/>(pipeline)"]
+    ATC --> AQN["assign themes: question N<br/>(pipeline)"]
+    AQ1 & AQ2 & AQN -->|"response annotations"| DB
+    AQ1 & AQ2 & AQN -->|"done / failed"| RT2
+    RT2 -->|"last job out"| ATF["finalise assign themes"]
+    ATF -->|"Slack: SUCCEEDED / FAILED"| SL
+    ATF --> AN["stage: ANALYSIS"]
 ```
+
+- **Coordinators** are short: they check the stage, pick the questions to process, create the run tracker and
+  enqueue one job per question. They hold a `default` worker for seconds, not hours.
+- **Per-question jobs** do the LLM work. They run concurrently, as many at once as there are pipeline workers,
+  and each writes its own results to the database when it finishes.
+- **The run tracker** counts finished questions. Only the job that finishes last runs the finalise step, so
+  the run ends exactly once whatever order the questions finish in.
+- **Finalise** moves the stage on and sends the Slack notification. If every question failed, it returns
+  the consultation to the previous stage instead and sends FAILED.
 
 ## Queues and workers
 
