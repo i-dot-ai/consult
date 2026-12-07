@@ -1,7 +1,8 @@
-"""
-RQ job wrappers for data pipeline operations.
+"""RQ job wrappers for data pipeline operations.
 
-These functions are designed to be executed asynchronously via RQ (Redis Queue).
+The active V2 find/assign jobs call ``database_pipeline`` so PostgreSQL is their
+source of truth. S3 import helpers remain in this module only for legacy result
+notifications and operational recovery while that compatibility path exists.
 """
 
 from dataclasses import dataclass
@@ -138,7 +139,11 @@ def complete_find_themes(
     user_id: int | str | None = None,
     model_name: str | None = None,
 ) -> None:
-    """Import a legacy S3 result and start candidate-theme mapping."""
+    """Import a legacy S3 result and start candidate-theme mapping.
+
+    This compatibility entry point is not used by the active V2 find worker,
+    which persists candidate themes through ``database_pipeline.find_themes``.
+    """
     consultation = Consultation.objects.get(code=consultation_code)
     allowed_stages = {Consultation.Stage.SETUP, Consultation.Stage.FINDING_THEMES}
     if consultation.stage not in allowed_stages:
@@ -160,7 +165,7 @@ def complete_find_themes(
     on_failure=reset_find_themes_after_worker_failure,
 )  # Theme discovery can run for several hours.
 def process_find_themes(consultation_id: UUID, user_id: int) -> str:
-    """Run theme discovery, persist its results, then start candidate-theme mapping."""
+    """Run database-backed discovery, then enqueue candidate-theme mapping."""
     rq_job = get_current_job()
     job_id = rq_job.id if rq_job else None
 
@@ -212,7 +217,7 @@ def process_assign_themes(
     assignment_target: AssignmentTarget = "selected_themes",
     model_name: str | None = None,
 ) -> str:
-    """Run either candidate or selected theme assignment.
+    """Run either candidate or selected database-backed theme assignment.
 
     Candidate assignment runs immediately after finding themes so representative
     responses are available while users finalise themes. Selected assignment runs

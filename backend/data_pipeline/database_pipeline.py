@@ -1,3 +1,12 @@
+"""Database-backed ThemeFinder orchestration for the active V2 worker pipeline.
+
+The legacy ``find_themes.py`` and ``assign_themes.py`` entry points preserve the
+file/S3 interchange contract used by older jobs. The similarly named functions
+in this module instead load ThemeFinder inputs from Django models and persist
+each question's result directly to PostgreSQL. Keeping this orchestration
+separate allows legacy S3 recovery paths to remain available during migration.
+"""
+
 import asyncio
 import datetime
 import os
@@ -42,6 +51,7 @@ def _record_run_timestamp(consultation: Consultation) -> None:
 
 
 def _load_responses(question: Question) -> pd.DataFrame:
+    """Build ThemeFinder response input directly from persisted response rows."""
     responses = []
     for response in question.response_set.select_related("respondent"):
         text = response.text if response.text is not None else response.free_text
@@ -54,6 +64,11 @@ def _load_responses(question: Question) -> pd.DataFrame:
 def _load_themes(
     question: Question, assignment_target: AssignmentTarget
 ) -> tuple[pd.DataFrame, dict[str, CandidateTheme | SelectedTheme]]:
+    """Build assignment input and retain a direct topic ID to model mapping.
+
+    The direct mapping avoids matching ThemeFinder output back to database rows
+    by theme name, which is ambiguous when a question contains duplicate names.
+    """
     model = CandidateTheme if assignment_target == "candidate_themes" else SelectedTheme
     themes = list(model.objects.filter(question=question).order_by("created_at"))
     theme_lookup = {chr(65 + index): theme for index, theme in enumerate(themes)}
@@ -73,6 +88,12 @@ def _load_themes(
 
 
 def _assignment_already_persisted(question: Question, assignment_target: AssignmentTarget) -> bool:
+    """Return whether a retry can skip this question without another LLM call.
+
+    Output is complete only when every eligible response has an annotation that
+    is at least as new as the latest relevant theme. Selected assignment also
+    requires every selected theme to have its ThemeFinder key persisted.
+    """
     response_count = question.get_non_empty_responses().count()
     if response_count == 0:
         return False
@@ -130,7 +151,12 @@ def _send_quality_notification_best_effort(
 
 
 def find_themes(consultation: Consultation, model_name: str) -> None:
-    """Find themes and commit each question's complete result independently."""
+    """Run database-backed theme discovery for the active V2 worker.
+
+    Unlike ``data_pipeline.find_themes.find_themes``, this function performs no
+    S3 or temporary-file interchange. It loads responses from Django and commits
+    candidate themes after each question so successful work survives retries.
+    """
     _record_run_timestamp(consultation)
     llm = _llm(model_name)
     failed_questions = []
@@ -188,6 +214,7 @@ def _persist_assignments(
     mappings_df: pd.DataFrame,
     assignment_target: AssignmentTarget,
 ) -> None:
+    """Persist one question's candidate or selected assignment atomically."""
     mappings = [
         ThemeMappingInput(themefinder_id=row["response_id"], theme_keys=row["labels"])
         for _, row in mappings_df.iterrows()
@@ -245,7 +272,13 @@ def _persist_assignments(
 def assign_themes(
     consultation: Consultation, model_name: str, assignment_target: AssignmentTarget
 ) -> None:
-    """Assign themes and commit each question's complete result independently."""
+    """Run database-backed theme assignment for the active V2 worker.
+
+    Unlike ``data_pipeline.assign_themes.assign_themes``, this function reads
+    responses and themes from Django and writes mappings, evidence detection and
+    annotations directly to the database. Completed questions are skipped on a
+    retry to avoid repeating LLM work.
+    """
     _record_run_timestamp(consultation)
     llm = _llm(model_name)
     failed_questions = []
