@@ -30,7 +30,7 @@ dependencies = [
   "pytest-random-order>=1.2.0",
   "sentry-sdk[django,redis,rq]>=2.75.0",
   "themefinder",
-  "urllib3>=2.0.0",
+  "urllib3>=2.8.0",
   "werkzeug==3.1.9",
 ]
 
