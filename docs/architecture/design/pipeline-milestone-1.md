@@ -41,19 +41,6 @@ flowchart LR
     end
 ```
 
-## Tickets
-
-| Ticket | What it delivers |
-|---|---|
-| PRO-1033 / PRO-1034 | Find themes and assign themes move from Batch into backend RQ jobs, logic unchanged |
-| PRO-1055 | Jobs stop reading and writing S3; anything only held in S3 gets a home in the database; results are written as each piece finishes |
-| PRO-1056 | Consultation data is no longer exported to S3 after set up |
-| PRO-1036 / PRO-1037 | Find themes and assign themes run as one job per question |
-| PRO-1035 / PRO-1119 | Slack notifications from the worker; Batch, Lambda and EventBridge infrastructure removed |
-| PRO-1038 / PRO-1040 / PRO-1049 / PRO-1126 | Worker sized for the heavier jobs and autoscaled on RQ queue depth |
-| PRO-1039 | A load test any team member can run |
-| PRO-1113 | Merges to `main` deploy to preprod only, so changes get tested before prod |
-
 ## Queues and workers
 
 Long-running per-question jobs go on a dedicated `pipeline` queue. Everything else (imports, exports, clones,
