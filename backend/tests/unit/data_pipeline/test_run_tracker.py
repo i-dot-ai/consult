@@ -60,8 +60,7 @@ def test_each_job_gets_its_own_pickled_copy_but_they_share_the_counters(run):
 
 
 def test_keys_expire(run):
-    run.mark_done("a")
-    run.mark_failed("a")
+    run.mark_done("a", failed=True)
     for key in (run._total_key, run._done_key, run._failed_key):
         # Close to the full TTL, so a missing or far-too-short expiry both fail.
         assert TTL_SECONDS - 60 < run.connection.ttl(key) <= TTL_SECONDS
@@ -70,14 +69,14 @@ def test_keys_expire(run):
 def test_failed_jobs_are_listed_once_and_sorted(run):
     assert run.failed_items() == []
     for job in ("b", "a", "b"):
-        run.mark_failed(job)
+        run.mark_done(job, failed=True)
     assert run.failed_items() == ["a", "b"]
 
 
 def test_all_failed_only_when_every_job_has_failed(run):
     for job in "aabc":
         assert not run.all_failed()
-        run.mark_failed(job)  # repeats don't count twice
+        run.mark_done(job, failed=True)  # repeats don't count twice
     assert run.all_failed()
 
 
@@ -87,15 +86,20 @@ def test_reporting_runs_on_last_only_for_the_final_job(run):
         with run.reporting(job, lambda: calls.append("final")):
             assert calls == []
     assert calls == ["final"]
+    assert run.failed_items() == []
 
 
-def test_reporting_still_reports_when_the_block_raises(run):
-    calls = []
+@pytest.mark.parametrize("error", [RuntimeError, SystemExit])  # SystemExit: warm shutdown
+def test_reporting_marks_a_raising_block_failed_before_on_last_runs(run, error):
+    seen_by_on_last = []
     run.mark_done("a")
     run.mark_done("b")
-    with pytest.raises(RuntimeError), run.reporting("c", lambda: calls.append("final")):
-        raise RuntimeError("boom")
-    assert calls == ["final"]
+    with (
+        pytest.raises(error),
+        run.reporting("c", lambda: seen_by_on_last.extend(run.failed_items())),
+    ):
+        raise error()
+    assert seen_by_on_last == ["c"]
 
 
 def test_reporting_then_report_done_for_the_same_job_fires_once(run):
@@ -112,7 +116,6 @@ def test_reporting_then_report_done_for_the_same_job_fires_once(run):
 
 
 def test_clear_removes_the_run(run):
-    run.mark_done("a")
-    run.mark_failed("a")
+    run.mark_done("a", failed=True)
     run.clear()
     assert run.connection.exists(run._total_key, run._done_key, run._failed_key) == 0
