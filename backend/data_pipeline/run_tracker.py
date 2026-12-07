@@ -12,7 +12,7 @@ from uuid import UUID, uuid4
 
 from django_rq import get_connection
 
-# Must outlive the longest run, but expire so abandoned runs don't leak keys.
+# Must outlive the longest run, but expire after 1 week so that abandoned runs don't leak keys.
 TTL_SECONDS = 7 * 24 * 3600
 
 
