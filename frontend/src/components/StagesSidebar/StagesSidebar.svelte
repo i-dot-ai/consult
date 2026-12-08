@@ -30,6 +30,8 @@
 
   <ul class="flex flex-col gap-4 mt-4">
     {#each items as item, i (i)}
+      {@const displayNumber = i + 1}
+
       <li class="flex items-center gap-2">
         <div class={clsx([
           "rounded-full w-6 h-6 flex items-center justify-center",
@@ -44,7 +46,7 @@
               </MaterialIcon>
             </div>
           {:else}
-            <span data-testid={`number-display-${i + 1}`}>{i + 1}</span>
+            <span data-testid={`number-display-${displayNumber}`}>{displayNumber}</span>
           {/if}
         </div>
 
