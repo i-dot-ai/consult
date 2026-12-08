@@ -1,6 +1,4 @@
 import asyncio
-import datetime
-import os
 from typing import Literal
 
 import pandas as pd
@@ -8,7 +6,6 @@ import structlog
 from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
-from themefinder.llm import OpenAILLM
 from themefinder.tasks import detail_detection, theme_mapping
 
 from consultations.models import (
@@ -19,27 +16,14 @@ from consultations.models import (
     SelectedTheme,
 )
 from data_pipeline.models import DetailDetectionInput, ThemeMappingInput
+from data_pipeline.runtime import create_llm as _llm
+from data_pipeline.runtime import load_responses as _load_responses
+from data_pipeline.runtime import record_run_timestamp as _record_run_timestamp
 from data_pipeline.sync.candidate_themes import _import_candidate_theme_responses
 from data_pipeline.sync.response_annotations import _import_response_annotations
 
 logger = settings.LOGGER
 AssignmentTarget = Literal["selected_themes", "candidate_themes"]
-
-
-def _record_run_timestamp(consultation: Consultation) -> None:
-    consultation.timestamp = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d_%H-%M-%S-%f")
-    consultation.save(update_fields=["timestamp"])
-
-
-def _load_responses(question: Question) -> pd.DataFrame:
-    """Build ThemeFinder response input directly from persisted response rows."""
-    responses = []
-    for response in question.response_set.select_related("respondent"):
-        text = response.text if response.text is not None else response.free_text
-        if not text or response.respondent.themefinder_id is None:
-            continue
-        responses.append({"response_id": response.respondent.themefinder_id, "response": text})
-    return pd.DataFrame(responses, columns=["response_id", "response"])
 
 
 def _load_themes(
@@ -76,23 +60,15 @@ def _assignment_already_persisted(question: Question, assignment_target: Assignm
     latest_theme = theme_model.objects.filter(question=question).order_by("-modified_at").first()
     if latest_theme is None:
         return False
+    latest_input_change = max(latest_theme.modified_at, question.modified_at)
     annotations_are_current = not ResponseAnnotation.objects.filter(
-        response__question=question, modified_at__lt=latest_theme.modified_at
+        response__question=question, modified_at__lt=latest_input_change
     ).exists()
     if assignment_target == "candidate_themes":
         return annotations_are_current
     return (
         annotations_are_current
         and not SelectedTheme.objects.filter(question=question, key__isnull=True).exists()
-    )
-
-
-def _llm(model_name: str) -> OpenAILLM:
-    return OpenAILLM(
-        model=model_name,
-        request_kwargs={"temperature": 0},
-        base_url=os.environ["LLM_GATEWAY_URL"],
-        api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
     )
 
 

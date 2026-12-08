@@ -10,7 +10,6 @@ from django.conf import settings
 from django.db import transaction
 from openai import OpenAI
 from themefinder.advanced_tasks.theme_clustering_agent import ThemeClusteringAgent
-from themefinder.llm import OpenAILLM
 from themefinder.models import ThemeNode
 from themefinder.tasks import theme_condensation, theme_generation, theme_refinement
 from themefinder.themeset_rules import (
@@ -19,20 +18,12 @@ from themefinder.themeset_rules import (
 )
 
 from consultations.models import Question
+from data_pipeline.runtime import create_llm
+from data_pipeline.runtime import load_responses as _load_responses
 from data_pipeline.sync.candidate_themes import _import_candidate_themes_for_question
 
 logger = settings.LOGGER
 http = urllib3.PoolManager()
-
-def _load_responses(question: Question) -> pd.DataFrame:
-    responses = []
-    for response in question.response_set.select_related("respondent"):
-        text = response.text if response.text is not None else response.free_text
-        if not text or response.respondent.themefinder_id is None:
-            continue
-        responses.append({"response_id": response.respondent.themefinder_id, "response": text})
-    return pd.DataFrame(responses, columns=["response_id", "response"])
-
 
 async def generate_themes(question: str, responses_df: pd.DataFrame, llm) -> pd.DataFrame:
     """Generate, condense, and refine themes for a question's responses.
@@ -168,17 +159,7 @@ def _send_quality_notification(
         )
 
 
-def _make_llm(model_name: str) -> OpenAILLM:
-    """Build the LLM client in one place so every question job is configured identically."""
-    return OpenAILLM(
-        model=model_name,
-        request_kwargs={"temperature": 0},
-        base_url=os.environ["LLM_GATEWAY_URL"],
-        api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
-    )
-
-
-async def process_question(question: Question, responses_df: pd.DataFrame, llm: OpenAILLM) -> list[ThemeNode]:
+async def process_question(question: Question, responses_df: pd.DataFrame, llm) -> list[ThemeNode]:
     """Find themes for one database question; persistence is handled by the caller."""
     refined = await generate_themes(question.text, responses_df, llm)
     themes: list[ThemeNode]
@@ -205,7 +186,7 @@ def find_themes_for_question(question_id: UUID, model_name: str) -> None:
         )
         return
     with structlog.contextvars.bound_contextvars(question_id=str(question.id)):
-        themes = asyncio.run(process_question(question, responses_df, _make_llm(model_name)))
+        themes = asyncio.run(process_question(question, responses_df, create_llm(model_name)))
         with transaction.atomic():
             _import_candidate_themes_for_question(question, themes)
         try:
