@@ -1,7 +1,7 @@
-import StagesSidebar, { type Item } from "./StagesSidebar.svelte";
+import StagesSidebar, { type StagesSidebarItem } from "./StagesSidebar.svelte";
 
 let title = $state("Stages of this consultation");
-let items: Item[] = $state([
+let items: StagesSidebarItem[] = $state([
     {
         text: "Data set-up",
         status: "done",

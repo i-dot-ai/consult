@@ -6,7 +6,7 @@
   import Title from "../Title.svelte";
   import Link from "../Link.svelte";
 
-  export interface Item {
+  export interface StagesSidebarItem {
     text: string;
     status: "done" | "current" | "future";
     url?: string;
@@ -14,7 +14,7 @@
 
   export interface Props {
     title: string;
-    items: Item[];
+    items: StagesSidebarItem[];
   }
 
   let {
@@ -25,7 +25,7 @@
 
 <div>
   <Title level={2}>
-    <span class="text-surface">{title}</span>
+    <span class="text-surface whitespace-nowrap">{title}</span>
   </Title>
 
   <ul class="flex flex-col gap-4 mt-4">

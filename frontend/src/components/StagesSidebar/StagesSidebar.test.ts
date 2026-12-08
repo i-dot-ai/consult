@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/svelte";
 
-import StagesSidebar, { type Item } from "./StagesSidebar.svelte";
+import StagesSidebar, { type StagesSidebarItem } from "./StagesSidebar.svelte";
 
 
 describe("StagesSidebar", () => {
-  const TEST_DATA: { title: string, items: Item[] } = {
+  const TEST_DATA: { title: string, items: StagesSidebarItem[] } = {
     title: "Test Title",
     items: [
       {
