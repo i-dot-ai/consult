@@ -43,7 +43,9 @@ def test_filtered_question_recounts_answers_for_the_filtered_respondents(
         {"id": "Red", "text": "Red", "response_count": 1},
     ]
     assert data["multi_choice_response_count"] == 1
-    assert data["total_response_count"] == 1
+    # total_response_count remains the unfiltered total even when the question
+    # counts are recalculated for filtered responses.
+    assert data["total_response_count"] == 3
 
 
 def test_question_list_carries_answer_counts(client, staff_user_token, closed_answers):
