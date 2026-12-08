@@ -294,21 +294,6 @@ class Question(UUIDPrimaryKeyModel, TimeStampedModel):
 
     def calculate_response_counts(self, responses=None):
         """Calculate response counts from a queryset. Defaults to all responses for this question."""
-        # total_response_count should always represent the total answers to this
-        # question, regardless of dashboard filters. When a filtered queryset is
-        # passed, we still want total_response_count to remain the unfiltered
-        # denormalised total.
-        if responses is not None:
-            unfiltered_respondents = self.response_set.values("respondent_id").distinct()
-            if self.answers_question_id not in (None, self.id):
-                # Either part of a hybrid counts as answering it
-                unfiltered_respondents = unfiltered_respondents.union(
-                    self.answer_rows().values("respondent_id").distinct()
-                )
-            self.total_response_count = unfiltered_respondents.count()
-            if self.has_multiple_choice and not self.has_free_text:
-                self.total_response_count = self.answer_rows().values("respondent_id").distinct().count()
-
         filtered_respondent_ids = None if responses is None else responses.values("respondent_id")
         if responses is None:
             responses = self.response_set.all()
@@ -334,8 +319,8 @@ class Question(UUIDPrimaryKeyModel, TimeStampedModel):
         )
 
         # total_response_count is the overall response count for the question.
-        # If we were passed a filtered queryset, total_response_count was set to
-        # the unfiltered total above and should not be overwritten.
+        # When a filtered queryset is passed in, total_response_count should keep
+        # the denormalised (unfiltered) value already loaded from the DB.
         if filtered_respondent_ids is None:
             # For free-text questions this is the raw respondent row count; for multi-choice-only
             # questions we use the number of responses with at least one selected option.
