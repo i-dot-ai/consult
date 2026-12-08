@@ -237,8 +237,7 @@ def finalise_find_themes(run: RunTracker) -> None:
 def _question_job_died(rq_job, connection, exception_type, value, traceback):
     """Count questions killed by a timeout or lost worker, whose own `finally` never ran."""
     run, question_directory = rq_job.args
-    run.mark_failed(question_directory)
-    run.report_done(question_directory, partial(finalise_find_themes, run))
+    run.report_done(question_directory, partial(finalise_find_themes, run), failed=True)
 
 
 # shortcut: a worker killed outright (e.g. by a deploy mid-run) is only noticed by rq after
@@ -246,9 +245,10 @@ def _question_job_died(rq_job, connection, exception_type, value, traceback):
 # sweep, or shorten the timeout once real question durations are known.
 @job("pipeline", timeout=86400, on_failure=_question_job_died)  # One question can take hours.
 def process_find_themes_question(run: RunTracker, question_directory: str) -> None:
-    """Find themes for one question; a failure is logged and leaves that question out.
+    """Find themes for one question; a failure leaves that question out of the run.
 
-    Swallowing the error keeps one bad question from sinking the rest of the run.
+    The error is re-raised so the question shows as a failed rq job; other questions are
+    separate jobs, so they carry on regardless.
     """
     context = run.context
     with run.reporting(question_directory, partial(finalise_find_themes, run)):
@@ -263,7 +263,7 @@ def process_find_themes_question(run: RunTracker, question_directory: str) -> No
                 question_directory=question_directory,
                 run=run,
             )
-            run.mark_failed(question_directory)
+            raise
 
 
 @job(
