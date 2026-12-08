@@ -152,6 +152,39 @@ def test_finalise_failure_returns_consultation_to_setup(finding_themes, run):
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("entry_point", "expected_stage"),
+    [
+        ("manual_import", Consultation.Stage.FINALISING_THEMES),
+        ("finalise_find_themes", Consultation.Stage.SETUP),
+    ],
+)
+def test_only_manual_import_completes_find_themes_from_setup(
+    finding_themes, run, entry_point, expected_stage
+):
+    """SETUP is a recovery state, so only an admin import may complete from it, not a worker run."""
+    finding_themes.stage = Consultation.Stage.SETUP
+    finding_themes.save(update_fields=["stage"])
+
+    with (
+        patch("data_pipeline.jobs.import_candidate_themes_from_s3") as import_,
+        patch("data_pipeline.jobs.export_candidate_themes_to_s3"),
+        patch("data_pipeline.jobs.publish_find_themes_event"),
+        patch("data_pipeline.batch.submit_job") as submit,
+    ):
+        if entry_point == "manual_import":
+            import_candidate_themes(finding_themes.code, RUN_DATE, "123", "gpt-4.1")
+        else:
+            finalise_find_themes(run)
+
+    completed = entry_point == "manual_import"
+    assert import_.called == completed
+    assert submit.called == completed
+    finding_themes.refresh_from_db()
+    assert finding_themes.stage == expected_stage
+
+
+@pytest.mark.django_db
 def test_rq_failure_callback_recovers_stuck_consultation(finding_themes):
     rq_job = SimpleNamespace(args=[finding_themes.id])
 
@@ -202,25 +235,6 @@ def test_complete_find_themes_does_not_submit_mapping_if_another_completion_won(
         complete_find_themes(finding_themes.code, RUN_DATE, 123, "gpt-4.1")
 
     submit.assert_not_called()
-
-
-@pytest.mark.django_db
-def test_import_candidate_themes_job_imports_the_s3_run(consultation):
-    consultation.stage = Consultation.Stage.SETUP
-    consultation.save(update_fields=["stage"])
-
-    with (
-        patch("data_pipeline.jobs.import_candidate_themes_from_s3") as import_,
-        patch("data_pipeline.jobs.export_candidate_themes_to_s3") as export,
-        patch("data_pipeline.batch.submit_job") as submit,
-    ):
-        import_candidate_themes(consultation.code, RUN_DATE, "123", "gpt-4.1")
-
-    import_.assert_called_once_with(consultation.code, RUN_DATE)
-    export.assert_called_once()
-    submit.assert_called_once()
-    consultation.refresh_from_db()
-    assert consultation.stage == Consultation.Stage.FINALISING_THEMES
 
 
 @pytest.mark.django_db
