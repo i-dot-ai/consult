@@ -21,6 +21,8 @@ from themefinder.themeset_rules import (
     rule_3_semantic_similarity_must_be_less_than_90pc_slack,
 )
 
+from data_pipeline.models import PipelineRun
+
 logger = settings.LOGGER
 http = urllib3.PoolManager()
 
@@ -257,7 +259,7 @@ def _send_quality_notification(
 
 async def process_consultation(
     consultation_directory: Path, consultation_code: str, model_name: str, run_date: str
-) -> Path:
+) -> tuple[Path, list[str]]:
     """Generate and validate themes for every free-text question in a consultation.
 
     Closed and multiple-choice questions are skipped. Each successful question is
@@ -272,7 +274,8 @@ async def process_consultation(
         run_date: Unique prefix identifying this find-themes run.
 
     Returns:
-        The local run-specific directory containing per-question output files.
+        The local run-specific directory containing per-question output files, and
+        the names of the question directories that failed and were skipped.
     """
     llm = OpenAILLM(
         model=model_name,
@@ -335,10 +338,10 @@ async def process_consultation(
             "Skipped questions: {skipped_questions}",
             skipped_questions=skipped_questions,
         )
-    return output_directory
+    return output_directory, skipped_questions
 
 
-def find_themes(consultation_code: str, model_name: str) -> str:
+def find_themes(consultation_code: str, model_name: str) -> PipelineRun:
     """Run theme discovery locally in the worker and upload its outputs to S3.
 
     Inputs are downloaded into a temporary directory and removed after processing.
@@ -350,15 +353,15 @@ def find_themes(consultation_code: str, model_name: str) -> str:
         model_name: LLM Gateway model used by ThemeFinder.
 
     Returns:
-        The unique S3 run prefix containing the uploaded outputs.
+        The unique S3 run prefix containing the uploaded outputs and the skipped questions.
     """
     # A unique run prefix prevents retries from importing stale files from an earlier run.
     run_date = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d_%H-%M-%S-%f")
     with tempfile.TemporaryDirectory(prefix=f"find-themes-{consultation_code}-") as temporary:
         consultation_directory = Path(temporary) / consultation_code
         download_consultation_inputs(consultation_code, consultation_directory)
-        output_directory = asyncio.run(
+        output_directory, skipped_questions = asyncio.run(
             process_consultation(consultation_directory, consultation_code, model_name, run_date)
         )
         upload_find_themes_outputs(consultation_code, run_date, output_directory)
-    return run_date
+    return PipelineRun(run_date=run_date, skipped_questions=skipped_questions)
