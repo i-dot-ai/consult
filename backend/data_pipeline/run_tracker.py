@@ -116,7 +116,11 @@ class RunTracker:
         return total is not None and int(total) > 0 and failed_count == int(total)
 
     def report_done(self, item: str, on_last: Callable[[], None], failed: bool = False) -> None:
-        """Mark an item finished and run ``on_last`` if it was the final one."""
+        """Mark an item finished and run ``on_last`` if it was the final one.
+
+        ``on_last`` gets one chance: if it raises, no later report can complete the run, so it
+        must leave the run in a state users can recover from (see ADR-0017, negative consequence 6).
+        """
         if self.mark_done(item, failed=failed):
             logger.info("Run {run_id} complete; {item} was last", run_id=self.run_id, item=item)
             on_last()
