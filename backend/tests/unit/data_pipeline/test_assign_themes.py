@@ -210,3 +210,36 @@ def test_assign_selected_themes_retry_reprocesses_an_edited_theme():
         assign_themes(consultation, consultation.model_name, "selected_themes")
 
     process.assert_awaited_once()
+
+
+@pytest.mark.django_db
+def test_assign_selected_themes_retry_reprocesses_after_theme_deletion():
+    consultation = ConsultationFactory(stage=Consultation.Stage.ASSIGNING_THEMES)
+    question = QuestionFactory(consultation=consultation, number=1)
+    response = create_response(question, 10, "Response")
+    retained_theme = SelectedTheme.objects.create(
+        question=question, name="Access", description="Access", key="A"
+    )
+    deleted_theme = SelectedTheme.objects.create(
+        question=question, name="Cost", description="Cost", key="B"
+    )
+    annotation = ResponseAnnotation.objects.create(
+        response=response,
+        evidence_rich=True,
+        sentiment=ResponseAnnotation.Sentiment.UNCLEAR,
+    )
+    annotation.themes.add(retained_theme, deleted_theme)
+    deleted_theme.delete()
+    details = pd.DataFrame([{"response_id": 10, "evidence_rich": "YES"}])
+    mappings = pd.DataFrame([{"response_id": 10, "labels": ["A"]}])
+
+    with (
+        patch("data_pipeline.assign_themes._llm"),
+        patch(
+            "data_pipeline.assign_themes._assign_themes_for_question",
+            new=AsyncMock(return_value=(details, mappings)),
+        ) as process,
+    ):
+        assign_themes(consultation, consultation.model_name, "selected_themes")
+
+    process.assert_awaited_once()

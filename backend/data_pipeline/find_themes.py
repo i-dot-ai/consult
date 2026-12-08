@@ -1,5 +1,4 @@
 import asyncio
-import datetime
 import json
 import os
 
@@ -10,7 +9,6 @@ from django.conf import settings
 from django.db import transaction
 from openai import OpenAI
 from themefinder.advanced_tasks.theme_clustering_agent import ThemeClusteringAgent
-from themefinder.llm import OpenAILLM
 from themefinder.models import ThemeNode
 from themefinder.tasks import theme_condensation, theme_generation, theme_refinement
 from themefinder.themeset_rules import (
@@ -19,26 +17,13 @@ from themefinder.themeset_rules import (
 )
 
 from consultations.models import CandidateTheme, Consultation, Question
+from data_pipeline.runtime import create_llm as _llm
+from data_pipeline.runtime import load_responses as _load_responses
+from data_pipeline.runtime import record_run_timestamp as _record_run_timestamp
 from data_pipeline.sync.candidate_themes import _import_candidate_themes_for_question
 
 logger = settings.LOGGER
 http = urllib3.PoolManager()
-
-
-def _record_run_timestamp(consultation: Consultation) -> None:
-    consultation.timestamp = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d_%H-%M-%S-%f")
-    consultation.save(update_fields=["timestamp"])
-
-
-def _load_responses(question: Question) -> pd.DataFrame:
-    """Build ThemeFinder input directly from persisted response rows."""
-    responses = []
-    for response in question.response_set.select_related("respondent"):
-        text = response.text if response.text is not None else response.free_text
-        if not text or response.respondent.themefinder_id is None:
-            continue
-        responses.append({"response_id": response.respondent.themefinder_id, "response": text})
-    return pd.DataFrame(responses, columns=["response_id", "response"])
 
 
 async def generate_themes(question: str, responses_df: pd.DataFrame, llm) -> pd.DataFrame:
@@ -173,15 +158,6 @@ def _send_quality_notification(
         logger.error(
             "ThemeFinder Slack notification failed with status {status}", status=response.status
         )
-
-
-def _llm(model_name: str) -> OpenAILLM:
-    return OpenAILLM(
-        model=model_name,
-        request_kwargs={"temperature": 0},
-        base_url=os.environ["LLM_GATEWAY_URL"],
-        api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
-    )
 
 
 async def _find_themes_for_question(
