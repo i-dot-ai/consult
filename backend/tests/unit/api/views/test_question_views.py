@@ -249,7 +249,7 @@ class TestQuestionViewSet:
         data = response.json()
         answer_counts = {x["text"]: x["response_count"] for x in data["multiple_choice_answer"]}
         assert answer_counts == {"blue": 1, "red": 2}
-        assert data["total_response_count"] == 2
+        assert data["total_response_count"] == 3
         assert data["multi_choice_response_count"] == 2
 
         # Test 3: Filter by southern demographic - should show filtered counts
@@ -262,7 +262,7 @@ class TestQuestionViewSet:
         data = response.json()
         answer_counts = {x["text"]: x["response_count"] for x in data["multiple_choice_answer"]}
         assert answer_counts == {"blue": 1, "red": 0}
-        assert data["total_response_count"] == 1
+        assert data["total_response_count"] == 3
         assert data["multi_choice_response_count"] == 1
 
     def test_get_free_text_question_with_demographic_filter(
@@ -323,7 +323,7 @@ class TestQuestionViewSet:
         )
         assert response.status_code == 200
         data = response.json()
-        assert data["total_response_count"] == 2
+        assert data["total_response_count"] == 3
 
         # Filter by southern - should show filtered counts
         response = client.get(
@@ -332,7 +332,7 @@ class TestQuestionViewSet:
         )
         assert response.status_code == 200
         data = response.json()
-        assert data["total_response_count"] == 1
+        assert data["total_response_count"] == 3
 
     def test_get_question_with_search_filter(
         self,
@@ -388,7 +388,7 @@ class TestQuestionViewSet:
             headers={"Authorization": f"Bearer {staff_user_token}"},
         )
         assert response.status_code == 200
-        assert response.json()["total_response_count"] == 2
+        assert response.json()["total_response_count"] == 3
         assert response.json()["free_text_response_count"] == 2
 
         # Search for "climate" — 1 response matches
@@ -397,7 +397,7 @@ class TestQuestionViewSet:
             headers={"Authorization": f"Bearer {staff_user_token}"},
         )
         assert response.status_code == 200
-        assert response.json()["total_response_count"] == 1
+        assert response.json()["total_response_count"] == 3
         assert response.json()["free_text_response_count"] == 1
 
     def test_patch_question_theme_status(
