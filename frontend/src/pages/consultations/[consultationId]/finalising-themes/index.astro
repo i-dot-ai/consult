@@ -1,11 +1,14 @@
 ---
 import Layout from "../../../../layouts/Layout.astro";
+import WithAside from "../../../../layouts/WithAside.astro";
 
 import FinalisingThemesArchive from "../../../../components/screens/FinalisingThemesArchive/FinalisingThemesArchive.svelte";
 import Section from "../../../../components/Section/Section.svelte";
 import type { AstroGlobalRuntime } from "../../../../global/types";
 import { buildResponse, fetchBackendApi } from "../../../../global/api";
 import { getApiConsultationUrl } from "../../../../global/routes";
+import StagesSidebar from "../../../../components/StagesSidebar/StagesSidebar.svelte";
+import { type StagesSidebarItem } from "../../../../components/StagesSidebar/StagesSidebar.svelte";
 
 const { consultationId } = (Astro as unknown as AstroGlobalRuntime).params;
 
@@ -15,13 +18,27 @@ const { error: consultationError, status: consultationStatus } =
 if (consultationError) {
   return buildResponse(consultationStatus);
 }
+
+const stagesItems: StagesSidebarItem[] = [
+  { text: "Data set-up", status: "future" },
+  { text: "Finding themes", status: "future" },
+  { text: "Finalising themes", status: "future" },
+  { text: "Assigning themes", status: "future" },
+  { text: "Analysis", status: "future" },
+];
 ---
 
 <Layout>
-  <Section>
-    <FinalisingThemesArchive
-      client:only="svelte"
-      consultationId={consultationId || ""}
-    />
-  </Section>
+  <WithAside>
+    <div slot="aside">
+      <StagesSidebar title="Stages of this consultation" items={stagesItems} />
+    </div>
+
+    <Section>
+      <FinalisingThemesArchive
+        client:only="svelte"
+        consultationId={consultationId || ""}
+      />
+    </Section>
+  </WithAside>
 </Layout>
