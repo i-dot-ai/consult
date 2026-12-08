@@ -177,6 +177,12 @@ exports[`StoriesDisplay > should match snapshot 1`] = `
               >
                 Alert
               </a>
+              <a
+                class="block w-full h-full ml-2 px-2 py-1 rounded-lg transition-colors hover:bg-surface-light-95 text-surface hover:text-primary focus-highlighted"
+                href="/stories?selected=StagesSidebar"
+              >
+                StagesSidebar
+              </a>
               
               <!---->
             </div>

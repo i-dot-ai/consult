@@ -38,18 +38,18 @@
           item.status === "future" && "bg-white text-surface border border-surface",
         ])}>
           {#if item.status === "done"}
-            <div class="bg-success rounded-full w-6 h-6 flex items-center justify-center">
+            <div class="bg-success rounded-full w-6 h-6 flex items-center justify-center" data-testid="check-icon">
               <MaterialIcon color="fill-white" size="1.1rem">
                 <Check />
               </MaterialIcon>
             </div>
           {:else}
-            <span>{i + 1}</span>
+            <span data-testid={`number-display-${i + 1}`}>{i + 1}</span>
           {/if}
         </div>
 
         {#if item.url && item.status === "done"}
-          <Link href={item.url} ariaLabel={`Go to ${item.url}`}>
+          <Link href={item.url}>
             {item.text}
           </Link>
         {:else}
