@@ -1,0 +1,35 @@
+import StagesSidebar, { type Item } from "./StagesSidebar.svelte";
+
+let title = $state("Stages of this consultation");
+let items: Item[] = $state([
+    {
+        text: "Data set-up",
+        status: "done",
+    },
+    {
+        text: "Finding themes",
+        status: "done",
+    },
+    {
+        text: "Finalising themes",
+        status: "current",
+    },
+    {
+        text: "Assigning themes",
+        status: "future",
+    },
+    {
+        text: "Analysis",
+        status: "future",
+    },
+]);
+
+export default {
+  name: "StagesSidebar",
+  component: StagesSidebar,
+  props: [
+    { name: "title", value: title, type: "text" },
+    { name: "items", value: items, type: "json" },
+  ],
+  stories: [],
+};
