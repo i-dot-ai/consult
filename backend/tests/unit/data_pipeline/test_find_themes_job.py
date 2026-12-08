@@ -67,7 +67,8 @@ def test_run_completes_with_the_themes_that_were_found_when_only_some_questions_
         patch("data_pipeline.jobs.publish_find_themes_event") as publish,
         patch("data_pipeline.jobs.logger") as logger,
     ):
-        process_find_themes_question(run, "question_part_1")
+        with pytest.raises(RuntimeError, match="LLM unavailable"):
+            process_find_themes_question(run, "question_part_1")
         process_find_themes_question(run, "question_part_2")
 
     complete.assert_called_once()
@@ -84,7 +85,8 @@ def test_run_returns_to_setup_when_every_question_fails(finding_themes, run):
         patch("data_pipeline.jobs.complete_find_themes") as complete,
         patch("data_pipeline.jobs.publish_find_themes_event") as publish,
     ):
-        process_find_themes_question(run, "question_part_1")
+        with pytest.raises(RuntimeError, match="down"):
+            process_find_themes_question(run, "question_part_1")
         with pytest.raises(RuntimeError, match="Every question failed"):
             process_find_themes_question(run, "question_part_2")
 
