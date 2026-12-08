@@ -446,7 +446,7 @@ def find_themes_for_question(
         download_question_inputs(consultation_code, consultation_directory, question_directory)
         output_directory = consultation_directory / "outputs" / "sign_off" / run_date
         with structlog.contextvars.bound_contextvars(question_id=question_directory):
-            # The export omits responses.jsonl when no row has usable text; nothing to find then.
+            # The export omits question.json/responses.jsonl when no row has usable text; nothing to find then.
             if not all((consultation_directory / "inputs" / question_directory / file).exists()
                        for file in ["responses.jsonl", "question.json"]):
                 logger.warning(
