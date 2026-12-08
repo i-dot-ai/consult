@@ -181,3 +181,5 @@ def test_unfiltered_counts_include_respondents_who_only_answered_the_closed_part
         closed_answers.open_question.response_set.all()
     )
     assert closed_answers.open_question.multi_choice_response_count == 2
+    # total_response_count remains the unfiltered total even when a queryset is passed.
+    assert closed_answers.open_question.total_response_count == 4
