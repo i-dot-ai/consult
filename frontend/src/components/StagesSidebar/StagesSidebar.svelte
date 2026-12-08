@@ -4,6 +4,7 @@
   import MaterialIcon from "../MaterialIcon.svelte";
   import Check from "../svg/material/Check.svelte";
   import Title from "../Title.svelte";
+  import Link from "../Link.svelte";
 
   export interface Item {
     text: string;
@@ -47,13 +48,19 @@
           {/if}
         </div>
 
-        <p class={clsx([
-          item.status === "done" && "text-surface-dark-25",
-          item.status === "current" && "text-plain-dark font-[500]",
-          item.status === "future" && "text-surface",
-        ])}>
-          {item.text}
-        </p>
+        {#if item.url && item.status === "done"}
+          <Link href={item.url} ariaLabel={`Go to ${item.url}`}>
+            {item.text}
+          </Link>
+        {:else}
+          <p class={clsx([
+            item.status === "done" && "text-surface-dark-25",
+            item.status === "current" && "text-plain-dark font-[500]",
+            item.status === "future" && "text-surface",
+          ])}>
+            {item.text}
+          </p>
+        {/if}
       </li>
     {/each}
   </ul>

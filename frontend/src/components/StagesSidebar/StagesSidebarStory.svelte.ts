@@ -31,5 +31,15 @@ export default {
     { name: "title", value: title, type: "text" },
     { name: "items", value: items, type: "json" },
   ],
-  stories: [],
+  stories: [
+    {
+        name: "With Urls",
+        props: {
+            items: items.map(item => ({
+                ...item,
+                url: "/some/url"
+            })),
+        },
+    },
+  ],
 };
