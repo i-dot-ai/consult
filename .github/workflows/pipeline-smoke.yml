@@ -49,14 +49,14 @@ jobs:
               -e LITELLM_CONSULT_OPENAI_API_KEY=x
               -e SLACK_WEBHOOK_URL=x
               pipeline-sign-off:smoke --help
-          # backend has no --help entrypoint; importing the active and legacy worker
-          # pipeline modules exercises their dependencies and editable themefinder member.
+          # backend has no --help entrypoint; importing the active worker pipeline
+          # modules exercises their dependencies and editable themefinder member.
           - service: backend
             smoke_run: >-
               docker run --rm --env-file .env.test
               -e DJANGO_SETTINGS_MODULE=settings.test
               backend:smoke venv/bin/python -c
-              "import django; django.setup(); import data_pipeline.database_pipeline; import data_pipeline.assign_themes; import data_pipeline.find_themes"
+              "import django; django.setup(); import data_pipeline.assign_themes; import data_pipeline.find_themes"
     steps:
       - uses: actions/checkout@v7
 

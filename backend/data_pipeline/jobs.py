@@ -1,8 +1,8 @@
 """RQ job wrappers for data pipeline operations.
 
-The active V2 find/assign jobs call ``database_pipeline`` so PostgreSQL is their
-source of truth. S3 import helpers remain in this module only for legacy result
-notifications and operational recovery while that compatibility path exists.
+The active V2 find/assign jobs call the database-backed implementations in the
+domain modules. S3 import helpers remain only for legacy result notifications
+and operational recovery while that compatibility path exists.
 """
 
 from dataclasses import dataclass
@@ -142,7 +142,7 @@ def complete_find_themes(
     """Import a legacy S3 result and start candidate-theme mapping.
 
     This compatibility entry point is not used by the active V2 find worker,
-    which persists candidate themes through ``database_pipeline.find_themes``.
+    which persists candidate themes through ``find_themes.find_themes``.
     """
     consultation = Consultation.objects.get(code=consultation_code)
     allowed_stages = {Consultation.Stage.SETUP, Consultation.Stage.FINDING_THEMES}
