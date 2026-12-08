@@ -83,8 +83,9 @@ def validate_token(request):
             email = jwt.decode(internal_access_token, options={"verify_signature": False})["email"]
             logger.info("Local environment authentication")
 
-        user, created = User.objects.get_or_create(email=email)
-        if created:
+        user = User.objects.filter(email=email).first()
+        if user is None:
+            user = User.objects.create_user(email=email)
             logger.info("Created user during token validation")
     except Exception:
         logger.exception("Error authenticating request")
