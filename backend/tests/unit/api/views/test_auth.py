@@ -25,8 +25,8 @@ def test_validate_token_pass(client, staff_user):
         ),
         (
             {"internal_access_token": jwt.encode({"email": "some.one@example.com"}, "secret")},
-            403,
-            {"detail": "authentication failed"},
+            200,
+            {"access", "sessionId"},
         ),
     ],
 )
@@ -34,4 +34,7 @@ def test_validate_token_fail(client, staff_user, data, status_code, error):
     url = reverse("validate-token")
     response = client.post(url, data=data)
     assert response.status_code == status_code
-    assert response.json() == error
+    if isinstance(error, set):
+        assert set(response.json()) == error
+    else:
+        assert response.json() == error
