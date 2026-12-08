@@ -127,10 +127,17 @@ def complete_find_themes(
     run_date: str,
     user_id: int | str | None = None,
     model_name: str | None = None,
+    allow_setup: bool = False,
 ) -> None:
-    """Import discovered themes and start mapping without enqueueing another worker job."""
+    """Import discovered themes and start mapping without enqueueing another worker job.
+
+    Worker runs only complete from FINDING_THEMES, so a run that was reset can't finish
+    later; manual recovery sets allow_setup because the themes already exist in S3.
+    """
     consultation = Consultation.objects.get(code=consultation_code)
-    allowed_stages = {Consultation.Stage.SETUP, Consultation.Stage.FINDING_THEMES}
+    allowed_stages = [Consultation.Stage.FINDING_THEMES]
+    if allow_setup:
+        allowed_stages.append(Consultation.Stage.SETUP)
     if consultation.stage not in allowed_stages:
         logger.warning(
             "Consultation {consultation_code} cannot complete find-themes from stage {stage}",
@@ -446,6 +453,7 @@ def import_candidate_themes(
         run_date=run_date,
         user_id=user_id,
         model_name=model_name,
+        allow_setup=True,
     )
 
 
