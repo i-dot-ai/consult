@@ -238,6 +238,7 @@ module "worker" {
 
   autoscaling_minimum_target = each.value.task_count
   autoscaling_maximum_target = each.value.task_count
+  desired_app_count          = each.value.task_count
 
   additional_execution_role_tags = {
     "RolePassableByRunner" = "True"
