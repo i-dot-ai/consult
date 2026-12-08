@@ -1,16 +1,14 @@
 import asyncio
 import json
 import os
-import tempfile
-from pathlib import Path
+from uuid import UUID
 
-import boto3
 import pandas as pd
 import structlog
 import urllib3
 from django.conf import settings
+from django.db import transaction
 from openai import OpenAI
-from pydantic import BaseModel
 from themefinder.advanced_tasks.theme_clustering_agent import ThemeClusteringAgent
 from themefinder.llm import OpenAILLM
 from themefinder.models import ThemeNode
@@ -20,109 +18,20 @@ from themefinder.themeset_rules import (
     rule_3_semantic_similarity_must_be_less_than_90pc_slack,
 )
 
+from consultations.models import Question
+from data_pipeline.sync.candidate_themes import _import_candidate_themes_for_question
+
 logger = settings.LOGGER
 http = urllib3.PoolManager()
 
-BASE_PREFIX = "app_data/consultations"
-
-
-class ThemeNodeList(BaseModel):
-    """Serializable collection written to each question's output file."""
-
-    theme_nodes: list[ThemeNode]
-
-
-def download_question_inputs(
-    consultation_code: str, destination: Path, question_directory: str
-) -> None:
-    """Download one question's ThemeFinder inputs from S3.
-
-    Per-question jobs fetch only their own question rather than every other
-    question's responses. Recreates the ``inputs/<question>`` structure beneath
-    ``destination`` and downloads only the CSV, JSON, and JSONL files the
-    find-themes pipeline consumes.
-
-    Args:
-        consultation_code: Code identifying the consultation's S3 prefix.
-        destination: Local consultation directory in which to create ``inputs``.
-        question_directory: Name of the question directory beneath ``inputs``.
-    """
-    prefix = f"{BASE_PREFIX}/{consultation_code}/inputs/{question_directory}/"
-    s3 = boto3.client("s3")
-    paginator = s3.get_paginator("list_objects_v2")
-    pages = paginator.paginate(
-        Bucket=settings.AWS_BUCKET_NAME,
-        Prefix=prefix,
-        ExpectedBucketOwner=settings.AWS_ACCOUNT_ID,
-    )
-
-    for page in pages:
-        for item in page.get("Contents", []):
-            key = item["Key"]
-            if not key.endswith((".csv", ".json", ".jsonl")):
-                continue
-            relative_path = Path(key).relative_to(f"{BASE_PREFIX}/{consultation_code}")
-            local_path = destination / relative_path
-            local_path.parent.mkdir(parents=True, exist_ok=True)
-            s3.download_file(
-                settings.AWS_BUCKET_NAME,
-                key,
-                str(local_path),
-                ExtraArgs={"ExpectedBucketOwner": settings.AWS_ACCOUNT_ID},
-            )
-
-
-def upload_find_themes_outputs(
-    consultation_code: str, run_date: str, output_directory: Path
-) -> None:
-    """Upload generated theme files to the consultation's S3 output prefix.
-
-    Args:
-        consultation_code: Code identifying the consultation's S3 prefix.
-        run_date: Unique prefix identifying this find-themes run.
-        output_directory: Local directory containing per-question output files.
-    """
-    s3 = boto3.client("s3")
-    for local_path in output_directory.rglob("*"):
-        if not local_path.is_file():
+def _load_responses(question: Question) -> pd.DataFrame:
+    responses = []
+    for response in question.response_set.select_related("respondent"):
+        text = response.text if response.text is not None else response.free_text
+        if not text or response.respondent.themefinder_id is None:
             continue
-        relative_path = local_path.relative_to(output_directory)
-        key = f"{BASE_PREFIX}/{consultation_code}/outputs/sign_off/{run_date}/{relative_path}"
-        with local_path.open("rb") as output_file:
-            s3.put_object(
-                Bucket=settings.AWS_BUCKET_NAME,
-                Key=key,
-                Body=output_file,
-                ExpectedBucketOwner=settings.AWS_ACCOUNT_ID,
-            )
-
-
-def load_question(
-    consultation_directory: Path, question_directory: str
-) -> tuple[str, pd.DataFrame]:
-    """Load one question and its free-text responses from local pipeline inputs.
-
-    Args:
-        consultation_directory: Local root of the downloaded consultation data.
-        question_directory: Name of the question directory beneath ``inputs``.
-
-    Returns:
-        The question text and a DataFrame whose response columns use ThemeFinder's
-        expected names.
-    """
-    question_path = consultation_directory / "inputs" / question_directory / "question.json"
-    responses_path = consultation_directory / "inputs" / question_directory / "responses.jsonl"
-
-    with question_path.open() as question_file:
-        question = json.load(question_file)["question_text"]
-
-    with responses_path.open() as responses_file:
-        responses = [json.loads(line) for line in responses_file]
-
-    responses_df = pd.DataFrame(responses).rename(
-        columns={"themefinder_id": "response_id", "text": "response"}
-    )
-    return question, responses_df
+        responses.append({"response_id": response.respondent.themefinder_id, "response": text})
+    return pd.DataFrame(responses, columns=["response_id", "response"])
 
 
 async def generate_themes(question: str, responses_df: pd.DataFrame, llm) -> pd.DataFrame:
@@ -269,19 +178,9 @@ def _make_llm(model_name: str) -> OpenAILLM:
     )
 
 
-async def process_question(
-    consultation_directory: Path,
-    consultation_code: str,
-    question_directory: str,
-    llm: OpenAILLM,
-    output_directory: Path,
-) -> None:
-    """Find themes for one question and write them under ``output_directory``.
-
-    Raises on failure so each caller decides whether one bad question stops the run.
-    """
-    question, responses_df = load_question(consultation_directory, question_directory)
-    refined = await generate_themes(question, responses_df, llm)
+async def process_question(question: Question, responses_df: pd.DataFrame, llm: OpenAILLM) -> list[ThemeNode]:
+    """Find themes for one database question; persistence is handled by the caller."""
+    refined = await generate_themes(question.text, responses_df, llm)
     themes: list[ThemeNode]
     if len(refined) > 20:
         clustered = await cluster_themes(refined, llm)
@@ -293,52 +192,28 @@ async def process_question(
     else:
         themes = [_refined_theme_to_node(row) for _, row in refined.iterrows()]
 
-    question_output = output_directory / question_directory
-    if not question_output.exists():
-        question_output.mkdir(parents=True)
-        logger.info(
-            "Created outputs directory at: {output_directory}",
-            output_directory=str(question_output),
+    return themes
+
+
+def find_themes_for_question(question_id: UUID, model_name: str) -> None:
+    """Run and persist database-backed theme discovery for one question."""
+    question = Question.objects.select_related("consultation").get(id=question_id)
+    responses_df = _load_responses(question)
+    if responses_df.empty:
+        logger.warning(
+            "Skipping question {question_id}: no responses to analyse", question_id=question.id
         )
-    (question_output / "clustered_themes.json").write_text(
-        ThemeNodeList(theme_nodes=themes).model_dump_json()
-    )
-    _send_quality_notification(consultation_code, question_directory, themes)
-
-
-def find_themes_for_question(
-    consultation_code: str, question_directory: str, model_name: str, run_date: str
-) -> None:
-    """Run theme discovery for one question so questions can run as separate jobs.
-
-    Takes ``run_date`` from the caller so every question of a run shares one S3 prefix.
-    Raises on failure; the calling job decides how that affects the run.
-    """
-    with tempfile.TemporaryDirectory(
-        prefix=f"find-themes-{consultation_code}-{question_directory}-"
-    ) as temporary:
-        consultation_directory = Path(temporary) / consultation_code
-        download_question_inputs(consultation_code, consultation_directory, question_directory)
-        output_directory = consultation_directory / "outputs" / "sign_off" / run_date
-        with structlog.contextvars.bound_contextvars(question_id=question_directory):
-            # The export omits question.json/responses.jsonl when no row has usable text;
-            # nothing to find then.
-            if not all(
-                (consultation_directory / "inputs" / question_directory / file).exists()
-                for file in ["responses.jsonl", "question.json"]
-            ):
-                logger.warning(
-                    "Skipping question {question_id}: no question or responses to analyse",
-                    question_id=question_directory,
-                )
-                return
-            asyncio.run(
-                process_question(
-                    consultation_directory,
-                    consultation_code,
-                    question_directory,
-                    _make_llm(model_name),
-                    output_directory,
-                )
+        return
+    with structlog.contextvars.bound_contextvars(question_id=str(question.id)):
+        themes = asyncio.run(process_question(question, responses_df, _make_llm(model_name)))
+        with transaction.atomic():
+            _import_candidate_themes_for_question(question, themes)
+        try:
+            _send_quality_notification(
+                question.consultation.code, f"question_part_{question.number}", themes
             )
-        upload_find_themes_outputs(consultation_code, run_date, output_directory)
+        except Exception:
+            logger.exception(
+                "Failed to send theme quality notification for question {question_id}",
+                question_id=question.id,
+            )

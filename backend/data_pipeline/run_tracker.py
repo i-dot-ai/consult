@@ -1,9 +1,4 @@
-"""Shared context and last-job detection for a fan-out run.
-
-The run's fixed facts (which consultation, which S3 prefix, ...) are set once as
-``context`` and travel to every job inside the tracker, so jobs can't disagree about
-them. Only the finished-job counters live in Redis, because those must be shared.
-"""
+"""Shared context and last-job detection for a fan-out run."""
 
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -24,7 +19,6 @@ class RunContext:
     """Facts fixed for a whole run, so no job can see different values."""
 
     consultation_id: UUID
-    run_date: str  # S3 output prefix; unique per run so retries can't import stale files
     user_id: int
     model_name: str
 

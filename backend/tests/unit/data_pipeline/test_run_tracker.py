@@ -11,7 +11,6 @@ from data_pipeline.run_tracker import TTL_SECONDS, RunContext, RunTracker
 def make_context() -> RunContext:
     return RunContext(
         consultation_id=uuid4(),
-        run_date="2026-12-03_12-00-00-000000",
         user_id=1,
         model_name="gpt-4.1",
     )
