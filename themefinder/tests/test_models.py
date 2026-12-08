@@ -1,18 +1,22 @@
+import json
+
 import pytest
 from pydantic import ValidationError
 
 from themefinder.models import (
-    Position,
-    EvidenceRich,
-    ValidatedModel,
-    Theme,
-    ThemeGenerationResponses,
     CondensedTheme,
-    ThemeCondensationResponses,
-    RefinedTheme,
-    ThemeRefinementResponses,
     DetailDetectionOutput,
     DetailDetectionResponses,
+    EvidenceRich,
+    Position,
+    RefinedTheme,
+    Theme,
+    ThemeCondensationResponses,
+    ThemeGenerationResponses,
+    ThemeMappingOutput,
+    ThemeMappingResponses,
+    ThemeRefinementResponses,
+    ValidatedModel,
 )
 
 
@@ -119,6 +123,29 @@ class TestThemeGenerationResponses:
             "Description 2",
         }
 
+    def test_accepts_json_encoded_responses(self):
+        responses = json.dumps(
+            {
+                "responses": [
+                    {
+                        "topic_label": "Healthcare",
+                        "topic_description": "Access to healthcare services",
+                        "position": "AGREEMENT",
+                    }
+                ]
+            }
+        )
+
+        model = ThemeGenerationResponses(responses=responses)
+
+        assert model.responses[0].topic_label == "healthcare"
+
+    def test_rejects_json_encoded_non_array_responses(self):
+        with pytest.raises(ValidationError):
+            ThemeGenerationResponses(
+                responses=json.dumps({"topic_label": "Healthcare"})
+            )
+
 
 class TestCondensedTheme:
     def test_valid_condensed_theme(self):
@@ -181,6 +208,68 @@ class TestThemeCondensationResponses:
         }
         assert response.source_topic_count == 3
 
+    def test_accepts_json_encoded_responses(self):
+        responses = json.dumps(
+            {
+                "responses": [
+                    {
+                        "topic_label": "Healthcare",
+                        "topic_description": "Access to healthcare services",
+                        "source_topic_count": 1,
+                    }
+                ]
+            }
+        )
+
+        model = ThemeCondensationResponses(responses=responses)
+
+        assert model.responses[0].topic_label == "healthcare"
+
+    def test_accepts_json_encoded_responses_with_leaked_wrapper_closing_brace(self):
+        responses = (
+            json.dumps(
+                [
+                    {
+                        "topic_label": "Healthcare",
+                        "topic_description": "Access to healthcare services",
+                        "source_topic_count": 1,
+                    }
+                ]
+            )
+            + "}"
+        )
+
+        model = ThemeCondensationResponses(responses=responses)
+
+        assert model.responses[0].topic_label == "healthcare"
+
+    def test_accepts_python_literal_responses(self):
+        model = ThemeCondensationResponses(
+            responses=(
+                "[{'topic_label': 'Healthcare', "
+                "'topic_description': 'Access to healthcare services', "
+                "'source_topic_count': 1}]"
+            )
+        )
+
+        assert model.responses[0].topic_label == "healthcare"
+
+
+class TestThemeMappingResponses:
+    def test_deduplicates_labels_preserving_order(self):
+        model = ThemeMappingOutput(response_id=1, labels=["A", "G", "A"])
+
+        assert model.labels == ["A", "G"]
+
+    def test_unwraps_nested_responses(self):
+        model = ThemeMappingResponses(
+            responses=json.dumps(
+                {"responses": [{"responses": [{"response_id": 1, "labels": ["A"]}]}]}
+            )
+        )
+
+        assert model.responses[0].response_id == 1
+
 
 class TestRefinedTheme:
     def test_valid_refined_theme(self):
@@ -222,6 +311,35 @@ class TestThemeRefinementResponses:
             ]
         )
         assert len(model.responses) == 2
+
+    def test_accepts_json_encoded_responses(self):
+        model = ThemeRefinementResponses(
+            responses=json.dumps(
+                {
+                    "responses": [
+                        {
+                            "topic": "Healthcare: Access to affordable healthcare",
+                            "source_topic_count": 3,
+                        }
+                    ]
+                }
+            )
+        )
+
+        assert model.responses[0].topic.startswith("Healthcare:")
+
+    def test_accepts_condensed_theme_response_shape(self):
+        model = ThemeRefinementResponses(
+            responses=[
+                {
+                    "topic_label": "Healthcare",
+                    "topic_description": "Access to affordable healthcare",
+                    "source_topic_count": 3,
+                }
+            ]
+        )
+
+        assert model.responses[0].topic == "Healthcare: Access to affordable healthcare"
 
     def test_duplicate_topics(self):
         with pytest.raises(ValueError, match="Duplicate topics detected"):
