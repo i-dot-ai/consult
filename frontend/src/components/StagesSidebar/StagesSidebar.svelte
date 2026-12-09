@@ -32,9 +32,9 @@
     {#each items as item, i (i)}
       {@const displayNumber = i + 1}
 
-      <li class="flex items-center gap-2">
+      <li class="flex items-start gap-2">
         <div class={clsx([
-          "rounded-full w-6 h-6 flex items-center justify-center",
+          "rounded-full w-6 h-6 flex items-center justify-center shrink-0",
           item.status === "done" && "bg-success",
           item.status === "current" && "bg-plain-dark text-white border border-plain-dark",
           item.status === "future" && "bg-white text-surface border border-surface",
