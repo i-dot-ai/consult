@@ -46,9 +46,9 @@ Stage 2 moves the pipeline to Temporal, and does not block roll-out.
    themes run at least per question, so a failure costs one chunk rather than the whole consultation.
 
    The per-question jobs report to a small Redis counter (`RunTracker`), and whichever job finishes last runs
-   the completion step. RQ's own tools don't cover this: `Dependency` with `allow_failure=True` was considered
-   but if a question job has already failed when the completion job is enqueued, the completion job stays deferred
-   forever, because RQ ignores `allow_failure` at enqueue time which could create a race.
+   the completion step. RQ's own tools don't cover this: we considered `Dependency` with `allow_failure=True`, but
+   RQ ignores `allow_failure` at enqueue time. So if a question job fails before the completion job is enqueued,
+   the completion job stays deferred forever, and whether a run completes depends on that timing.
 4. **Remove the Lambdas.** Slack notifications for completed and failed jobs are sent directly from the worker
    jobs, and all Lambdas are deleted.
 5. **Size and scale the worker for the heavier load.** We will confirm the worker's resources and autoscaling
