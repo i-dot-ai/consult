@@ -1,3 +1,4 @@
+import OpenInNew from "../svg/material/OpenInNew.svelte";
 import StagesSidebar, { type StagesSidebarItem } from "./StagesSidebar.svelte";
 
 let title = $state("Stages of this consultation");
@@ -5,10 +6,12 @@ let items: StagesSidebarItem[] = $state([
     {
         text: "Data set-up",
         status: "done",
+        Icon: OpenInNew,
     },
     {
         text: "Finding themes",
         status: "done",
+        Icon: OpenInNew,
     },
     {
         text: "Finalising themes",

@@ -188,6 +188,10 @@
   --color-consult-logo-text: var(--color-plain-dark);
 }
 
+.ruby {
+  display: ruby;
+}
+
 .blink {
   animation: 2s blink ease-in-out infinite;
   -webkit-animation: 2s blink ease-in-out infinite;

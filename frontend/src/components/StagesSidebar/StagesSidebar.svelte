@@ -1,16 +1,18 @@
 <script lang="ts">
   import clsx from "clsx";
 
+  import { type Component } from "svelte";
+
   import MaterialIcon from "../MaterialIcon.svelte";
   import Check from "../svg/material/Check.svelte";
   import Title from "../Title.svelte";
   import Link from "../Link.svelte";
-  import OpenInNew from "../svg/material/OpenInNew.svelte";
 
   export interface StagesSidebarItem {
     text: string;
     status: "done" | "current" | "future";
     url?: string;
+    Icon?: Component;
   }
 
   export interface Props {
@@ -53,20 +55,30 @@
 
         {#if item.url && item.status === "done"}
           <Link href={item.url}>
-            <span class="flex items-center gap-1">
+            <span class="ruby">
               {item.text}
-              <MaterialIcon color="fill-surface">
-                <OpenInNew />
-              </MaterialIcon>
+
+              {#if item.Icon}
+                <MaterialIcon color="fill-surface">
+                  <item.Icon />
+                </MaterialIcon>
+              {/if}
             </span>
           </Link>
         {:else}
           <p class={clsx([
+            "ruby",
             item.status === "done" && "text-surface-dark-25",
             item.status === "current" && "text-plain-dark font-[500]",
             item.status === "future" && "text-surface",
           ])}>
             {item.text}
+
+            {#if item.Icon}
+              <MaterialIcon color="fill-surface">
+                <item.Icon />
+              </MaterialIcon>
+            {/if}
           </p>
         {/if}
       </li>

@@ -23,6 +23,7 @@ import {
 import { fetchBackendApi } from "./api";
 import type { AstroGlobal } from "astro";
 import type { StagesSidebarItem } from "../components/StagesSidebar/StagesSidebar.svelte";
+import OpenInNew from "../components/svg/material/OpenInNew.svelte";
 
 export const getEnvironment = (): string | undefined => {
   if (typeof process !== "undefined" && process.env?.PUBLIC_ENVIRONMENT) {
@@ -510,8 +511,8 @@ export function buildStagesSidebarItems(
       : "future"
 
     return [
-      { text: "Export the responses (happens outside Consult)", status: exportResponsesStatus },
-      { text: "Prepare your file (happens outside Consult)", status: checksStatus },
+      { text: "Export the responses (happens outside Consult)", status: exportResponsesStatus, Icon: OpenInNew },
+      { text: "Prepare your file (happens outside Consult)", status: checksStatus, Icon: OpenInNew },
       { text: "Upload your file", status: uploadFileStatus },
       { text: "Delete questions", status: deleteQuestionStatus },
       { text: "Review your questions", status: reviewQuestionStatus },
