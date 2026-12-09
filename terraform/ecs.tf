@@ -201,6 +201,9 @@ module "worker" {
   ecs_cluster_name             = data.terraform_remote_state.platform.outputs.ecs_cluster_name
   task_additional_iam_policies = local.additional_policy_arns
   permissions_boundary_name    = "infra/i-dot-ai-${var.env}-${var.project_name}-perms-boundary-app"
+  # The module truncates long names to 28 characters, so in preprod and prod both groups would
+  # get the same target group name; the general group keeps its existing one.
+  target_group_name_override = each.key == "pipeline" ? "${local.name}-pl-tg" : ""
   certificate_arn              = module.acm_certificate.arn
   create_networking            = false
   create_listener              = false
