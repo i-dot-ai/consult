@@ -1,5 +1,6 @@
 import asyncio
 from typing import Literal
+from uuid import UUID
 
 import pandas as pd
 import structlog
@@ -10,7 +11,6 @@ from themefinder.tasks import detail_detection, theme_mapping
 
 from consultations.models import (
     CandidateTheme,
-    Consultation,
     Question,
     ResponseAnnotation,
     SelectedTheme,
@@ -71,7 +71,7 @@ def _assignment_already_persisted(question: Question, assignment_target: Assignm
     )
 
 
-async def _assign_themes_for_question(
+async def _generate_assignments(
     question: Question, responses_df: pd.DataFrame, themes_df: pd.DataFrame, llm
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     details, _ = await detail_detection(responses_df, llm, question=question.text)
@@ -146,45 +146,30 @@ def _persist_assignments(
         _import_response_annotations(question, [], details, mappings, selected_theme_lookup)
 
 
-def assign_themes(
-    consultation: Consultation, model_name: str, assignment_target: AssignmentTarget
+def assign_themes_for_question(
+    question_id: UUID, model_name: str, assignment_target: AssignmentTarget
 ) -> None:
-    """Assign themes from database inputs and persist each question independently."""
-    llm = _llm(model_name)
-    failed_questions = []
+    """Assign and persist themes for one question so questions can run as separate jobs.
 
-    for question in consultation.question_set.filter(has_free_text=True).order_by("number"):
-        if _assignment_already_persisted(question, assignment_target):
-            logger.info(
-                "Skipping question {question_id}: assignments already persisted",
-                question_id=question.id,
-            )
-            continue
-        responses_df = _load_responses(question)
-        themes_df, theme_lookup = _load_themes(question, assignment_target)
-        if responses_df.empty or themes_df.empty:
-            logger.info(
-                "Skipping question {question_id}: no responses or themes",
-                question_id=question.id,
-            )
-            continue
-        with structlog.contextvars.bound_contextvars(question_id=str(question.id)):
-            try:
-                details_df, mappings_df = asyncio.run(
-                    _assign_themes_for_question(question, responses_df, themes_df, llm)
-                )
-                _persist_assignments(
-                    question,
-                    theme_lookup,
-                    details_df,
-                    mappings_df,
-                    assignment_target,
-                )
-            except Exception:
-                logger.exception(
-                    "Failed to assign themes for {question_id}", question_id=question.id
-                )
-                failed_questions.append(str(question.id))
-
-    if failed_questions:
-        raise RuntimeError(f"Failed to assign themes for questions: {', '.join(failed_questions)}")
+    Raises on failure; the calling job decides how that affects the run.
+    """
+    question = Question.objects.get(id=question_id)
+    if _assignment_already_persisted(question, assignment_target):
+        logger.info(
+            "Skipping question {question_id}: assignments already persisted",
+            question_id=question.id,
+        )
+        return
+    responses_df = _load_responses(question)
+    themes_df, theme_lookup = _load_themes(question, assignment_target)
+    if responses_df.empty or themes_df.empty:
+        logger.info(
+            "Skipping question {question_id}: no responses or themes",
+            question_id=question.id,
+        )
+        return
+    with structlog.contextvars.bound_contextvars(question_id=str(question.id)):
+        details_df, mappings_df = asyncio.run(
+            _generate_assignments(question, responses_df, themes_df, _llm(model_name))
+        )
+        _persist_assignments(question, theme_lookup, details_df, mappings_df, assignment_target)

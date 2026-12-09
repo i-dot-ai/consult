@@ -1,8 +1,8 @@
 """Shared context and last-job detection for a fan-out run."""
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from uuid import UUID, uuid4
 
 from django.conf import settings
@@ -21,6 +21,8 @@ class RunContext:
     consultation_id: UUID
     user_id: int
     model_name: str
+    # Facts only some job types need, e.g. assign themes' "assignment_target".
+    options: Mapping[str, str] = field(default_factory=dict)
 
 
 class RunTracker:

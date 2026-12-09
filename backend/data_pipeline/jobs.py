@@ -4,6 +4,7 @@ RQ job wrappers for data pipeline operations.
 These functions are designed to be executed asynchronously via RQ (Redis Queue).
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
 from typing import Literal, cast
@@ -14,7 +15,7 @@ from django.db import transaction
 from rq import get_current_job
 
 from consultations.models import Consultation, Question
-from data_pipeline.assign_themes import assign_themes as run_assign_themes
+from data_pipeline.assign_themes import assign_themes_for_question
 from data_pipeline.find_themes import find_themes_for_question
 from data_pipeline.notifications import JobStatus, JobType, notify_job_status
 from data_pipeline.run_tracker import RunContext, RunTracker
@@ -163,8 +164,15 @@ def complete_legacy_find_themes(
     return
 
 
-def finalise_find_themes(run: RunTracker) -> None:
-    """Advance once the last database-backed question job has reported in."""
+def _finalise_run(
+    run: RunTracker,
+    job_type: JobType,
+    complete: Callable[[Consultation, str | None], None],
+    reset: Callable[[UUID], None],
+    notify_failure: bool = True,
+) -> None:
+    """Shared completion for fan-out runs, so every job type handles a deleted consultation,
+    a failed completion and the run's Redis keys the same way."""
     context = run.context
     rq_job = get_current_job()
     job_id = rq_job.id if rq_job else None
@@ -172,70 +180,81 @@ def finalise_find_themes(run: RunTracker) -> None:
         consultation = Consultation.objects.get(id=context.consultation_id)
     except Consultation.DoesNotExist:
         logger.info(
-            "Consultation {consultation_id} no longer exists; skipping find-themes completion",
+            "Consultation {consultation_id} no longer exists; skipping {job_type} completion",
             consultation_id=context.consultation_id,
+            job_type=job_type,
         )
         run.clear()
         return
     try:
-        if run.all_failed():
-            # Completing would import nothing and leave the user with an empty theme set.
-            raise RuntimeError(f"Every question failed in run {run}")
-        moved = Consultation.objects.filter(
-            pk=consultation.pk, stage=Consultation.Stage.FINDING_THEMES
-        ).update(
-            stage=Consultation.Stage.FINALISING_THEMES,
-            running_job=Consultation.RunningJob.ASSIGN_THEMES,
-        )
-        if not moved:
-            return
-        try:
-            process_assign_themes.delay(
-                consultation.id,
-                context.user_id,
-                "candidate_themes",
-                context.model_name,
-            )
-        except Exception:
-            _reset_assign_themes(consultation.id, "candidate_themes")
-            raise
-        if failed_questions := run.failed_items():
-            logger.warning(
-                "Skipped questions: {failed_questions}", failed_questions=failed_questions
-            )
-        notify_consultation_job("FIND_THEMES", "SUCCEEDED", consultation, context.user_id, job_id)
+        complete(consultation, job_id)
     except Exception:
         logger.exception(
-            "Find-themes completion failed for consultation_id={consultation_id}",
+            "{job_type} completion failed for consultation_id={consultation_id}",
+            job_type=job_type,
             consultation_id=consultation.id,
         )
-        _reset_to_setup(consultation.id)
+        reset(consultation.id)
         # The question jobs' on_failure doesn't notify, so completion reports its own failure.
-        notify_consultation_job("FIND_THEMES", "FAILED", consultation, context.user_id, job_id)
+        if notify_failure:
+            notify_consultation_job(job_type, "FAILED", consultation, context.user_id, job_id)
         raise
     finally:
         run.clear()
 
 
-def count_question_after_worker_failure(rq_job, connection, exception_type, value, traceback):
-    """Count questions killed by a timeout or lost worker, whose own `finally` never ran."""
+def _complete_find_themes(run: RunTracker, consultation: Consultation, job_id: str | None) -> None:
+    context = run.context
+    if run.all_failed():
+        # Completing would import nothing and leave the user with an empty theme set.
+        raise RuntimeError(f"Every question failed in run {run}")
+    moved = Consultation.objects.filter(
+        pk=consultation.pk, stage=Consultation.Stage.FINDING_THEMES
+    ).update(
+        stage=Consultation.Stage.FINALISING_THEMES,
+        running_job=Consultation.RunningJob.ASSIGN_THEMES,
+    )
+    if not moved:
+        return
+    try:
+        process_assign_themes.delay(
+            consultation.id,
+            context.user_id,
+            "candidate_themes",
+            context.model_name,
+        )
+    except Exception:
+        _reset_assign_themes(consultation.id, "candidate_themes")
+        raise
+    if failed_questions := run.failed_items():
+        logger.warning("Skipped questions: {failed_questions}", failed_questions=failed_questions)
+    notify_consultation_job("FIND_THEMES", "SUCCEEDED", consultation, context.user_id, job_id)
+
+
+def finalise_find_themes(run: RunTracker) -> None:
+    """Advance once the last database-backed question job has reported in."""
+    _finalise_run(run, "FIND_THEMES", partial(_complete_find_themes, run), _reset_to_setup)
+
+
+def _count_killed_question(rq_job, finalise: Callable[[RunTracker], None]) -> None:
+    """Count a question killed by a timeout or lost worker, whose own `finally` never ran."""
     run, question_id = rq_job.args
-    run.report_done(str(question_id), partial(finalise_find_themes, run), failed=True)
+    run.report_done(str(question_id), partial(finalise, run), failed=True)
 
 
-# shortcut: a worker killed outright (e.g. by a deploy mid-run) is only noticed by rq after
-# this timeout, so the consultation stays in FINDING_THEMES until then; add a stuck-run
-# sweep, or shorten the timeout once real question durations are known.
-@job("pipeline", timeout=86400, on_failure=count_question_after_worker_failure)  # Can take hours.
-def process_find_themes_question(run: RunTracker, question_id: UUID) -> None:
-    """Find themes for one question; a failure leaves that question out of the run.
+def _process_question(
+    run: RunTracker,
+    question_id: UUID,
+    finalise: Callable[[RunTracker], None],
+    process: Callable[[UUID], None],
+) -> None:
+    """Run one question of a fan-out run and report it, so the last question finalises.
 
     The error is re-raised so the question shows as a failed rq job; other questions are
     separate jobs, so they carry on regardless.
     """
     context = run.context
-    item = str(question_id)
-    with run.reporting(item, partial(finalise_find_themes, run)):
+    with run.reporting(str(question_id), partial(finalise, run)):
         try:
             belongs_to_run = Question.objects.filter(
                 id=question_id, consultation_id=context.consultation_id
@@ -245,14 +264,32 @@ def process_find_themes_question(run: RunTracker, question_id: UUID) -> None:
                     f"Question {question_id} does not belong to consultation "
                     f"{context.consultation_id}"
                 )
-            find_themes_for_question(question_id, context.model_name)
+            process(question_id)
         except Exception:
             logger.exception(
-                "Failed to find themes for question {question_id} in run {run}",
+                "Failed to process question {question_id} in run {run}",
                 question_id=question_id,
                 run=run,
             )
             raise
+
+
+def count_question_after_worker_failure(rq_job, connection, exception_type, value, traceback):
+    _count_killed_question(rq_job, finalise_find_themes)
+
+
+# shortcut: a worker killed outright (e.g. by a deploy mid-run) is only noticed by rq after
+# this timeout, so the consultation stays in FINDING_THEMES until then; add a stuck-run
+# sweep, or shorten the timeout once real question durations are known.
+@job("pipeline", timeout=86400, on_failure=count_question_after_worker_failure)  # Can take hours.
+def process_find_themes_question(run: RunTracker, question_id: UUID) -> None:
+    """Find themes for one question; a failure leaves that question out of the run."""
+    _process_question(
+        run,
+        question_id,
+        finalise_find_themes,
+        partial(find_themes_for_question, model_name=run.context.model_name),
+    )
 
 
 @job(
@@ -316,22 +353,76 @@ def process_find_themes(consultation_id: UUID, user_id: int) -> str:
         raise
 
 
+def _complete_assign_themes(
+    run: RunTracker, consultation: Consultation, job_id: str | None
+) -> None:
+    context = run.context
+    assignment_target = cast(AssignmentTarget, context.options["assignment_target"])
+    if failed_questions := run.failed_items():
+        # Analysis must not start with unannotated questions; a retry skips persisted ones.
+        raise RuntimeError(f"Failed to assign themes for questions: {failed_questions}")
+    flow = ASSIGNMENT_FLOWS[assignment_target]
+    moved = Consultation.objects.filter(
+        id=consultation.id,
+        stage=flow.expected_stage,
+        running_job=Consultation.RunningJob.ASSIGN_THEMES,
+    ).update(stage=flow.completed_stage, running_job=None)
+    # Candidate-theme mapping is an internal step of find-themes, which has its own messages.
+    if moved and assignment_target == "selected_themes":
+        notify_consultation_job("ASSIGN_THEMES", "SUCCEEDED", consultation, context.user_id, job_id)
+
+
+def finalise_assign_themes(run: RunTracker) -> None:
+    """Advance once the last assign-themes question job has reported in."""
+    assignment_target = cast(AssignmentTarget, run.context.options["assignment_target"])
+    _finalise_run(
+        run,
+        "ASSIGN_THEMES",
+        partial(_complete_assign_themes, run),
+        partial(_reset_assign_themes, assignment_target=assignment_target),
+        notify_failure=assignment_target == "selected_themes",
+    )
+
+
+def count_assign_question_after_worker_failure(
+    rq_job, connection, exception_type, value, traceback
+):
+    _count_killed_question(rq_job, finalise_assign_themes)
+
+
+# shortcut: same late detection of killed workers as process_find_themes_question.
+@job("pipeline", timeout=86400, on_failure=count_assign_question_after_worker_failure)
+def process_assign_themes_question(run: RunTracker, question_id: UUID) -> None:
+    """Assign themes for one question; any failure fails the run once every question reports."""
+    _process_question(
+        run,
+        question_id,
+        finalise_assign_themes,
+        partial(
+            assign_themes_for_question,
+            model_name=run.context.model_name,
+            assignment_target=cast(AssignmentTarget, run.context.options["assignment_target"]),
+        ),
+    )
+
+
 @job(
     "default",
     timeout=86400,
     on_failure=reset_assign_themes_after_worker_failure,
-)  # Theme assignment can run for several hours.
+)
 def process_assign_themes(
     consultation_id: UUID,
     user_id: int,
     assignment_target: AssignmentTarget = "selected_themes",
     model_name: str | None = None,
 ) -> str:
-    """Run either candidate or selected theme assignment.
+    """Fan out candidate or selected theme assignment as one job per question.
 
     Candidate assignment runs immediately after finding themes so representative
     responses are available while users finalise themes. Selected assignment runs
-    after finalisation and creates the annotations used for analysis.
+    after finalisation and creates the annotations used for analysis. The last
+    question job finishes the run.
     """
     rq_job = get_current_job()
     job_id = rq_job.id if rq_job else None
@@ -363,15 +454,24 @@ def process_assign_themes(
         notify_consultation_job("ASSIGN_THEMES", "RUNNING", consultation, user_id, job_id)
 
     try:
-        run_assign_themes(consultation, resolved_model_name, assignment_target)
-        # Candidate mapping stays in FINALISING_THEMES; selected mapping advances to ANALYSIS.
-        Consultation.objects.filter(
-            id=consultation_id,
-            stage=flow.expected_stage,
-            running_job=Consultation.RunningJob.ASSIGN_THEMES,
-        ).update(stage=flow.completed_stage, running_job=None)
-        if notifies_slack:
-            notify_consultation_job("ASSIGN_THEMES", "SUCCEEDED", consultation, user_id, job_id)
+        question_ids = list(
+            consultation.question_set.filter(has_free_text=True)
+            .order_by("number")
+            .values_list("id", flat=True)
+        )
+        run = RunTracker.create(
+            len(question_ids),
+            RunContext(
+                consultation.id,
+                user_id,
+                str(resolved_model_name),
+                options={"assignment_target": assignment_target},
+            ),
+        )
+        if not question_ids:
+            finalise_assign_themes(run)
+        for question_id in question_ids:
+            process_assign_themes_question.enqueue(run, question_id)
         return consultation.code
     except Exception:
         logger.exception(
