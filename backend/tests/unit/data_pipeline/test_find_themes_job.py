@@ -137,6 +137,8 @@ def test_finalise_completes_the_run_and_clears_its_counters(finding_themes, run)
 
     complete.assert_called_once_with(finding_themes.code, RUN_DATE, 123, "gpt-4.1")
     assert _statuses(notify) == ["SUCCEEDED"]
+    assert notify.call_args.kwargs["job_type"] == "FIND_THEMES"
+    assert notify.call_args.kwargs["consultation_code"] == finding_themes.code
     assert notify.call_args.kwargs["run"] == PipelineRun(run_date=RUN_DATE)
     assert run.connection.exists(run._total_key, run._done_key) == 0
 
@@ -308,6 +310,26 @@ def test_complete_find_themes_does_not_start_mapping_if_another_completion_won(f
 
     delay.assert_not_called()
     assert pipeline_run is None
+
+
+@pytest.mark.django_db
+def test_import_candidate_themes_job_imports_the_s3_run(consultation):
+    consultation.stage = Consultation.Stage.SETUP
+    consultation.save(update_fields=["stage"])
+
+    with (
+        patch("data_pipeline.jobs.import_candidate_themes_from_s3") as import_,
+        patch("data_pipeline.jobs.export_candidate_themes_to_s3") as export,
+        patch("data_pipeline.jobs.process_assign_themes.delay") as delay,
+    ):
+        import_candidate_themes(consultation.code, RUN_DATE, "123", "gpt-4.1")
+
+    import_.assert_called_once_with(consultation.code, RUN_DATE)
+    export.assert_called_once()
+    delay.assert_called_once_with(consultation.id, 123, "candidate_themes", "gpt-4.1")
+    consultation.refresh_from_db()
+    assert consultation.stage == Consultation.Stage.FINALISING_THEMES
+    assert consultation.running_job == Consultation.RunningJob.ASSIGN_THEMES
 
 
 @pytest.mark.django_db

@@ -53,6 +53,7 @@ def test_rolls_stage_back_when_export_fails(finding_themes, fan_out):
     finding_themes.refresh_from_db()
     assert finding_themes.stage == Consultation.Stage.SETUP
     assert _statuses(fan_out.notify) == ["RUNNING", "FAILED"]
+    assert fan_out.notify.call_args.kwargs["job_id"] == "rq-job-id"
 
 
 @pytest.mark.django_db
