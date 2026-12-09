@@ -26,7 +26,7 @@
 
 <div>
   <Title level={2}>
-    <span class="text-surface whitespace-nowrap">{title}</span>
+    <span class="text-surface uppercase text-sm">{title}</span>
   </Title>
 
   <ul class="flex flex-col gap-4 mt-4">
