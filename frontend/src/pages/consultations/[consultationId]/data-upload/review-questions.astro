@@ -8,9 +8,12 @@ import { buildResponse, fetchBackendApi } from "../../../../global/api";
 import { consultationV2QueryParts } from "../../../../global/queries/consultations/parts";
 import {
   assertSurveyImportState,
+  buildStagesSidebarItems,
   getDataSetupV2Enabled,
 } from "../../../../global/utils";
 import type { ConsultationV2 } from "../../../../global/queries/consultations/types";
+import WithAside from "../../../../layouts/WithAside.astro";
+import StagesSidebar from "../../../../components/StagesSidebar/StagesSidebar.svelte";
 
 if (!getDataSetupV2Enabled()) {
   return Astro.rewrite("/404");
@@ -35,7 +38,16 @@ if (redirect) {
 ---
 
 <Layout>
-  <Section narrow={true}>
-    <ReviewQuestionsPage client:load consultationId={consultationId || ""} />
-  </Section>
+  <WithAside>
+    <div slot="aside">
+      <StagesSidebar
+        title="Upload and Check the Responses"
+        items={buildStagesSidebarItems("surveyImportSteps", data as ConsultationV2, "reviewQuestions")}
+      />
+    </div>
+
+    <Section narrow={true}>
+      <ReviewQuestionsPage client:load consultationId={consultationId || ""} />
+    </Section>
+  </WithAside>
 </Layout>
