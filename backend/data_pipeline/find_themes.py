@@ -20,8 +20,6 @@ from themefinder.themeset_rules import (
     rule_3_semantic_similarity_must_be_less_than_90pc_slack,
 )
 
-from data_pipeline.models import PipelineRun
-
 logger = settings.LOGGER
 http = urllib3.PoolManager()
 
@@ -324,8 +322,10 @@ def find_themes_for_question(
         output_directory = consultation_directory / "outputs" / "sign_off" / run_date
         with structlog.contextvars.bound_contextvars(question_id=question_directory):
             # The export omits question.json/responses.jsonl when no row has usable text; nothing to find then.
-            if not all((consultation_directory / "inputs" / question_directory / file).exists()
-                       for file in ["responses.jsonl", "question.json"]):
+            if not all(
+                (consultation_directory / "inputs" / question_directory / file).exists()
+                for file in ["responses.jsonl", "question.json"]
+            ):
                 logger.warning(
                     "Skipping question {question_id}: no question or responses to analyse",
                     question_id=question_directory,
