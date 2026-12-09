@@ -1,3 +1,4 @@
+import asyncio
 from unittest.mock import AsyncMock, patch
 
 import pandas as pd
@@ -82,8 +83,7 @@ def test_find_themes_for_question_keeps_persisted_result_when_notification_fails
     assert CandidateTheme.objects.filter(question=question, name="Access").exists()
 
 
-@pytest.mark.asyncio
-async def test_process_question_clusters_only_more_than_twenty_themes():
+def test_process_question_clusters_only_more_than_twenty_themes():
     question = QuestionFactory.build()
     responses = pd.DataFrame([{"response_id": 1, "response": "Response"}])
     refined = pd.DataFrame(
@@ -102,13 +102,12 @@ async def test_process_question_clusters_only_more_than_twenty_themes():
         patch("data_pipeline.find_themes.generate_themes", new=AsyncMock(return_value=refined)),
         patch("data_pipeline.find_themes.cluster_themes", new=AsyncMock(return_value=clustered)),
     ):
-        themes = await process_question(question, responses, object())
+        themes = asyncio.run(process_question(question, responses, object()))
 
     assert themes[0].topic_id == "A"
 
 
-@pytest.mark.asyncio
-async def test_cluster_themes_returns_none_after_retries():
+def test_cluster_themes_returns_none_after_retries():
     refined = pd.DataFrame(
         [{"topic": "Theme: Description", "topic_id": "A", "source_topic_count": 1}]
     )
@@ -116,7 +115,7 @@ async def test_cluster_themes_returns_none_after_retries():
         "data_pipeline.find_themes.ThemeClusteringAgent.cluster_themes",
         new=AsyncMock(side_effect=RuntimeError("LLM unavailable")),
     ) as cluster:
-        result = await cluster_themes(refined, object())
+        result = asyncio.run(cluster_themes(refined, object()))
 
     assert result is None
     assert cluster.await_count == 3
