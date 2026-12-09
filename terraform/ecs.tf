@@ -167,6 +167,14 @@ module "frontend" {
   entrypoint = ["npm", "start"]
 }
 
+# Dev was moved to a two-group worker layout by a branch deploy and then had the
+# single-group layout applied over it. Adopt the "general" group's resources so the
+# shared names do not collide. No-op where the indexed address never existed.
+moved {
+  from = module.worker["general"]
+  to   = module.worker
+}
+
 module "worker" {
   name = "${local.name}-worker"
   # checkov:skip=CKV_SECRET_4:Skip secret check as these have to be used within the Github Action
@@ -217,6 +225,7 @@ module "worker" {
     startPeriod = 60
   }
 
+  permissions_boundary_name  = "infra/i-dot-ai-${var.env}-${var.project_name}-perms-boundary-app"
   autoscaling_minimum_target = 3
   autoscaling_maximum_target = 3
 
