@@ -5,8 +5,8 @@ import pytest
 
 from consultations.models import Consultation
 from data_pipeline.jobs import (
-    _question_job_died,
     complete_find_themes,
+    count_question_after_worker_failure,
     finalise_find_themes,
     import_candidate_themes,
     process_find_themes_question,
@@ -50,8 +50,10 @@ def test_killed_question_job_is_counted_by_the_failure_callback(finding_themes, 
     run.mark_done("question_part_1")
 
     with patch("data_pipeline.jobs.finalise_find_themes") as finalise:
-        _question_job_died(rq_job, None, RuntimeError, RuntimeError(), None)
-        _question_job_died(rq_job, None, RuntimeError, RuntimeError(), None)  # duplicate callback
+        count_question_after_worker_failure(rq_job, None, RuntimeError, RuntimeError(), None)
+        count_question_after_worker_failure(
+            rq_job, None, RuntimeError, RuntimeError(), None
+        )  # duplicate callback
 
     finalise.assert_called_once_with(run)
 
@@ -108,7 +110,7 @@ def test_run_returns_to_setup_when_every_question_job_is_killed(finding_themes, 
     ):
         for question in ("question_part_1", "question_part_2"):
             rq_job = SimpleNamespace(args=[run, question])
-            _question_job_died(rq_job, None, RuntimeError, RuntimeError(), None)
+            count_question_after_worker_failure(rq_job, None, RuntimeError, RuntimeError(), None)
 
     complete.assert_not_called()
     finding_themes.refresh_from_db()
