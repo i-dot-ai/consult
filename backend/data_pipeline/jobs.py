@@ -200,7 +200,9 @@ def finalise_find_themes(run: RunTracker) -> None:
             _reset_assign_themes(consultation.id, "candidate_themes")
             raise
         if failed_questions := run.failed_items():
-            logger.warning("Skipped questions: {failed_questions}", failed_questions=failed_questions)
+            logger.warning(
+                "Skipped questions: {failed_questions}", failed_questions=failed_questions
+            )
         notify_consultation_job("FIND_THEMES", "SUCCEEDED", consultation, context.user_id, job_id)
     except Exception:
         logger.exception(

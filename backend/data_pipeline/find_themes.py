@@ -25,6 +25,7 @@ from data_pipeline.sync.candidate_themes import _import_candidate_themes_for_que
 logger = settings.LOGGER
 http = urllib3.PoolManager()
 
+
 async def generate_themes(question: str, responses_df: pd.DataFrame, llm) -> pd.DataFrame:
     """Generate, condense, and refine themes for a question's responses.
 

@@ -1,16 +1,9 @@
-import datetime
 import os
 
 import pandas as pd
 from themefinder.llm import OpenAILLM
 
-from consultations.models import Consultation, Question
-
-
-def record_run_timestamp(consultation: Consultation) -> None:
-    """Record the latest pipeline run while legacy recovery still reads this field."""
-    consultation.timestamp = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d_%H-%M-%S-%f")
-    consultation.save(update_fields=["timestamp"])
+from consultations.models import Question
 
 
 def load_responses(question: Question) -> pd.DataFrame:

@@ -37,7 +37,7 @@ def test_find_themes_for_question_reads_and_persists_database_rows():
     create_response(question, 10, "Improve access")
 
     with (
-        patch("data_pipeline.find_themes._make_llm"),
+        patch("data_pipeline.find_themes.create_llm"),
         patch(
             "data_pipeline.find_themes.process_question",
             new=AsyncMock(return_value=[theme_node()]),
@@ -67,7 +67,7 @@ def test_find_themes_for_question_keeps_persisted_result_when_notification_fails
     create_response(question, 10, "Improve access")
 
     with (
-        patch("data_pipeline.find_themes._make_llm"),
+        patch("data_pipeline.find_themes.create_llm"),
         patch(
             "data_pipeline.find_themes.process_question",
             new=AsyncMock(return_value=[theme_node()]),
@@ -88,7 +88,11 @@ async def test_process_question_clusters_only_more_than_twenty_themes():
     responses = pd.DataFrame([{"response_id": 1, "response": "Response"}])
     refined = pd.DataFrame(
         [
-            {"topic": f"Theme {index}: Description", "topic_id": str(index), "source_topic_count": 1}
+            {
+                "topic": f"Theme {index}: Description",
+                "topic_id": str(index),
+                "source_topic_count": 1,
+            }
             for index in range(21)
         ]
     )

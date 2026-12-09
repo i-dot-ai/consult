@@ -18,7 +18,6 @@ from consultations.models import (
 from data_pipeline.models import DetailDetectionInput, ThemeMappingInput
 from data_pipeline.runtime import create_llm as _llm
 from data_pipeline.runtime import load_responses as _load_responses
-from data_pipeline.runtime import record_run_timestamp as _record_run_timestamp
 from data_pipeline.sync.candidate_themes import _import_candidate_theme_responses
 from data_pipeline.sync.response_annotations import _import_response_annotations
 
@@ -151,7 +150,6 @@ def assign_themes(
     consultation: Consultation, model_name: str, assignment_target: AssignmentTarget
 ) -> None:
     """Assign themes from database inputs and persist each question independently."""
-    _record_run_timestamp(consultation)
     llm = _llm(model_name)
     failed_questions = []
 
