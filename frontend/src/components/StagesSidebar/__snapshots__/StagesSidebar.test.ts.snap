@@ -10,7 +10,7 @@ exports[`StagesSidebar > matches snapshot 1`] = `
       <!---->
       <!---->
       <span
-        class="text-surface"
+        class="text-surface uppercase text-sm"
       >
         Test Title
       </span>
@@ -25,10 +25,10 @@ exports[`StagesSidebar > matches snapshot 1`] = `
       class="flex flex-col gap-4 mt-4"
     >
       <li
-        class="flex items-center gap-2"
+        class="flex items-start gap-2"
       >
         <div
-          class="rounded-full w-6 h-6 flex items-center justify-center bg-success"
+          class="rounded-full w-6 h-6 flex items-center justify-center shrink-0 bg-success"
         >
           <div
             class="bg-success rounded-full w-6 h-6 flex items-center justify-center"
@@ -55,17 +55,18 @@ exports[`StagesSidebar > matches snapshot 1`] = `
         </div>
          
         <p
-          class="text-surface-dark-25"
+          class="ruby text-surface-dark-25"
         >
-          Item 1
+          Item 1 
+          <!---->
         </p>
         <!---->
       </li>
       <li
-        class="flex items-center gap-2"
+        class="flex items-start gap-2"
       >
         <div
-          class="rounded-full w-6 h-6 flex items-center justify-center bg-plain-dark text-white border border-plain-dark"
+          class="rounded-full w-6 h-6 flex items-center justify-center shrink-0 bg-plain-dark text-white border border-plain-dark"
         >
           <span
             data-testid="number-display-2"
@@ -76,17 +77,18 @@ exports[`StagesSidebar > matches snapshot 1`] = `
         </div>
          
         <p
-          class="text-plain-dark font-[500]"
+          class="ruby text-plain-dark font-[500]"
         >
-          Item 2
+          Item 2 
+          <!---->
         </p>
         <!---->
       </li>
       <li
-        class="flex items-center gap-2"
+        class="flex items-start gap-2"
       >
         <div
-          class="rounded-full w-6 h-6 flex items-center justify-center bg-white text-surface border border-surface"
+          class="rounded-full w-6 h-6 flex items-center justify-center shrink-0 bg-white text-surface border border-surface"
         >
           <span
             data-testid="number-display-3"
@@ -97,9 +99,10 @@ exports[`StagesSidebar > matches snapshot 1`] = `
         </div>
          
         <p
-          class="text-surface"
+          class="ruby text-surface"
         >
-          Item 3
+          Item 3 
+          <!---->
         </p>
         <!---->
       </li>

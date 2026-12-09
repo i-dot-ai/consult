@@ -8,7 +8,7 @@ exports[`ConsultationPeople > matches snapshot 1`] = `
     <!---->
     <a
       aria-label="Back to the consultation"
-      class="transition-colors duration-300 focus-highlighted hover:underline"
+      class="transition-colors duration-300 focus-highlighted hover:decoration-3 underline decoration-1"
       data-testid="Back to the consultation"
       href="/consultations/95ab7567-9381-48eb-8d20-ddeb43691b58"
       role="link"
