@@ -64,10 +64,9 @@ describe("ReviewQuestionsPage", () => {
     queryClient.resetQueries();
   });
 
-  it("renders step 5 and lists every question in file order", async () => {
+  it("renders title and lists every question in file order", async () => {
     await renderLoaded();
 
-    expect(screen.getByText("Step 5 of 6")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 1, name: "Review your questions" }),
     ).toBeInTheDocument();

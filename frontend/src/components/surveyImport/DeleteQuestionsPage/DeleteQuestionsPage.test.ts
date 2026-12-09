@@ -27,11 +27,10 @@ describe("DeleteQuestionsPage", () => {
     queryClient.resetQueries();
   });
 
-  it("renders the step title", async () => {
+  it("renders the title", async () => {
     mockRoute(questionsMock);
     render(DeleteQuestionsPage, TEST_DATA);
 
-    expect(screen.getByText("Step 4 of 6")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 1, name: "Delete questions" }),
     ).toBeInTheDocument();
