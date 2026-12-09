@@ -10,6 +10,7 @@
   export let role: "button" | "link" = "button";
   export let openNewTab: boolean = false;
   export let testId: string = "";
+  export let colorVariant: "neutral" | "subtle" | "primary" = "neutral";
 </script>
 
 <svelte:element
@@ -19,12 +20,15 @@
     "duration-300",
     "focus-highlighted",
 
-    variant === "inline" && "hover:underline",
+    variant === "inline" && colorVariant !== "subtle" && "hover:decoration-3",
 
     variant === "block" && "block",
     variant === "block" && "rounded-xl",
     variant === "block" && "cursor-pointer",
     variant === "block" && "hover:bg-surface-light-80",
+
+    colorVariant !== "subtle" && "underline decoration-1",
+    colorVariant === "primary" && "text-primary",
   ])}
   target={openNewTab ? "_blank" : undefined}
   href={variant === "inline" ? href : null}
