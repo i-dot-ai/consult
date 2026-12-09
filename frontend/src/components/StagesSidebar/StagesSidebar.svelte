@@ -5,6 +5,7 @@
   import Check from "../svg/material/Check.svelte";
   import Title from "../Title.svelte";
   import Link from "../Link.svelte";
+  import OpenInNew from "../svg/material/OpenInNew.svelte";
 
   export interface StagesSidebarItem {
     text: string;
@@ -52,7 +53,12 @@
 
         {#if item.url && item.status === "done"}
           <Link href={item.url}>
-            {item.text}
+            <span class="flex items-center gap-1">
+              {item.text}
+              <MaterialIcon color="fill-surface">
+                <OpenInNew />
+              </MaterialIcon>
+            </span>
           </Link>
         {:else}
           <p class={clsx([
