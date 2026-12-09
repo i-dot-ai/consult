@@ -22,6 +22,7 @@ import {
 } from "./queries/consultations/types";
 import { fetchBackendApi } from "./api";
 import type { AstroGlobal } from "astro";
+import type { StagesSidebarItem } from "../components/StagesSidebar/StagesSidebar.svelte";
 
 export const getEnvironment = (): string | undefined => {
   if (typeof process !== "undefined" && process.env?.PUBLIC_ENVIRONMENT) {
@@ -473,3 +474,45 @@ export function mockRoute(mock: Mock) {
     },
   );
 }
+
+
+export function buildStagesSidebarItems(variant: "surveyImportSteps" | "consultationStages", consultation: ConsultationV2): StagesSidebarItem[] {
+  if (variant === "surveyImportSteps") {
+    return [
+      { text: "Export the responses (happens outside Consult)", status: "future" },
+      { text: "Prepare your file (happens outside Consult)", status: "future" },
+      { text: "Upload your file", status: "future" },
+      { text: "Delete questions", status: "future" },
+      { text: "Review your questions", status: "future" },
+      { text: "Set up your charts and filters", status: "future" },
+    ];
+  } else if (variant === "consultationStages") {
+    const dataSetupStatus = consultation.stage === "setup" ? "current" : "done";
+    const findingThemesStatus = consultation.running_job === "find-themes"
+      ? "current"
+      : consultation.stage === "setup"
+        ? "future"
+        : "done";
+    const finalisingThemesStatus = consultation.stage === "finalising_themes"
+      ? "current"
+      : consultation.stage === "setup" || consultation.running_job === "find-themes"
+        ? "future"
+        : "done";
+    const assigningThemesStatus = consultation.running_job === "assign-themes"
+      ? "current"
+      : consultation.stage === "analysis"
+        ? "done"
+        : "future";
+    const analysisStatus = consultation.stage === "analysis" ? "current" : "future";
+
+    return [
+      { text: "Data set-up", status: dataSetupStatus },
+      { text: "Finding themes", status: findingThemesStatus },
+      { text: "Finalising themes", status: finalisingThemesStatus },
+      { text: "Assigning themes", status: assigningThemesStatus },
+      { text: "Analysis", status: analysisStatus },
+    ];
+  } else {
+    return [];
+  };
+};
