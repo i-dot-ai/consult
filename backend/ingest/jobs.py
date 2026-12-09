@@ -5,13 +5,35 @@ from django.core.files.storage import default_storage
 from django.db import connection
 
 from consultations import models
-from ingest.consultation_file import import_consultation_data, read_consultation_file
+from ingest.consultation_file import import_consultation_data, open_consultation_file
 from rq_context import job
 
 logger = settings.LOGGER
 
 
-@job("default", timeout=86400)
+def mark_import_failed_after_worker_failure(
+    rq_job, redis_connection, exception_type, value, traceback
+):
+    """Record the failure when RQ terminates the job before its own except block can run."""
+    file_upload = (
+        models.FileUpload.objects.filter(
+            id=rq_job.args[0], status=models.FileUpload.Status.PROCESSING
+        )
+        .select_related("consultation")
+        .first()
+    )
+    if file_upload is None:
+        return
+    file_upload.status = models.FileUpload.Status.FAILED
+    file_upload.error_message = "The import was stopped before it finished."
+    file_upload.save(update_fields=["status", "error_message"])
+    models.Consultation.objects.filter(
+        id=file_upload.consultation_id,
+        survey_import_status=models.Consultation.SurveyImportStatus.FILE_UPLOADING,
+    ).update(survey_import_status=models.Consultation.SurveyImportStatus.IMPORT_FAILED)
+
+
+@job("default", timeout=86400, on_failure=mark_import_failed_after_worker_failure)
 def add_consultation_job(file_upload_id: UUID) -> None:
     """Import consultation data from a raw file uploaded to storage."""
     file_upload = models.FileUpload.objects.select_related("consultation").get(id=file_upload_id)
@@ -22,10 +44,10 @@ def add_consultation_job(file_upload_id: UUID) -> None:
 
     try:
         with default_storage.open(file_upload.s3_key, "rb") as uploaded_file:
-            question_texts, response_rows = read_consultation_file(
+            question_texts, response_rows = open_consultation_file(
                 uploaded_file, file_upload.s3_key, consultation.data_source
             )
-        import_consultation_data(consultation, question_texts, response_rows)
+            import_consultation_data(consultation, question_texts, response_rows)
     except Exception as error:
         logger.exception(
             "add_consultation job failed for consultation_id={consultation_id}, "
