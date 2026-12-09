@@ -4,7 +4,6 @@ from typing import Literal
 import urllib3
 from django.conf import settings
 
-from data_pipeline.models import PipelineRun
 from hosting_environment import HostingEnvironment
 
 logger = settings.LOGGER
@@ -35,7 +34,6 @@ def build_slack_message(
     consultation_name: str,
     user_id: int | str,
     job_id: str | None,
-    run: PipelineRun | None = None,
 ) -> dict:
     title = f"{MESSAGE_TITLES[job_type][status]} {consultation_name}"
     blocks: list[dict] = [
@@ -50,39 +48,6 @@ def build_slack_message(
             ],
         },
     ]
-    # Only a finished run has skipped questions and an output folder to link to.
-    if status == "SUCCEEDED" and run:
-        if run.skipped_questions:
-            blocks.append(
-                {
-                    "type": "section",
-                    "text": {
-                        "type": "mrkdwn",
-                        "text": "⚠️ *Skipped questions (failed and left out of this run):*\n"
-                        + ", ".join(f"`{question}`" for question in run.skipped_questions),
-                    },
-                }
-            )
-        output_folder = "sign_off" if job_type == "FIND_THEMES" else "mapping"
-        output_prefix = (
-            f"app_data/consultations/{consultation_code}/outputs/{output_folder}/{run.run_date}/"
-        )
-        s3_url = (
-            f"https://s3.console.aws.amazon.com/s3/buckets/{settings.AWS_BUCKET_NAME}"
-            f"?prefix={output_prefix}&region={settings.AWS_REGION}"
-        )
-        blocks.append(
-            {
-                "type": "actions",
-                "elements": [
-                    {
-                        "type": "button",
-                        "text": {"type": "plain_text", "text": "View data in S3"},
-                        "url": s3_url,
-                    }
-                ],
-            }
-        )
     return {"text": title, "blocks": blocks}
 
 
@@ -94,7 +59,6 @@ def notify_job_status(
     consultation_name: str,
     user_id: int | str,
     job_id: str | None,
-    run: PipelineRun | None = None,
 ) -> None:
     """Never raises: a notification must not change the outcome of the job it reports on."""
     if not HostingEnvironment.is_deployed():
@@ -116,7 +80,6 @@ def notify_job_status(
         consultation_name=consultation_name,
         user_id=user_id,
         job_id=job_id,
-        run=run,
     )
     try:
         response = http.request(

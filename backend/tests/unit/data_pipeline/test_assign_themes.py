@@ -216,6 +216,7 @@ def test_assign_selected_themes_retry_reprocesses_an_edited_theme():
 def test_assign_selected_themes_retry_reprocesses_after_theme_deletion():
     consultation = ConsultationFactory(stage=Consultation.Stage.ASSIGNING_THEMES)
     question = QuestionFactory(consultation=consultation, number=1)
+    question_modified_at = question.modified_at
     response = create_response(question, 10, "Response")
     retained_theme = SelectedTheme.objects.create(
         question=question, name="Access", description="Access", key="A"
@@ -230,6 +231,11 @@ def test_assign_selected_themes_retry_reprocesses_after_theme_deletion():
     )
     annotation.themes.add(retained_theme, deleted_theme)
     deleted_theme.delete()
+
+    question.refresh_from_db()
+    assert question.modified_at > question_modified_at
+    assert list(annotation.themes.all()) == [retained_theme]
+
     details = pd.DataFrame([{"response_id": 10, "evidence_rich": "YES"}])
     mappings = pd.DataFrame([{"response_id": 10, "labels": ["A"]}])
 
@@ -243,3 +249,5 @@ def test_assign_selected_themes_retry_reprocesses_after_theme_deletion():
         assign_themes(consultation, consultation.model_name, "selected_themes")
 
     process.assert_awaited_once()
+    persisted_annotation = ResponseAnnotation.objects.get(response=response)
+    assert list(persisted_annotation.themes.all()) == [retained_theme]

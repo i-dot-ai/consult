@@ -237,10 +237,3 @@ class AnnotationBatch(BaseModel):
 
 class ThemeNodeList(BaseModel):
     theme_nodes: list[ThemeNode]
-
-
-class PipelineRun(BaseModel):
-    """Outcome of one find-themes or assign-themes run in the worker."""
-
-    run_date: str
-    skipped_questions: list[str] = Field(default_factory=list)

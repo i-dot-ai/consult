@@ -29,7 +29,6 @@ def test_process_assign_themes_imports_selected_theme_results():
     assert [call.kwargs["status"] for call in notify.call_args_list] == ["RUNNING", "SUCCEEDED"]
     assert notify.call_args.kwargs["job_type"] == "ASSIGN_THEMES"
     assert notify.call_args.kwargs["consultation_code"] == consultation.code
-    assert notify.call_args.kwargs["run"] is None
 
 
 @pytest.mark.django_db
@@ -95,7 +94,6 @@ def test_assign_failure_callback_returns_selected_flow_to_finalising():
         consultation_name=consultation.title,
         user_id=1,
         job_id="rq-job-id",
-        run=None,
     )
 
 
