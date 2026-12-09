@@ -35,7 +35,6 @@ def build_slack_message(
     consultation_name: str,
     user_id: int | str,
     job_id: str | None,
-    question_number: int | None = None,
     run: PipelineRun | None = None,
 ) -> dict:
     title = f"{MESSAGE_TITLES[job_type][status]} {consultation_name}"
@@ -51,16 +50,6 @@ def build_slack_message(
             ],
         },
     ]
-    if question_number is not None:
-        blocks.append(
-            {
-                "type": "section",
-                "text": {
-                    "type": "mrkdwn",
-                    "text": f"*Question number:*\n{question_number}",
-                },
-            }
-        )
     # Only a finished run has skipped questions and an output folder to link to.
     if status == "SUCCEEDED" and run:
         if run.skipped_questions:
@@ -105,7 +94,6 @@ def notify_job_status(
     consultation_name: str,
     user_id: int | str,
     job_id: str | None,
-    question_number: int | None = None,
     run: PipelineRun | None = None,
 ) -> None:
     """Never raises: a notification must not change the outcome of the job it reports on."""
@@ -128,7 +116,6 @@ def notify_job_status(
         consultation_name=consultation_name,
         user_id=user_id,
         job_id=job_id,
-        question_number=question_number,
         run=run,
     )
     try:
