@@ -13,7 +13,7 @@ from consultations.models import (
     ResponseAnnotation,
     SelectedTheme,
 )
-from data_pipeline.assign_themes import assign_themes
+from data_pipeline.assign_themes import assign_themes_for_question
 from factories import ConsultationFactory, QuestionFactory
 
 
@@ -48,11 +48,11 @@ def test_assign_candidate_themes_persists_mapping_and_detail_detection():
     with (
         patch("data_pipeline.assign_themes._llm"),
         patch(
-            "data_pipeline.assign_themes._assign_themes_for_question",
+            "data_pipeline.assign_themes._generate_assignments",
             new=AsyncMock(return_value=(details, mappings)),
         ) as process,
     ):
-        assign_themes(consultation, consultation.model_name, "candidate_themes")
+        assign_themes_for_question(question.id, consultation.model_name, "candidate_themes")
 
     assert process.await_args.args[1].to_dict("records") == [
         {"response_id": 10, "response": "Canonical V2 response"}
@@ -79,11 +79,11 @@ def test_assign_selected_themes_persists_all_worker_outputs():
     with (
         patch("data_pipeline.assign_themes._llm"),
         patch(
-            "data_pipeline.assign_themes._assign_themes_for_question",
+            "data_pipeline.assign_themes._generate_assignments",
             new=AsyncMock(return_value=(details, mappings)),
         ),
     ):
-        assign_themes(consultation, consultation.model_name, "selected_themes")
+        assign_themes_for_question(question.id, consultation.model_name, "selected_themes")
 
     annotation = ResponseAnnotation.objects.get(response=response)
     theme.refresh_from_db()
@@ -128,11 +128,11 @@ def test_assign_themes_maps_duplicate_names_by_topic_id(assignment_target):
     with (
         patch("data_pipeline.assign_themes._llm"),
         patch(
-            "data_pipeline.assign_themes._assign_themes_for_question",
+            "data_pipeline.assign_themes._generate_assignments",
             new=AsyncMock(return_value=(details, mappings)),
         ),
     ):
-        assign_themes(consultation, consultation.model_name, assignment_target)
+        assign_themes_for_question(question.id, consultation.model_name, assignment_target)
 
     if assignment_target == "selected_themes":
         assert list(first_response.annotation.themes.all()) == [first_theme]
@@ -171,14 +171,35 @@ def test_assign_themes_retry_skips_completed_questions():
     with (
         patch("data_pipeline.assign_themes._llm"),
         patch(
-            "data_pipeline.assign_themes._assign_themes_for_question",
+            "data_pipeline.assign_themes._generate_assignments",
             new=AsyncMock(return_value=(details, mappings)),
         ) as process,
     ):
-        assign_themes(consultation, consultation.model_name, "candidate_themes")
+        for question in (completed_question, incomplete_question):
+            assign_themes_for_question(question.id, consultation.model_name, "candidate_themes")
 
     process.assert_awaited_once()
     assert process.await_args.args[0] == incomplete_question
+
+
+@pytest.mark.django_db
+def test_assign_themes_for_question_raises_and_persists_nothing_on_failure():
+    consultation = ConsultationFactory(stage=Consultation.Stage.ASSIGNING_THEMES)
+    question = QuestionFactory(consultation=consultation, number=1)
+    response = create_response(question, 10, "Response")
+    SelectedTheme.objects.create(question=question, name="Access", description="Access")
+
+    with (
+        patch("data_pipeline.assign_themes._llm"),
+        patch(
+            "data_pipeline.assign_themes._generate_assignments",
+            new=AsyncMock(side_effect=RuntimeError("LLM unavailable")),
+        ),
+        pytest.raises(RuntimeError, match="LLM unavailable"),
+    ):
+        assign_themes_for_question(question.id, consultation.model_name, "selected_themes")
+
+    assert not ResponseAnnotation.objects.filter(response=response).exists()
 
 
 @pytest.mark.django_db
@@ -203,11 +224,11 @@ def test_assign_selected_themes_retry_reprocesses_an_edited_theme():
     with (
         patch("data_pipeline.assign_themes._llm"),
         patch(
-            "data_pipeline.assign_themes._assign_themes_for_question",
+            "data_pipeline.assign_themes._generate_assignments",
             new=AsyncMock(return_value=(details, mappings)),
         ) as process,
     ):
-        assign_themes(consultation, consultation.model_name, "selected_themes")
+        assign_themes_for_question(question.id, consultation.model_name, "selected_themes")
 
     process.assert_awaited_once()
 
@@ -242,11 +263,11 @@ def test_assign_selected_themes_retry_reprocesses_after_theme_deletion():
     with (
         patch("data_pipeline.assign_themes._llm"),
         patch(
-            "data_pipeline.assign_themes._assign_themes_for_question",
+            "data_pipeline.assign_themes._generate_assignments",
             new=AsyncMock(return_value=(details, mappings)),
         ) as process,
     ):
-        assign_themes(consultation, consultation.model_name, "selected_themes")
+        assign_themes_for_question(question.id, consultation.model_name, "selected_themes")
 
     process.assert_awaited_once()
     persisted_annotation = ResponseAnnotation.objects.get(response=response)
