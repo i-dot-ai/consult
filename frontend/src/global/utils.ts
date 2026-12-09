@@ -476,15 +476,46 @@ export function mockRoute(mock: Mock) {
 }
 
 
-export function buildStagesSidebarItems(variant: "surveyImportSteps" | "consultationStages", consultation: ConsultationV2): StagesSidebarItem[] {
+export function buildStagesSidebarItems(
+  variant: "surveyImportSteps" | "consultationStages",
+  consultation: ConsultationV2,
+  step?: "selectProvider" | "checks" | "uploadFile" | "deleteQuestions" | "reviewQuestions" | "chartsAndFilters"
+): StagesSidebarItem[] {
   if (variant === "surveyImportSteps") {
+    const exportResponsesStatus = step === "selectProvider"
+      ? "current"
+      : "done";
+    const checksStatus = step === "checks"
+      ? "current"
+      : step === "selectProvider"
+        ? "future"
+        : "done";
+    const uploadFileStatus = step === "uploadFile"
+      ? "current"
+      : step === "selectProvider" || step === "checks"
+        ? "future"
+        : "done";
+    const deleteQuestionStatus = step === "deleteQuestions"
+      ? "current"
+      : step === "reviewQuestions" || step === "chartsAndFilters"
+        ? "done"
+        : "future"
+    const reviewQuestionStatus = step === "reviewQuestions"
+      ? "current"
+      : step === "chartsAndFilters"
+        ? "done"
+        : "future"
+    const chartsAndFiltersStatus = step === "chartsAndFilters"
+      ? "current"
+      : "future"
+
     return [
-      { text: "Export the responses (happens outside Consult)", status: "future" },
-      { text: "Prepare your file (happens outside Consult)", status: "future" },
-      { text: "Upload your file", status: "future" },
-      { text: "Delete questions", status: "future" },
-      { text: "Review your questions", status: "future" },
-      { text: "Set up your charts and filters", status: "future" },
+      { text: "Export the responses (happens outside Consult)", status: exportResponsesStatus },
+      { text: "Prepare your file (happens outside Consult)", status: checksStatus },
+      { text: "Upload your file", status: uploadFileStatus },
+      { text: "Delete questions", status: deleteQuestionStatus },
+      { text: "Review your questions", status: reviewQuestionStatus },
+      { text: "Set up your charts and filters", status: chartsAndFiltersStatus },
     ];
   } else if (variant === "consultationStages") {
     const dataSetupStatus = consultation.stage === "setup" ? "current" : "done";
