@@ -167,8 +167,25 @@ module "frontend" {
   entrypoint = ["npm", "start"]
 }
 
+# Split so a long pipeline job can never occupy every worker: "general" stays
+# free for lightweight jobs. Its name is unchanged to avoid replacing
+# the running service.
+locals {
+  worker_groups = {
+    general = { name = "${local.name}-worker", queues = "default", task_count = 1 }
+    pipeline = { name = "${local.name}-worker-pipeline", queues = "default pipeline", task_count = 2 }
+  }
+}
+
+# Remove once every environment has applied this change.
+moved {
+  from = module.worker
+  to   = module.worker["general"]
+}
+
 module "worker" {
-  name = "${local.name}-worker"
+  for_each = local.worker_groups
+  name     = each.value.name
   # checkov:skip=CKV_SECRET_4:Skip secret check as these have to be used within the Github Action
   # checkov:skip=CKV_TF_1: We're using semantic versions instead of commit hash
   #source                      = "../../i-dot-ai-core-terraform-modules//modules/infrastructure/ecs" # For testing local changes
@@ -183,6 +200,7 @@ module "worker" {
   ecs_cluster_id               = data.terraform_remote_state.platform.outputs.ecs_cluster_id
   ecs_cluster_name             = data.terraform_remote_state.platform.outputs.ecs_cluster_name
   task_additional_iam_policies = local.additional_policy_arns
+  permissions_boundary_name    = "infra/i-dot-ai-${var.env}-${var.project_name}-perms-boundary-app"
   certificate_arn              = module.acm_certificate.arn
   create_networking            = false
   create_listener              = false
@@ -190,7 +208,8 @@ module "worker" {
   environment_variables = merge(local.base_env_vars, local.django_env_vars, {
     "APP_NAME"                 = var.project_name
     "EXECUTION_CONTEXT"        = "worker"
-    "OTEL_SERVICE_NAME"        = "consult-worker"
+    "RQ_QUEUES"                = each.value.queues
+    "OTEL_SERVICE_NAME"        = "consult-worker-${each.key}"
     "DOCKER_BUILDER_CONTAINER" = "${var.project_name}-worker"
     "SENTRY_DSN"               = var.backend_sentry_dsn
     "SENTRY_RELEASE"           = data.aws_ssm_parameter.image_tags["backend"].value
@@ -217,8 +236,9 @@ module "worker" {
     startPeriod = 60
   }
 
-  autoscaling_minimum_target = 3
-  autoscaling_maximum_target = 3
+  autoscaling_minimum_target = each.value.task_count
+  autoscaling_maximum_target = each.value.task_count
+  desired_app_count          = each.value.task_count
 
   additional_execution_role_tags = {
     "RolePassableByRunner" = "True"
@@ -319,24 +339,25 @@ module "frontend-ecs-alarm" {
 }
 
 # Worker is an RQ queue processor: bursty CPU by design (long-running jobs
-# can pin a single task's CPU), pinned at 3 tasks with no autoscaling.
+# can pin a single task's CPU), pinned task counts with no autoscaling.
 # Overrides raise the CPU alarms to tolerate legitimate job runs while
 # keeping memory, availability, and placement alarms at their defaults.
 module "worker-ecs-alarm" {
+  for_each = local.worker_groups
   # checkov:skip=CKV_TF_1: We're using semantic versions instead of commit hash
   # source         = "../../i-dot-ai-core-terraform-modules/modules/observability/ecs-alarms"
   source         = "git::https://github.com/i-dot-ai/i-dot-ai-core-terraform-modules.git//modules/observability/ecs-alarms?ref=v2.0.0-ecs-alarms"
-  name           = "${local.name}-worker"
+  name           = each.value.name
   sns_topic_arns = [module.sns_topic.sns_topic_arn]
 
   ecs_metadata = {
     container_insights_enabled = data.terraform_remote_state.platform.outputs.container_insights_enabled
     cluster_name               = data.terraform_remote_state.platform.outputs.ecs_cluster_name
-    service_name               = module.worker.ecs_service_name
-    is_fargate                 = module.worker.is_fargate
-    task_cpu                   = module.worker.task_cpu
-    task_memory_mib            = module.worker.task_memory_mib
-    ephemeral_storage_gib      = module.worker.ephemeral_storage_gib
+    service_name               = module.worker[each.key].ecs_service_name
+    is_fargate                 = module.worker[each.key].is_fargate
+    task_cpu                   = module.worker[each.key].task_cpu
+    task_memory_mib            = module.worker[each.key].task_memory_mib
+    ephemeral_storage_gib      = module.worker[each.key].ephemeral_storage_gib
   }
 
   alarms_config = {
