@@ -12,12 +12,7 @@
     isExternal?: boolean;
   }
 
-  let {
-    backText,
-    backUrl,
-    title,
-    isExternal,
-  }: Props = $props();
+  let { backText, backUrl, title, isExternal }: Props = $props();
 </script>
 
 <div>

@@ -477,46 +477,55 @@ export function mockRoute(mock: Mock) {
   );
 }
 
-
 export function buildStagesSidebarItems(
   variant: "surveyImportSteps" | "consultationStages",
   consultation: ConsultationV2,
-  step?: "selectProvider" | "checks" | "uploadFile" | "deleteQuestions" | "reviewQuestions" | "chartsAndFilters"
+  step?:
+    | "selectProvider"
+    | "checks"
+    | "uploadFile"
+    | "deleteQuestions"
+    | "reviewQuestions"
+    | "chartsAndFilters",
 ): StagesSidebarItem[] {
   if (variant === "surveyImportSteps") {
-    const exportResponsesStatus = step === "selectProvider"
-      ? "current"
-      : "done";
-    const checksStatus = step === "checks"
-      ? "current"
-      : step === "selectProvider"
-        ? "future"
-        : "done";
-    const uploadFileStatus = step === "uploadFile"
-      ? "current"
-      : step === "selectProvider" || step === "checks"
-        ? "future"
-        : "done";
-    const deleteQuestionStatus = step === "deleteQuestions"
-      ? "current"
-      : step === "reviewQuestions" || step === "chartsAndFilters"
-        ? "done"
-        : "future"
-    const reviewQuestionStatus = step === "reviewQuestions"
-      ? "current"
-      : step === "chartsAndFilters"
-        ? "done"
-        : "future"
-    const chartsAndFiltersStatus = step === "chartsAndFilters"
-      ? "current"
-      : "future"
+    const exportResponsesStatus =
+      step === "selectProvider" ? "current" : "done";
+    const checksStatus =
+      step === "checks"
+        ? "current"
+        : step === "selectProvider"
+          ? "future"
+          : "done";
+    const uploadFileStatus =
+      step === "uploadFile"
+        ? "current"
+        : step === "selectProvider" || step === "checks"
+          ? "future"
+          : "done";
+    const deleteQuestionStatus =
+      step === "deleteQuestions"
+        ? "current"
+        : step === "reviewQuestions" || step === "chartsAndFilters"
+          ? "done"
+          : "future";
+    const reviewQuestionStatus =
+      step === "reviewQuestions"
+        ? "current"
+        : step === "chartsAndFilters"
+          ? "done"
+          : "future";
+    const chartsAndFiltersStatus =
+      step === "chartsAndFilters" ? "current" : "future";
 
     return [
       {
         text: "Export the responses (happens outside Consult)",
         status: exportResponsesStatus,
         Icon: OpenInNew,
-        url: consultation ? getDataUploadSelectProviderUrl(consultation.id) : undefined,
+        url: consultation
+          ? getDataUploadSelectProviderUrl(consultation.id)
+          : undefined,
       },
       {
         text: "Prepare your file (happens outside Consult)",
@@ -532,37 +541,48 @@ export function buildStagesSidebarItems(
       {
         text: "Delete questions",
         status: deleteQuestionStatus,
-        url: consultation ? getDataUploadDeleteQuestionsUrl(consultation.id) : undefined,
+        url: consultation
+          ? getDataUploadDeleteQuestionsUrl(consultation.id)
+          : undefined,
       },
       {
         text: "Review your questions",
         status: reviewQuestionStatus,
-        url: consultation ? getDataUploadReviewQuestionsUrl(consultation.id) : undefined,
+        url: consultation
+          ? getDataUploadReviewQuestionsUrl(consultation.id)
+          : undefined,
       },
       {
         text: "Set up your charts and filters",
         status: chartsAndFiltersStatus,
-        url: consultation ? getDataUploadChartsAndFiltersUrl(consultation.id) : undefined,
+        url: consultation
+          ? getDataUploadChartsAndFiltersUrl(consultation.id)
+          : undefined,
       },
     ];
   } else if (variant === "consultationStages") {
     const dataSetupStatus = consultation.stage === "setup" ? "current" : "done";
-    const findingThemesStatus = consultation.running_job === "find-themes"
-      ? "current"
-      : consultation.stage === "setup"
-        ? "future"
-        : "done";
-    const finalisingThemesStatus = consultation.stage === "finalising_themes"
-      ? "current"
-      : consultation.stage === "setup" || consultation.running_job === "find-themes"
-        ? "future"
-        : "done";
-    const assigningThemesStatus = consultation.running_job === "assign-themes"
-      ? "current"
-      : consultation.stage === "analysis"
-        ? "done"
-        : "future";
-    const analysisStatus = consultation.stage === "analysis" ? "current" : "future";
+    const findingThemesStatus =
+      consultation.running_job === "find-themes"
+        ? "current"
+        : consultation.stage === "setup"
+          ? "future"
+          : "done";
+    const finalisingThemesStatus =
+      consultation.stage === "finalising_themes"
+        ? "current"
+        : consultation.stage === "setup" ||
+            consultation.running_job === "find-themes"
+          ? "future"
+          : "done";
+    const assigningThemesStatus =
+      consultation.running_job === "assign-themes"
+        ? "current"
+        : consultation.stage === "analysis"
+          ? "done"
+          : "future";
+    const analysisStatus =
+      consultation.stage === "analysis" ? "current" : "future";
 
     return [
       { text: "Data set-up", status: dataSetupStatus },
@@ -573,5 +593,5 @@ export function buildStagesSidebarItems(
     ];
   } else {
     return [];
-  };
-};
+  }
+}

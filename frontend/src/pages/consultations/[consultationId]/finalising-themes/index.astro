@@ -13,8 +13,14 @@ import type { ConsultationV2 } from "../../../../global/queries/consultations/ty
 
 const { consultationId } = (Astro as unknown as AstroGlobalRuntime).params;
 
-const { error: consultationError, data: consultationData, status: consultationStatus } =
-  await fetchBackendApi<ConsultationV2>(Astro, getApiConsultationUrl(consultationId || ""));
+const {
+  error: consultationError,
+  data: consultationData,
+  status: consultationStatus,
+} = await fetchBackendApi<ConsultationV2>(
+  Astro,
+  getApiConsultationUrl(consultationId || ""),
+);
 
 if (consultationError) {
   return buildResponse(consultationStatus);
@@ -26,7 +32,10 @@ if (consultationError) {
     <div slot="aside">
       <StagesSidebar
         title="Stages of this consultation"
-        items={buildStagesSidebarItems("consultationStages", consultationData as ConsultationV2)}
+        items={buildStagesSidebarItems(
+          "consultationStages",
+          consultationData as ConsultationV2,
+        )}
       />
     </div>
 

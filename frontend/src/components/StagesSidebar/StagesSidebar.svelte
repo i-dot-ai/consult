@@ -20,10 +20,7 @@
     items: StagesSidebarItem[];
   }
 
-  let {
-    title,
-    items,
-  }: Props = $props();
+  let { title, items }: Props = $props();
 </script>
 
 <div>
@@ -36,20 +33,29 @@
       {@const displayNumber = i + 1}
 
       <li class="flex items-start gap-2">
-        <div class={clsx([
-          "rounded-full w-6 h-6 flex items-center justify-center shrink-0",
-          item.status === "done" && "bg-success",
-          item.status === "current" && "bg-plain-dark text-white border border-plain-dark",
-          item.status === "future" && "bg-white text-surface border border-surface",
-        ])}>
+        <div
+          class={clsx([
+            "rounded-full w-6 h-6 flex items-center justify-center shrink-0",
+            item.status === "done" && "bg-success",
+            item.status === "current" &&
+              "bg-plain-dark text-white border border-plain-dark",
+            item.status === "future" &&
+              "bg-white text-surface border border-surface",
+          ])}
+        >
           {#if item.status === "done"}
-            <div class="bg-success rounded-full w-6 h-6 flex items-center justify-center" data-testid="check-icon">
+            <div
+              class="bg-success rounded-full w-6 h-6 flex items-center justify-center"
+              data-testid="check-icon"
+            >
               <MaterialIcon color="fill-white" size="1.1rem">
                 <Check />
               </MaterialIcon>
             </div>
           {:else}
-            <span data-testid={`number-display-${displayNumber}`}>{displayNumber}</span>
+            <span data-testid={`number-display-${displayNumber}`}
+              >{displayNumber}</span
+            >
           {/if}
         </div>
 
@@ -66,12 +72,14 @@
             </span>
           </Link>
         {:else}
-          <p class={clsx([
-            "ruby",
-            item.status === "done" && "text-surface-dark-25",
-            item.status === "current" && "text-plain-dark font-[500]",
-            item.status === "future" && "text-surface",
-          ])}>
+          <p
+            class={clsx([
+              "ruby",
+              item.status === "done" && "text-surface-dark-25",
+              item.status === "current" && "text-plain-dark font-[500]",
+              item.status === "future" && "text-surface",
+            ])}
+          >
             {item.text}
 
             {#if item.Icon}

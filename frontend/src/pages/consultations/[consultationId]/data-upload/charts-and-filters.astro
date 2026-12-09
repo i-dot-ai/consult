@@ -42,7 +42,11 @@ if (redirect) {
     <div slot="aside">
       <StagesSidebar
         title="Upload and Check the Responses"
-        items={buildStagesSidebarItems("surveyImportSteps", data as ConsultationV2, "chartsAndFilters")}
+        items={buildStagesSidebarItems(
+          "surveyImportSteps",
+          data as ConsultationV2,
+          "chartsAndFilters",
+        )}
       />
     </div>
 

@@ -50,7 +50,11 @@ await setSurveyImportStatus(
     <div slot="aside">
       <StagesSidebar
         title="Upload and Check the Responses"
-        items={buildStagesSidebarItems("surveyImportSteps", data as ConsultationV2, "selectProvider")}
+        items={buildStagesSidebarItems(
+          "surveyImportSteps",
+          data as ConsultationV2,
+          "selectProvider",
+        )}
       />
     </div>
 

@@ -1,6 +1,9 @@
 ---
 import { fetchBackendApi, buildResponse } from "../../../../global/api";
-import { buildStagesSidebarItems, getDataSetupV2Enabled } from "../../../../global/utils";
+import {
+  buildStagesSidebarItems,
+  getDataSetupV2Enabled,
+} from "../../../../global/utils";
 
 import type { AstroGlobalRuntime, Question } from "../../../../global/types";
 import type { QuestionDetailV2 } from "../../../../global/queries/questions/types";
@@ -22,8 +25,10 @@ import type { ConsultationV2 } from "../../../../global/queries/consultations/ty
 const { consultationId, questionId } = (Astro as unknown as AstroGlobalRuntime)
   .params;
 
-const { data: consultationData } =
-  await fetchBackendApi<ConsultationV2>(Astro, getApiConsultationUrl(consultationId || ""));
+const { data: consultationData } = await fetchBackendApi<ConsultationV2>(
+  Astro,
+  getApiConsultationUrl(consultationId || ""),
+);
 
 const isV2 = getDataSetupV2Enabled();
 const questionUrl = isV2
@@ -48,7 +53,10 @@ const isConfirmed = questionData?.theme_status === "confirmed";
     <div slot="aside">
       <StagesSidebar
         title="Stages of this consultation"
-        items={buildStagesSidebarItems("consultationStages", consultationData as ConsultationV2)}
+        items={buildStagesSidebarItems(
+          "consultationStages",
+          consultationData as ConsultationV2,
+        )}
       />
     </div>
 

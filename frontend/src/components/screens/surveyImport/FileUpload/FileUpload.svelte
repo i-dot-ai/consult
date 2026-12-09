@@ -61,7 +61,7 @@
 
 <section>
   <StepHeader
-    backText={"Back to step 2"}
+    backText="Back to step 2"
     backUrl={getDataUploadChecksUrl(consultationId)}
     title="Upload your file"
   />

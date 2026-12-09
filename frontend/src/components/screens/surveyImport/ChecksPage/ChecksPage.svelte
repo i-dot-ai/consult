@@ -245,7 +245,7 @@ Addresses → delete, or keep the area name only</pre>
 {/snippet}
 
 <StepHeader
-  backText={"Back to step 1"}
+  backText="Back to step 1"
   backUrl={getDataUploadSelectProviderUrl(consultationId)}
   title="Prepare your file"
   isExternal={true}

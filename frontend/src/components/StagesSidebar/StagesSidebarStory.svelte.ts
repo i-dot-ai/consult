@@ -1,30 +1,30 @@
 import OpenInNew from "../svg/material/OpenInNew.svelte";
 import StagesSidebar, { type StagesSidebarItem } from "./StagesSidebar.svelte";
 
-let title = $state("Stages of this consultation");
-let items: StagesSidebarItem[] = $state([
-    {
-        text: "Data set-up",
-        status: "done",
-        Icon: OpenInNew,
-    },
-    {
-        text: "Finding themes",
-        status: "done",
-        Icon: OpenInNew,
-    },
-    {
-        text: "Finalising themes",
-        status: "current",
-    },
-    {
-        text: "Assigning themes",
-        status: "future",
-    },
-    {
-        text: "Analysis",
-        status: "future",
-    },
+const title = $state("Stages of this consultation");
+const items: StagesSidebarItem[] = $state([
+  {
+    text: "Data set-up",
+    status: "done",
+    Icon: OpenInNew,
+  },
+  {
+    text: "Finding themes",
+    status: "done",
+    Icon: OpenInNew,
+  },
+  {
+    text: "Finalising themes",
+    status: "current",
+  },
+  {
+    text: "Assigning themes",
+    status: "future",
+  },
+  {
+    text: "Analysis",
+    status: "future",
+  },
 ]);
 
 export default {
@@ -36,13 +36,13 @@ export default {
   ],
   stories: [
     {
-        name: "With Urls",
-        props: {
-            items: items.map(item => ({
-                ...item,
-                url: "/some/url"
-            })),
-        },
+      name: "With Urls",
+      props: {
+        items: items.map((item) => ({
+          ...item,
+          url: "/some/url",
+        })),
+      },
     },
   ],
 };

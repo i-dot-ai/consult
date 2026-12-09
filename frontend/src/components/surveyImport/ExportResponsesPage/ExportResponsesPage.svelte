@@ -163,7 +163,7 @@
 {/if}
 
 <StepHeader
-  backText={"Back to overview"}
+  backText="Back to overview"
   backUrl={getDataUploadUrl(consultationId)}
   title="Export the responses"
   isExternal={true}
