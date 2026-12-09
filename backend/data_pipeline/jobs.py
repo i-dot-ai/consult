@@ -164,7 +164,8 @@ def complete_find_themes(
     with transaction.atomic():
         # Conditional update so a duplicate completion can't submit mapping twice.
         moved = Consultation.objects.filter(pk=consultation.pk, stage__in=allowed_stages).update(
-            stage=Consultation.Stage.FINALISING_THEMES, running_job=None
+            stage=Consultation.Stage.FINALISING_THEMES,
+            running_job=Consultation.RunningJob.ASSIGN_THEMES,
         )
         if not moved:
             return None
