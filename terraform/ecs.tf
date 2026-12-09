@@ -169,11 +169,23 @@ module "frontend" {
 
 # Split so a long pipeline job can never occupy every worker: "general" stays
 # free for lightweight jobs. Its name is unchanged to avoid replacing
-# the running service.
+# the running service. Target group names are set explicitly because the module
+# truncates long names to 28 characters, which gave both groups the same name in
+# preprod and prod (the limit is 32).
 locals {
   worker_groups = {
-    general = { name = "${local.name}-worker", queues = "default", task_count = 1 }
-    pipeline = { name = "${local.name}-worker-pipeline", queues = "default pipeline", task_count = 2 }
+    general = {
+      name         = "${local.name}-worker"
+      queues       = "default"
+      task_count   = 1
+      target_group = "${local.name}-gen-tg"
+    }
+    pipeline = {
+      name         = "${local.name}-worker-pipeline"
+      queues       = "default pipeline"
+      task_count   = 2
+      target_group = "${local.name}-pl-tg"
+    }
   }
 }
 
@@ -201,9 +213,7 @@ module "worker" {
   ecs_cluster_name             = data.terraform_remote_state.platform.outputs.ecs_cluster_name
   task_additional_iam_policies = local.additional_policy_arns
   permissions_boundary_name    = "infra/i-dot-ai-${var.env}-${var.project_name}-perms-boundary-app"
-  # The module truncates long names to 28 characters, so in preprod and prod both groups would
-  # get the same target group name; the general group keeps its existing one.
-  target_group_name_override = each.key == "pipeline" ? "${local.name}-pl-tg" : ""
+  target_group_name_override   = each.value.target_group
   certificate_arn              = module.acm_certificate.arn
   create_networking            = false
   create_listener              = false
