@@ -12,6 +12,7 @@ import {
   getDataUploadChecksUrl,
   getDataUploadDeleteQuestionsUrl,
   getDataUploadFileUploadUrl,
+  getDataUploadReviewQuestionsUrl,
   getDataUploadSelectProviderUrl,
   getDataUploadUrl,
 } from "./routes";
@@ -511,12 +512,38 @@ export function buildStagesSidebarItems(
       : "future"
 
     return [
-      { text: "Export the responses (happens outside Consult)", status: exportResponsesStatus, Icon: OpenInNew },
-      { text: "Prepare your file (happens outside Consult)", status: checksStatus, Icon: OpenInNew },
-      { text: "Upload your file", status: uploadFileStatus },
-      { text: "Delete questions", status: deleteQuestionStatus },
-      { text: "Review your questions", status: reviewQuestionStatus },
-      { text: "Set up your charts and filters", status: chartsAndFiltersStatus },
+      {
+        text: "Export the responses (happens outside Consult)",
+        status: exportResponsesStatus,
+        Icon: OpenInNew,
+        url: consultation ? getDataUploadSelectProviderUrl(consultation.id) : undefined,
+      },
+      {
+        text: "Prepare your file (happens outside Consult)",
+        status: checksStatus,
+        Icon: OpenInNew,
+        url: consultation ? getDataUploadChecksUrl(consultation.id) : undefined,
+      },
+      {
+        text: "Upload your file",
+        status: uploadFileStatus,
+        url: consultation ? getDataUploadUrl(consultation.id) : undefined,
+      },
+      {
+        text: "Delete questions",
+        status: deleteQuestionStatus,
+        url: consultation ? getDataUploadDeleteQuestionsUrl(consultation.id) : undefined,
+      },
+      {
+        text: "Review your questions",
+        status: reviewQuestionStatus,
+        url: consultation ? getDataUploadReviewQuestionsUrl(consultation.id) : undefined,
+      },
+      {
+        text: "Set up your charts and filters",
+        status: chartsAndFiltersStatus,
+        url: consultation ? getDataUploadChartsAndFiltersUrl(consultation.id) : undefined,
+      },
     ];
   } else if (variant === "consultationStages") {
     const dataSetupStatus = consultation.stage === "setup" ? "current" : "done";
