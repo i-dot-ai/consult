@@ -3,11 +3,9 @@
   import type { Snippet } from "svelte";
 
   import Check from "../../../svg/material/Check.svelte";
-  import Checklist from "../../../svg/material/Checklist.svelte";
   import Button from "../../../inputs/Button/Button.svelte";
   import Checkbox from "../../../inputs/Checkbox/Checkbox.svelte";
   import MaterialIcon from "../../../MaterialIcon.svelte";
-  import StepTitle from "../../../surveyImport/StepTitle/StepTitle.svelte";
   import Title from "../../../Title.svelte";
 
   import type { DataSource } from "../../../../global/queries/consultations/types";
@@ -26,6 +24,7 @@
     getDataUploadSelectProviderUrl,
     getDataUploadFileUploadUrl,
   } from "../../../../global/routes";
+  import StepHeader from "../../../surveyImport/StepHeader/StepHeader.svelte";
 
   interface Props {
     consultationId: string;
@@ -245,11 +244,10 @@ Addresses → delete, or keep the area name only</pre>
   </div>
 {/snippet}
 
-<StepTitle
-  stepNo={2}
-  maxStepNo={6}
+<StepHeader
+  backText={"Back to step 1"}
+  backUrl={getDataUploadSelectProviderUrl(consultationId)}
   title="Prepare your file"
-  Icon={Checklist}
   isExternal={true}
 />
 
