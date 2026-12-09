@@ -232,7 +232,6 @@ def test_rq_failure_callback_recovers_stuck_consultation(finding_themes):
         consultation_name=finding_themes.title,
         user_id=123,
         job_id="rq-job-id",
-        question_number=None,
         run=None,
     )
 

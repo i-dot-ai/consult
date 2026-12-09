@@ -110,7 +110,6 @@ def test_assign_failure_callback_returns_selected_flow_to_finalising():
         consultation_name=consultation.title,
         user_id=1,
         job_id="rq-job-id",
-        question_number=None,
         run=None,
     )
 

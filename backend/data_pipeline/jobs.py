@@ -73,7 +73,6 @@ def notify_consultation_job(
     user_id: int,
     job_id: str | None,
     run: PipelineRun | None = None,
-    question_number: int | None = None,
 ) -> None:
     notify_job_status(
         job_type=job_type,
@@ -82,7 +81,6 @@ def notify_consultation_job(
         consultation_name=consultation.title,
         user_id=user_id,
         job_id=job_id,
-        question_number=question_number,
         run=run,
     )
 
