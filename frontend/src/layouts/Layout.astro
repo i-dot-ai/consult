@@ -13,10 +13,6 @@ import { getEnv, getLangfuseUrl } from "../global/utils";
 function isNewConsultationUrl(url: string): boolean {
   return /^\/consultations\/new\/?$/.test(url);
 }
-function isConsultationSubUrl(url: string): boolean {
-  const consultationUrlRe = /\/consultations\/.*\S.*/;
-  return consultationUrlRe.test(url) && !isNewConsultationUrl(url);
-}
 function isFinalisingThemeUrl(url: string): boolean {
   return url.includes(Suffixes.FinaliseThemes);
 }
@@ -29,8 +25,12 @@ function isDashboardUrl(url: string): boolean {
   }
   return (
     url.includes(Suffixes.Consultations) &&
-    !url.includes(Suffixes.FinaliseThemes)
+    !url.includes(Suffixes.FinaliseThemes) &&
+    !url.includes(Suffixes.DataUpload)
   );
+}
+function isSurveyImportUrl(url: string): boolean {
+  return url.includes("data-upload");
 }
 function getPathText(url: string, consultation?: Consultation): string[] {
   const parts = [];
@@ -45,6 +45,8 @@ function getPathText(url: string, consultation?: Consultation): string[] {
     parts.push("Dashboard");
   } else if (isEvaluationsUrl(url)) {
     parts.push("Evaluations");
+  } else if (isSurveyImportUrl(url)) {
+    parts.push("Survey Import");
   }
   return parts;
 }
@@ -55,7 +57,7 @@ const { consultationId } = (Astro as unknown as AstroGlobalRuntime).params;
 let isStaff: boolean = false;
 let email: string | unknown = null;
 let consultation: Consultation | undefined;
-let showProcess: boolean = isConsultationSubUrl(pathname);
+let showProcess: boolean = false; // process hidden upon #PRO-1097
 
 const { data, error } = await fetchBackendApi<{
   is_staff: boolean;
