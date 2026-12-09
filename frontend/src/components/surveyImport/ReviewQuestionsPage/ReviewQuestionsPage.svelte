@@ -6,8 +6,6 @@
   import Button from "../../inputs/Button/Button.svelte";
   import Pagination from "../../Pagination/Pagination.svelte";
   import Select from "../../inputs/Select/Select.svelte";
-  import StepTitle from "../StepTitle/StepTitle.svelte";
-  import Checklist from "../../svg/material/Checklist.svelte";
   import ErrorIcon from "../../svg/material/Error.svelte";
   import QuestionTypeRow from "./QuestionTypeRow.svelte";
 
@@ -26,6 +24,7 @@
     getDataUploadDeleteQuestionsUrl,
   } from "../../../global/routes";
   import type { SurveyImportStatus } from "../../../global/queries/consultations/types";
+  import StepHeader from "../StepHeader/StepHeader.svelte";
 
   interface Props {
     consultationId: string;
@@ -263,11 +262,10 @@
   }
 </script>
 
-<StepTitle
-  stepNo={5}
-  maxStepNo={6}
+<StepHeader
   title="Review your questions"
-  Icon={Checklist}
+  backText="Back to step 4"
+  backUrl={getDataUploadDeleteQuestionsUrl(consultationId)}
 />
 
 <p class="mt-3.5 mb-6 text-md leading-relaxed text-surface">

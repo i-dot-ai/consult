@@ -3,8 +3,6 @@
   import Button from "../../inputs/Button/Button.svelte";
   import Checkbox from "../../inputs/Checkbox/Checkbox.svelte";
   import Modal from "../../Modal/Modal.svelte";
-  import StepTitle from "../StepTitle/StepTitle.svelte";
-  import Delete from "../../svg/material/Delete.svelte";
   import Warning from "../../svg/material/Warning.svelte";
 
   import { SvelteMap, SvelteSet } from "svelte/reactivity";
@@ -17,8 +15,10 @@
   import {
     getDataUploadUrl,
     getDataUploadReviewQuestionsUrl,
+    getConsultationViewUrl,
   } from "../../../global/routes";
   import type { Question, SampleAnswers } from "../../../global/types";
+  import StepHeader from "../StepHeader/StepHeader.svelte";
 
   interface Props {
     consultationId: string;
@@ -113,7 +113,11 @@
   }
 </script>
 
-<StepTitle stepNo={4} maxStepNo={6} title="Delete questions" Icon={Delete} />
+<StepHeader
+  title="Delete questions"
+  backText="Back to the consultation"
+  backUrl={getConsultationViewUrl(consultationId)}
+/>
 
 <p class="mt-3.5 mb-[26px] text-[15px] leading-relaxed text-surface">
   Consult reads every column in the file as a question. Delete any that are not
