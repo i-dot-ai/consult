@@ -63,6 +63,7 @@ module "import_candidate_themes_lambda" {
   layers                        = [aws_lambda_layer_version.import_candidate_themes_dependencies.arn]
   aws_security_group_ids        = [aws_security_group.lambda_sg.id]
   subnet_ids                    = data.terraform_remote_state.vpc.outputs.private_subnets
+  permissions_boundary_name     = "infra/i-dot-ai-${var.env}-${var.project_name}-perms-boundary-app"
   environment_variables = {
     REDIS_HOST                  = module.elasticache.redis_address
     REDIS_PORT                  = module.elasticache.redis_port
@@ -115,6 +116,7 @@ module "import_response_annotations_lambda" {
   layers                        = [aws_lambda_layer_version.import_response_annotations_dependencies.arn]
   aws_security_group_ids        = [aws_security_group.lambda_sg.id]
   subnet_ids                    = data.terraform_remote_state.vpc.outputs.private_subnets
+  permissions_boundary_name     = "infra/i-dot-ai-${var.env}-${var.project_name}-perms-boundary-app"
   environment_variables = {
     REDIS_HOST                  = module.elasticache.redis_address
     REDIS_PORT                  = module.elasticache.redis_port
