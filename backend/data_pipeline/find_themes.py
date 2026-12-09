@@ -1,5 +1,4 @@
 import asyncio
-import datetime
 import json
 import os
 import tempfile
@@ -21,8 +20,6 @@ from themefinder.themeset_rules import (
     rule_3_semantic_similarity_must_be_less_than_90pc_slack,
 )
 
-from data_pipeline.models import PipelineRun
-
 logger = settings.LOGGER
 http = urllib3.PoolManager()
 
@@ -33,41 +30,6 @@ class ThemeNodeList(BaseModel):
     """Serializable collection written to each question's output file."""
 
     theme_nodes: list[ThemeNode]
-
-
-def download_consultation_inputs(consultation_code: str, destination: Path) -> None:
-    """Download a consultation's ThemeFinder inputs from S3.
-
-    Recreates the input directory structure beneath ``destination`` and downloads
-    only the CSV, JSON, and JSONL files consumed by the find-themes pipeline.
-
-    Args:
-        consultation_code: Code identifying the consultation's S3 prefix.
-        destination: Local consultation directory in which to create ``inputs``.
-    """
-    prefix = f"{BASE_PREFIX}/{consultation_code}/inputs/"
-    s3 = boto3.client("s3")
-    paginator = s3.get_paginator("list_objects_v2")
-    pages = paginator.paginate(
-        Bucket=settings.AWS_BUCKET_NAME,
-        Prefix=prefix,
-        ExpectedBucketOwner=settings.AWS_ACCOUNT_ID,
-    )
-
-    for page in pages:
-        for item in page.get("Contents", []):
-            key = item["Key"]
-            if not key.endswith((".csv", ".json", ".jsonl")):
-                continue
-            relative_path = Path(key).relative_to(f"{BASE_PREFIX}/{consultation_code}")
-            local_path = destination / relative_path
-            local_path.parent.mkdir(parents=True, exist_ok=True)
-            s3.download_file(
-                settings.AWS_BUCKET_NAME,
-                key,
-                str(local_path),
-                ExtraArgs={"ExpectedBucketOwner": settings.AWS_ACCOUNT_ID},
-            )
 
 
 def download_question_inputs(
@@ -344,94 +306,6 @@ async def process_question(
     _send_quality_notification(consultation_code, question_directory, themes)
 
 
-async def process_consultation(
-    consultation_directory: Path, consultation_code: str, model_name: str, run_date: str
-) -> tuple[Path, list[str]]:
-    """Generate and validate themes for every free-text question in a consultation.
-
-    Closed and multiple-choice questions are skipped. Each successful question is
-    written beneath the run-specific output directory and receives a quality
-    notification. Processing continues after a question failure, and successful
-    outputs remain available for upload after all questions have been attempted.
-
-    Args:
-        consultation_directory: Local root of the downloaded consultation data.
-        consultation_code: Code identifying the consultation in logs and notifications.
-        model_name: LLM Gateway model used by ThemeFinder.
-        run_date: Unique prefix identifying this find-themes run.
-
-    Returns:
-        The local run-specific directory containing per-question output files, and
-        the names of the question directories that failed and were skipped.
-    """
-    llm = _make_llm(model_name)
-    output_directory = consultation_directory / "outputs" / "sign_off" / run_date
-    skipped_questions: list[str] = []
-
-    for question_path in sorted((consultation_directory / "inputs").iterdir()):
-        if not question_path.is_dir() or "question" not in question_path.name:
-            logger.info(
-                "Skipping input entry {input_path}: not a question directory",
-                input_path=str(question_path),
-            )
-            continue
-        with structlog.contextvars.bound_contextvars(question_id=question_path.name):
-            # Closed and multiple-choice questions have no free-text responses to find
-            # themes in, so skip them rather than raising a FileNotFoundError.
-            responses_path = question_path / "responses.jsonl"
-            if not responses_path.exists():
-                logger.info(
-                    "Skipping closed question {question_id}", question_id=question_path.name
-                )
-                continue
-            try:
-                await process_question(
-                    consultation_directory,
-                    consultation_code,
-                    question_path.name,
-                    llm,
-                    output_directory,
-                )
-            except Exception:
-                logger.exception(
-                    "Failed to find themes for {question_id}", question_id=question_path.name
-                )
-                skipped_questions.append(question_path.name)
-
-    if skipped_questions:
-        logger.warning(
-            "Skipped questions: {skipped_questions}",
-            skipped_questions=skipped_questions,
-        )
-    return output_directory, skipped_questions
-
-
-def find_themes(consultation_code: str, model_name: str) -> PipelineRun:
-    """Run theme discovery locally in the worker and upload its outputs to S3.
-
-    Inputs are downloaded into a temporary directory and removed after processing.
-    Each invocation uses a unique timestamp prefix so retries cannot import stale
-    output from an earlier run.
-
-    Args:
-        consultation_code: Code identifying the consultation and its S3 data.
-        model_name: LLM Gateway model used by ThemeFinder.
-
-    Returns:
-        The unique S3 run prefix containing the uploaded outputs and the skipped questions.
-    """
-    # A unique run prefix prevents retries from importing stale files from an earlier run.
-    run_date = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d_%H-%M-%S-%f")
-    with tempfile.TemporaryDirectory(prefix=f"find-themes-{consultation_code}-") as temporary:
-        consultation_directory = Path(temporary) / consultation_code
-        download_consultation_inputs(consultation_code, consultation_directory)
-        output_directory, skipped_questions = asyncio.run(
-            process_consultation(consultation_directory, consultation_code, model_name, run_date)
-        )
-        upload_find_themes_outputs(consultation_code, run_date, output_directory)
-    return PipelineRun(run_date=run_date, skipped_questions=skipped_questions)
-
-
 def find_themes_for_question(
     consultation_code: str, question_directory: str, model_name: str, run_date: str
 ) -> None:
@@ -447,9 +321,12 @@ def find_themes_for_question(
         download_question_inputs(consultation_code, consultation_directory, question_directory)
         output_directory = consultation_directory / "outputs" / "sign_off" / run_date
         with structlog.contextvars.bound_contextvars(question_id=question_directory):
-            # The export omits question.json/responses.jsonl when no row has usable text; nothing to find then.
-            if not all((consultation_directory / "inputs" / question_directory / file).exists()
-                       for file in ["responses.jsonl", "question.json"]):
+            # The export omits question.json/responses.jsonl when no row has usable text;
+            # nothing to find then.
+            if not all(
+                (consultation_directory / "inputs" / question_directory / file).exists()
+                for file in ["responses.jsonl", "question.json"]
+            ):
                 logger.warning(
                     "Skipping question {question_id}: no question or responses to analyse",
                     question_id=question_directory,

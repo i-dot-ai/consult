@@ -4,8 +4,10 @@ RQ job wrappers for data pipeline operations.
 These functions are designed to be executed asynchronously via RQ (Redis Queue).
 """
 
+import datetime
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import partial
 from typing import Literal, cast
 from uuid import UUID
 
@@ -13,11 +15,12 @@ from django.conf import settings
 from django.db import transaction
 from rq import get_current_job
 
-from consultations.models import Consultation
+from consultations.models import Consultation, Question
 from data_pipeline.assign_themes import assign_themes as run_assign_themes
-from data_pipeline.find_themes import find_themes as run_find_themes
+from data_pipeline.find_themes import find_themes_for_question
 from data_pipeline.models import PipelineRun
 from data_pipeline.notifications import JobStatus, JobType, notify_job_status
+from data_pipeline.run_tracker import RunContext, RunTracker
 from data_pipeline.sync.candidate_themes import (
     export_candidate_themes_to_s3,
     import_candidate_theme_responses_from_s3,
@@ -89,13 +92,17 @@ def notify_job_failed(rq_job, job_type: JobType) -> None:
     notify_consultation_job(job_type, "FAILED", consultation, rq_job.args[1], rq_job.id)
 
 
-def reset_find_themes_after_worker_failure(rq_job, connection, exception_type, value, traceback):
-    """Recover state and notify on failure, including when RQ terminates the job before its
-    own cleanup can run."""
-    consultation_id = rq_job.args[0]
+def _reset_to_setup(consultation_id: UUID) -> None:
+    """Returning to setup gives users an explicit retry path after a failed run."""
     Consultation.objects.filter(id=consultation_id, stage=Consultation.Stage.FINDING_THEMES).update(
         stage=Consultation.Stage.SETUP, running_job=None
     )
+
+
+def reset_find_themes_after_worker_failure(rq_job, connection, exception_type, value, traceback):
+    """Recover state and notify on failure, including when RQ terminates the job before its
+    own cleanup can run."""
+    _reset_to_setup(rq_job.args[0])
     notify_job_failed(rq_job, "FIND_THEMES")
 
 
@@ -123,17 +130,25 @@ def complete_find_themes(
     run_date: str,
     user_id: int | str | None = None,
     model_name: str | None = None,
-) -> None:
-    """Import discovered themes and start mapping without enqueueing another worker job."""
+    allow_setup: bool = False,
+) -> PipelineRun | None:
+    """Import discovered themes and queue candidate-theme mapping.
+
+    Worker runs only complete from FINDING_THEMES, so a run that was reset can't finish
+    later; manual recovery sets allow_setup because the themes already exist in S3.
+    Returns the completed run for notifying, or None if this call didn't complete it.
+    """
     consultation = Consultation.objects.get(code=consultation_code)
-    allowed_stages = {Consultation.Stage.SETUP, Consultation.Stage.FINDING_THEMES}
+    allowed_stages = [Consultation.Stage.FINDING_THEMES]
+    if allow_setup:
+        allowed_stages.append(Consultation.Stage.SETUP)
     if consultation.stage not in allowed_stages:
         logger.warning(
             "Consultation {consultation_code} cannot complete find-themes from stage {stage}",
             consultation_code=consultation_code,
             stage=consultation.stage,
         )
-        return
+        return None
 
     import_candidate_themes_from_s3(consultation_code, run_date)
     export_candidate_themes_to_s3(consultation)
@@ -145,9 +160,13 @@ def complete_find_themes(
         )
     resolved_model_name = model_name or consultation.model_name or Consultation.ModelName.GPT_41
     with transaction.atomic():
-        consultation.stage = Consultation.Stage.FINALISING_THEMES
-        consultation.running_job = Consultation.RunningJob.ASSIGN_THEMES
-        consultation.save(update_fields=["stage", "running_job"])
+        # Conditional update so a duplicate completion can't submit mapping twice.
+        moved = Consultation.objects.filter(pk=consultation.pk, stage__in=allowed_stages).update(
+            stage=Consultation.Stage.FINALISING_THEMES,
+            running_job=Consultation.RunningJob.ASSIGN_THEMES,
+        )
+        if not moved:
+            return None
     try:
         process_assign_themes.delay(
             consultation.id,
@@ -160,15 +179,93 @@ def complete_find_themes(
         # finalisation stage just as we do when the mapping worker itself fails.
         _reset_assign_themes(consultation.id, "candidate_themes")
         raise
+    return PipelineRun(run_date=run_date)
+
+
+def finalise_find_themes(run: RunTracker) -> None:
+    """Import every question's themes once the last question job has reported in."""
+    context = run.context
+    rq_job = get_current_job()
+    job_id = rq_job.id if rq_job else None
+    try:
+        consultation = Consultation.objects.get(id=context.consultation_id)
+    except Consultation.DoesNotExist:
+        logger.info(
+            "Consultation {consultation_id} no longer exists; skipping find-themes completion",
+            consultation_id=context.consultation_id,
+        )
+        run.clear()
+        return
+    try:
+        if run.all_failed():
+            # Completing would import nothing and leave the user with an empty theme set.
+            raise RuntimeError(f"Every question failed in run {run}")
+        pipeline_run = complete_find_themes(
+            consultation.code, context.run_date, context.user_id, context.model_name
+        )
+        # None means this call didn't complete the run (reset, duplicate), so nothing to report.
+        if pipeline_run:
+            if skipped_questions := run.failed_items():
+                logger.warning(
+                    "Skipped questions: {skipped_questions}", skipped_questions=skipped_questions
+                )
+                pipeline_run.skipped_questions = skipped_questions
+            notify_consultation_job(
+                "FIND_THEMES", "SUCCEEDED", consultation, context.user_id, job_id, pipeline_run
+            )
+    except Exception:
+        logger.exception(
+            "Find-themes completion failed for consultation_id={consultation_id}",
+            consultation_id=consultation.id,
+        )
+        _reset_to_setup(consultation.id)
+        # The question jobs' on_failure doesn't notify, so completion reports its own failure.
+        notify_consultation_job("FIND_THEMES", "FAILED", consultation, context.user_id, job_id)
+        raise
+    finally:
+        run.clear()
+
+
+def count_question_after_worker_failure(rq_job, connection, exception_type, value, traceback):
+    """Count questions killed by a timeout or lost worker, whose own `finally` never ran."""
+    run, question_directory = rq_job.args
+    run.report_done(question_directory, partial(finalise_find_themes, run), failed=True)
+
+
+# shortcut: a worker killed outright (e.g. by a deploy mid-run) is only noticed by rq after
+# this timeout, so the consultation stays in FINDING_THEMES until then; add a stuck-run
+# sweep, or shorten the timeout once real question durations are known.
+@job("pipeline", timeout=86400, on_failure=count_question_after_worker_failure)  # Can take hours.
+def process_find_themes_question(run: RunTracker, question_directory: str) -> None:
+    """Find themes for one question; a failure leaves that question out of the run.
+
+    The error is re-raised so the question shows as a failed rq job; other questions are
+    separate jobs, so they carry on regardless.
+    """
+    context = run.context
+    with run.reporting(question_directory, partial(finalise_find_themes, run)):
+        try:
+            code = Consultation.objects.values_list("code", flat=True).get(
+                id=context.consultation_id
+            )
+            find_themes_for_question(code, question_directory, context.model_name, context.run_date)
+        except Exception:
+            logger.exception(
+                "Failed to find themes for {question_directory} in run {run}",
+                question_directory=question_directory,
+                run=run,
+            )
+            raise
 
 
 @job(
     "default",
     timeout=86400,
     on_failure=reset_find_themes_after_worker_failure,
-)  # Theme discovery can run for several hours.
+)
 def process_find_themes(consultation_id: UUID, user_id: int) -> str:
-    """Run theme discovery, persist its results, then start candidate-theme mapping."""
+    """Export inputs and fan out one job per question; the last question job finishes the run."""
+    consultation = None
     rq_job = get_current_job()
     job_id = rq_job.id if rq_job else None
 
@@ -198,14 +295,31 @@ def process_find_themes(consultation_id: UUID, user_id: int) -> str:
             question_parts=question_parts,
             consultation_code=consultation_code,
         )
-        run = run_find_themes(consultation_code, model_name)
-        complete_find_themes(
-            consultation_code=consultation_code,
-            run_date=run.run_date,
-            user_id=user_id,
-            model_name=model_name,
+        # A unique run prefix stops retries importing stale files from an earlier run.
+        run_date = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d_%H-%M-%S-%f")
+        # Filter for only open questions as they are the focus of finding themes.
+        question_directories = [
+            f"question_part_{number}"
+            for number in consultation.question_set.filter(
+                type=Question.QuestionType.OPEN, response__isnull=False
+            )
+            .order_by("number")
+            .values_list("number", flat=True)
+            .distinct()
+        ]
+        if not question_directories:
+            pipeline_run = complete_find_themes(consultation_code, run_date, user_id, model_name)
+            if pipeline_run:
+                notify_consultation_job(
+                    "FIND_THEMES", "SUCCEEDED", consultation, user_id, job_id, pipeline_run
+                )
+            return consultation_code
+        run = RunTracker.create(
+            len(question_directories),
+            RunContext(consultation.id, run_date, user_id, str(model_name)),
         )
-        notify_consultation_job("FIND_THEMES", "SUCCEEDED", consultation, user_id, job_id, run)
+        for question_directory in question_directories:
+            process_find_themes_question.enqueue(run, question_directory)
         return consultation_code
     except Exception:
         logger.exception(
@@ -331,6 +445,7 @@ def import_candidate_themes(
         run_date=run_date,
         user_id=user_id,
         model_name=model_name,
+        allow_setup=True,
     )
 
 
