@@ -12,7 +12,7 @@
   import type { MouseEventHandler } from "svelte/elements";
 
   export interface Props {
-    variant?: "primary" | "secondary" | "warning";
+    variant?: "primary" | "secondary" | "warning" | "danger";
     title?: string;
     confirmText?: string;
     confirmDisabled?: boolean;
@@ -60,6 +60,9 @@
     if (variant === "secondary") {
       return "approve";
     }
+    if (variant === "danger") {
+      return "danger";
+    }
     if (variant === "warning" && compact) {
       return "danger";
     }
@@ -75,6 +78,9 @@
     }
     if (variant === "warning") {
       return "fill-warning";
+    }
+    if (variant === "danger") {
+      return "fill-error";
     }
     return "fill-surface";
   };
@@ -133,6 +139,7 @@
                   "text-lg",
                   variant === "secondary" && "text-success",
                   variant === "warning" && "text-warning",
+                  variant === "danger" && "text-error",
                 ],
           )}
         >
