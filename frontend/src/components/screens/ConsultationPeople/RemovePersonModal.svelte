@@ -2,7 +2,6 @@
   import Modal from "../../Modal/Modal.svelte";
 
   import type { ConsultationV2User } from "../../../global/queries/consultations/types";
-  import Delete from "../../svg/material/Delete.svelte";
 
   interface Props {
     person: ConsultationV2User;

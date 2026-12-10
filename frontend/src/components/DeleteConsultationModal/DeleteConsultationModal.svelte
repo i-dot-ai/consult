@@ -4,7 +4,6 @@
   import type { Consultation } from "../../global/types";
   import Panel from "../dashboard/Panel/Panel.svelte";
   import Modal from "../Modal/Modal.svelte";
-  import Warning from "../svg/material/Warning.svelte";
 
   interface Props {
     consultation?: Consultation | ConsultationV2;

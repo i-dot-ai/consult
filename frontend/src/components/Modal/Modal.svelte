@@ -118,12 +118,7 @@
             <Icon />
           </MaterialIcon>
         {/if}
-        <h3
-          use:melt={$titleMelt}
-          class={clsx([
-            "text-lg text-plain-dark",
-          ])}
-        >
+        <h3 use:melt={$titleMelt} class={clsx(["text-lg text-plain-dark"])}>
           {title}
         </h3>
       </div>

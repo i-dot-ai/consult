@@ -36,7 +36,6 @@
   import ConsultationStagePanel from "../../finalising-themes/ConsultationStagePanel/ConsultationStagePanel.svelte";
   import MaterialIcon from "../../MaterialIcon.svelte";
   import Checklist from "../../svg/material/Checklist.svelte";
-  import Warning from "../../svg/material/Warning.svelte";
   import Headphones from "../../svg/material/Headphones.svelte";
   import Help from "../../svg/material/Help.svelte";
   import Target from "../../svg/material/Target.svelte";
