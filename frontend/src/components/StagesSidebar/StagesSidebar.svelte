@@ -80,9 +80,9 @@
               </MaterialIcon>
             </div>
           {:else}
-            <span data-testid={`number-display-${displayNumber}`}
-              >{displayNumber}</span
-            >
+            <span data-testid={`number-display-${displayNumber}`}>
+              {displayNumber}
+            </span>
           {/if}
         </div>
 
