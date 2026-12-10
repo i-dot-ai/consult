@@ -45,7 +45,7 @@ def test_enqueues_one_pipeline_job_per_open_question_with_responses(finding_them
     try:
         assert enqueued == [(run, questions[0].id), (run, questions[1].id)]
         assert int(run.connection.get(run._total_key)) == 2
-        assert run.context == RunContext(finding_themes.id, 1, Consultation.ModelName.GPT_41)
+        assert run.context == RunContext(finding_themes.id, 1, Consultation.DEFAULT_MODEL_NAME)
     finally:
         run.clear()
     assert result == finding_themes.code
