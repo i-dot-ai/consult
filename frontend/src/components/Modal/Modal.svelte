@@ -77,7 +77,7 @@
       return "fill-warning";
     }
     if (variant === "danger") {
-      return "fill-error";
+      return "fill-plain-dark";
     }
     return "fill-surface";
   };
@@ -125,7 +125,7 @@
             variant === "primary" && "text-plain-dark",
             variant === "secondary" && "text-success",
             variant === "warning" && "text-warning",
-            variant === "danger" && "text-error",
+            variant === "danger" && "text-plain-dark",
           ])}
         >
           {title}

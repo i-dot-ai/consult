@@ -35,7 +35,6 @@
     }
   }}
   title="Delete consultation"
-  Icon={Warning}
   canCancel={true}
   confirmText="Delete consultation"
   handleConfirm={async () => {
@@ -58,12 +57,14 @@
     }
   }}
 >
-  <div>
+  <div class="text-surface">
     Deleting removes the responses, the themes and the analysis. This cannot be
     undone.
 
-    <Panel variant="default">
-      {consultation?.title || "Consultation not selected"}
-    </Panel>
+    <div class="my-6">
+      <Panel variant="default" bg={true}>
+        {consultation?.title || "Consultation not selected"}
+      </Panel>
+    </div>
   </div>
 </Modal>
