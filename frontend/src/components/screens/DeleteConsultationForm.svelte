@@ -50,7 +50,7 @@
   </Text>
   <Button
     type="submit"
-    variant="primary"
+    variant="danger"
     handleClick={handleSubmit}
     disabled={sending}
   >

@@ -23,6 +23,9 @@ import {
   getApiQuestionsUrl,
   Routes,
 } from "../../../../global/routes";
+import MaterialIcon from "../../../../components/MaterialIcon.svelte";
+import Delete from "../../../../components/svg/material/Delete.svelte";
+import Plus from "../../../../components/svg/material/Plus.svelte";
 
 const { consultationId } = (Astro as unknown as AstroGlobalRuntime).params;
 
@@ -90,9 +93,16 @@ if (questionsError) {
         </li>
       )}
       <li>
-        <Link href={getSupportConsultationDeleteUrl(consultationId)}>
+        <Button
+          href={getSupportConsultationDeleteUrl(consultationId)}
+          variant="danger"
+        >
+          <MaterialIcon color="fill-white">
+            <Delete />
+          </MaterialIcon>
+
           Delete this consultation
-        </Link>
+        </Button>
       </li>
     </ul>
   </Section>
@@ -133,7 +143,11 @@ if (questionsError) {
           href={`/support/consultations/${consultationId}/users/new/`}
           variant="primary"
         >
-          add users
+          <MaterialIcon color="fill-white">
+            <Plus />
+          </MaterialIcon>
+
+          Add users
         </Button>
       </div>
     </div>

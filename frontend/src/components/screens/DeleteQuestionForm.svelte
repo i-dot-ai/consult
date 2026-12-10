@@ -72,7 +72,7 @@
   <div class="flex gap-4">
     <Button
       type="button"
-      variant="primary"
+      variant="danger"
       handleClick={handleSubmit}
       disabled={sending}
     >
