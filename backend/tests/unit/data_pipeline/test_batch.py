@@ -4,6 +4,7 @@ import pytest
 import structlog
 from botocore.exceptions import ClientError
 
+from consultations.models import Consultation
 from data_pipeline.batch import submit_job
 
 
@@ -51,7 +52,8 @@ class TestSubmitBatchJob:
                 consultation_code="test-code",
                 consultation_name="Test Consultation",
                 user_id=123,
-                model_name="my-model",
+                model_name="gpt-4.1",
+                request_kwargs={"temperature": 0},
             )
         finally:
             structlog.contextvars.unbind_contextvars("context_id")
@@ -70,9 +72,11 @@ class TestSubmitBatchJob:
             "--job-type",
             "FIND_THEMES",
             "--model-name",
-            "my-model",
+            "gpt-4.1",
             "--context-id",
             "request-context-id",
+            "--request-kwargs",
+            '{"temperature": 0}',
         ]
         assert call_args["parameters"]["consultation_code"] == "test-code"
         assert call_args["parameters"]["consultation_name"] == "Test Consultation"
@@ -102,7 +106,8 @@ class TestSubmitBatchJob:
                 consultation_code="test-code-2",
                 consultation_name="Test Consultation 2",
                 user_id=456,
-                model_name="my-model",
+                model_name=Consultation.DEFAULT_MODEL_NAME,
+                request_kwargs={},
             )
         finally:
             structlog.contextvars.unbind_contextvars("context_id")
@@ -118,9 +123,11 @@ class TestSubmitBatchJob:
             "--job-type",
             "ASSIGN_THEMES",
             "--model-name",
-            "my-model",
+            Consultation.DEFAULT_MODEL_NAME,
             "--context-id",
             "request-context-id-2",
+            "--request-kwargs",
+            "{}",
         ]
         assert call_args["parameters"]["job_type"] == "ASSIGN_THEMES"
         assert call_args["parameters"]["context_id"] == "request-context-id-2"
@@ -143,6 +150,7 @@ class TestSubmitBatchJob:
             "consultation_name": "Test Consultation",
             "user_id": 123,
             "model_name": "my-model",
+            "request_kwargs": {},
             **submit_job_kwargs,
         }
         submit_job(**kwargs)
@@ -206,6 +214,7 @@ class TestSubmitBatchJob:
             consultation_name="Test Consultation 3",
             user_id=789,
             model_name="my-model",
+            request_kwargs={},
         )
 
         # No real AWS Batch client is created or called
@@ -235,6 +244,7 @@ class TestSubmitBatchJob:
                 consultation_name="Test Consultation",
                 user_id=123,
                 model_name="my-model",
+                request_kwargs={},
             )
 
         mock_logger.exception.assert_called_once()
@@ -261,6 +271,7 @@ class TestSubmitBatchJob:
                 consultation_name="Test Consultation",
                 user_id=123,
                 model_name="my-model",
+                request_kwargs={},
             )
 
         mock_logger.exception.assert_called_once()

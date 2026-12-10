@@ -15,6 +15,26 @@ def test_initial_consultation_data_source_is_none():
     assert consultation.data_source is None
 
 
+def test_initial_consultation_uses_default_model():
+    consultation = Consultation()
+    assert consultation.model_name == Consultation.DEFAULT_MODEL_NAME
+    assert consultation.resolved_model_name == Consultation.DEFAULT_MODEL_NAME
+    assert Consultation(model_name=None).resolved_model_name == Consultation.DEFAULT_MODEL_NAME
+
+
+@pytest.mark.parametrize(
+    ("model_name", "expected_request_kwargs"),
+    [
+        (Consultation.ModelName.CLAUDE_SONNET_55, {}),
+        (Consultation.ModelName.GPT_41, {"temperature": 0}),
+        (None, {}),
+    ],
+)
+def test_task_model_request_kwargs(model_name, expected_request_kwargs):
+    consultation = Consultation(model_name=model_name)
+    assert consultation.task_model_request_kwargs() == expected_request_kwargs
+
+
 def test_consultation_data_source_choices():
     assert Consultation.DataSource.QUALTRICS == "qualtrics"
     assert Consultation.DataSource.CITIZEN_SPACE == "citizen-space"

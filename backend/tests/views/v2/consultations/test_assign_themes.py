@@ -32,7 +32,7 @@ def test_v2_assign_themes_enqueues_worker_without_exporting(
         consultation.id,
         response.wsgi_request.user.id,
         "selected_themes",
-        consultation.model_name,
+        consultation.resolved_model_name,
     )
     consultation.refresh_from_db()
     assert consultation.stage == Consultation.Stage.ASSIGNING_THEMES

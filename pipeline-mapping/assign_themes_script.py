@@ -139,7 +139,9 @@ def load_question(consultation_dir: str, question_dir: str) -> tuple:
     return question, responses, themes
 
 
-async def process_consultation(consultation_dir: str, model_name: str) -> str:
+async def process_consultation(
+    consultation_dir: str, model_name: str, request_kwargs: dict[str, object]
+) -> str:
     """
     Process all questions in a consultation directory, generating theme analyses.
 
@@ -158,7 +160,7 @@ async def process_consultation(consultation_dir: str, model_name: str) -> str:
     """
     llm = OpenAILLM(
         model=model_name,
-        request_kwargs={"temperature": 0},
+        request_kwargs=request_kwargs,
         base_url=os.environ["LLM_GATEWAY_URL"],
         api_key=os.environ["LITELLM_CONSULT_OPENAI_API_KEY"],
     )
@@ -317,6 +319,7 @@ if __name__ == "__main__":
         type=str,
         required=True,
     )
+    parser.add_argument("--request-kwargs", type=json.loads, default={})
     parser.add_argument(
         "--context-id",
         type=str,
@@ -341,7 +344,9 @@ if __name__ == "__main__":
             consultation_code=args.subdir,
         ):
             download_s3_subdir(args.subdir)
-            output_dir = asyncio.run(process_consultation(args.subdir, args.model_name))
+            output_dir = asyncio.run(
+                process_consultation(args.subdir, args.model_name, args.request_kwargs)
+            )
             upload_directory_to_s3(output_dir)
             logger.info("Processing completed for subdirectory: {subdir}", subdir=args.subdir)
     finally:

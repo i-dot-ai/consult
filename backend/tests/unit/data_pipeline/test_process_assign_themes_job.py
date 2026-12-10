@@ -19,10 +19,15 @@ def test_process_assign_themes_imports_selected_theme_results():
         patch("data_pipeline.jobs.run_assign_themes") as run,
         patch("data_pipeline.jobs.notify_job_status") as notify,
     ):
-        result = process_assign_themes(consultation.id, 1)
+        result = process_assign_themes(
+            consultation.id,
+            1,
+            "selected_themes",
+            Consultation.ModelName.GPT_41,
+        )
 
     assert result == consultation.code
-    run.assert_called_once_with(consultation, consultation.model_name, "selected_themes")
+    run.assert_called_once_with(consultation, Consultation.ModelName.GPT_41, "selected_themes")
     consultation.refresh_from_db()
     assert consultation.stage == Consultation.Stage.ANALYSIS
     assert consultation.running_job is None

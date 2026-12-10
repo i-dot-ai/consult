@@ -443,7 +443,7 @@ class ConsultationViewSet(
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        model_name = consultation.model_name or Consultation.ModelName.GPT_41
+        model_name = consultation.resolved_model_name
         try:
             process_assign_themes.delay(
                 consultation.id,

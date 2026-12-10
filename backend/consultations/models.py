@@ -58,6 +58,24 @@ class Consultation(UUIDPrimaryKeyModel, TimeStampedModel):  # type:ignore
     class ModelName(models.TextChoices):
         GPT_4O = "gpt-4o-sweden"
         GPT_41 = "gpt-4.1"
+        CLAUDE_SONNET_55 = "bedrock-claude-sonnet-5-5-eu"
+
+    DEFAULT_MODEL_NAME: ClassVar[str] = ModelName.CLAUDE_SONNET_55
+    TASK_MODEL_REQUEST_KWARGS: ClassVar[dict[str, dict[str, object]]] = {
+        ModelName.GPT_4O: {"temperature": 0},
+        ModelName.GPT_41: {"temperature": 0},
+    }
+
+    @property
+    def resolved_model_name(self) -> str:
+        """Return the configured model, falling back to the application default."""
+        return self.model_name or self.DEFAULT_MODEL_NAME
+
+    def task_model_request_kwargs(self, model_name: str | None = None) -> dict[str, object]:
+        """Return supported sampling parameters for a task model."""
+        return dict(
+            self.TASK_MODEL_REQUEST_KWARGS.get(model_name or self.resolved_model_name, {})
+        )
 
     class RunningJob(models.TextChoices):
         FIND_THEMES = "find-themes"
@@ -138,7 +156,11 @@ class Consultation(UUIDPrimaryKeyModel, TimeStampedModel):  # type:ignore
         help_text="does a user see the AI selected themes in the evaluations page?",
     )
     model_name = models.CharField(
-        choices=ModelName, default=ModelName.GPT_41, null=True, blank=True, help_text="llm to use"
+        choices=ModelName,
+        default=DEFAULT_MODEL_NAME,
+        null=True,
+        blank=True,
+        help_text="llm to use",
     )
 
     pre_validated_file_upload = models.BooleanField(

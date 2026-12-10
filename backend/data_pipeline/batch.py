@@ -1,4 +1,5 @@
 import datetime
+import json
 from typing import Literal
 
 import boto3
@@ -16,6 +17,7 @@ def submit_job(
     consultation_name: str,
     user_id: int,
     model_name: str,
+    request_kwargs: dict[str, object],
     assignment_target: Literal["selected_themes", "candidate_themes"] = "selected_themes",
     context_id: str | None = None,
 ) -> dict | None:
@@ -80,6 +82,8 @@ def submit_job(
         model_name,
         "--context-id",
         context_id,
+        "--request-kwargs",
+        json.dumps(request_kwargs),
     ]
 
     def _log_submit_job_failure(prefix: str) -> None:
