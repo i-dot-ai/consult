@@ -9,6 +9,8 @@ import Title from "../../components/Title.svelte";
 import Button from "../../components/inputs/Button/Button.svelte";
 import Link from "../../components/Link.svelte";
 import { Routes, getSupportUserDetail } from "../../global/routes";
+import MaterialIcon from "../../components/MaterialIcon.svelte";
+import Plus from "../../components/svg/material/Plus.svelte";
 
 const {
   data: userData,
@@ -26,6 +28,10 @@ if (userError) {
     <Title level={1} text="Users" />
     <div class="my-4">
       <Button href={Routes.SupportUsersNew} variant="primary">
+        <MaterialIcon>
+          <Plus />
+        </MaterialIcon>
+
         Add a new user
       </Button>
     </div>

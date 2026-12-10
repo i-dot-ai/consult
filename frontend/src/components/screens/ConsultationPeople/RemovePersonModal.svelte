@@ -2,6 +2,7 @@
   import Modal from "../../Modal/Modal.svelte";
 
   import type { ConsultationV2User } from "../../../global/queries/consultations/types";
+  import Delete from "../../svg/material/Delete.svelte";
 
   interface Props {
     person: ConsultationV2User;
@@ -26,10 +27,10 @@
 
 <Modal
   open={true}
-  compact={true}
-  variant="warning"
+  variant="danger"
   title="Remove from consultation"
   confirmText="Remove"
+  Icon={Delete}
   confirmDisabled={saving}
   setOpen={(next) => {
     if (!next) {
