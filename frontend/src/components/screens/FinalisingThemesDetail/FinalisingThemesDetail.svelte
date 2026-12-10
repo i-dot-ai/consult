@@ -488,7 +488,6 @@
     <Modal
       variant="primary"
       title="Confirm Finalising Themes"
-      Icon={CheckCircle}
       open={isConfirmFinalisingThemesModalOpen}
       setOpen={(newOpen: boolean) =>
         (isConfirmFinalisingThemesModalOpen = newOpen)}

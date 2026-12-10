@@ -276,13 +276,12 @@
 </div>
 
 <Modal
-  variant="warning"
+  variant="danger"
   open={confirmOpen}
   setOpen={(open) => {
     if (!open) confirmOpen = false;
   }}
   title="Delete questions"
-  Icon={Warning}
   confirmText="Delete questions"
   confirmDisabled={deleting}
   handleConfirm={handleConfirmDelete}

@@ -207,7 +207,6 @@
           ? "Submitting consultation themes"
           : "Yes, Start AI Assignment"}
         confirmDisabled={$consultationUpdateStore.isLoading}
-        Icon={Warning}
         open={isConfirmModalOpen}
         setOpen={(newOpen: boolean) => (isConfirmModalOpen = newOpen)}
         handleConfirm={async () => {
