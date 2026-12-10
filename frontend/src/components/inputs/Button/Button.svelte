@@ -12,6 +12,7 @@
     | "outline"
     | "warning"
     | "danger"
+    | "danger-outline"
     | "dot"
     | "text" = "default";
   export let size: "xs" | "sm" | "md" | "lg" | "xl" = "md";
@@ -70,6 +71,11 @@
         disabled ? "border-surface-light-50" : "border-error",
         "bg-error text-white",
       ]),
+    variant === "danger-outline" &&
+      clsx([
+        disabled ? "border-surface-light-50" : "border-error",
+        "bg-transparent text-error",
+      ]),
     variant === "ghost" &&
       clsx([
         disabled ? "border-surface-light-50" : "border-transparent",
@@ -95,9 +101,11 @@
       : clsx([
           variant === "warning" && "hover:bg-warning-light-80",
           variant === "danger" && "hover:bg-error-dark-25",
+          variant === "danger-outline" && "hover:bg-error-light-95",
           variant === "text" && "hover:text-primary",
           variant !== "warning" &&
             variant !== "danger" &&
+            variant !== "danger-outline" &&
             variant !== "text" &&
             variant !== "primary" &&
             variant !== "approve" &&
@@ -168,6 +176,9 @@
 <style>
   *:is(button, a)[data-variant="danger"]:not(.disabled):hover :global(svg) {
     fill: white;
+  }
+  *:is(button, a)[data-variant="danger-outline"]:not(.disabled):hover :global(svg) {
+    fill: var(--color-error);
   }
   *:is(button, a)[data-variant="ghost"]:not(.disabled):not(
       .fixed-hover-color
