@@ -72,6 +72,7 @@ exports[`ExportResponsesPage > matches snapshot 1`] = `
      
     <div
       class="my-4"
+      data-testid="external-tag"
     >
       <div
         class="flex justify-between items-center gap-2 rounded-md w-max py-0.5 px-2 text-xs bg-surface-light-80 text-surface-dark-50 border border-surface-light-50"

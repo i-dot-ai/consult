@@ -5,7 +5,7 @@
   import Title from "../../Title.svelte";
   import OutsideConsultTag from "../OutsideConsultTag/OutsideConsultTag.svelte";
 
-  interface Props {
+  export interface Props {
     backUrl: string;
     backText: string;
     title: string;
@@ -37,7 +37,7 @@
   </div>
 
   {#if isExternal}
-    <div class="my-4">
+    <div class="my-4" data-testid="external-tag">
       <OutsideConsultTag />
     </div>
   {/if}
