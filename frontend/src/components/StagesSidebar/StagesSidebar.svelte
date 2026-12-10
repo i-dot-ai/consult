@@ -18,12 +18,39 @@
   export interface Props {
     title: string;
     items: StagesSidebarItem[];
+    variant?: "stages" | "steps";
   }
 
-  let { title, items }: Props = $props();
+  let { title, items, variant = "stages" }: Props = $props();
+
+  const currentItemIndex = $derived(
+    items.findIndex((item) => item.status === "current"),
+  );
+  const currentItem = $derived(
+    currentItemIndex >= 0 ? items[currentItemIndex] : null,
+  );
+
+  function getMobileText() {
+    let result = "";
+
+    if (variant === "stages") {
+      result += "Stage ";
+    }
+    if (variant === "steps") {
+      result += "Step ";
+    }
+
+    result += `${currentItemIndex + 1} of ${items.length}`;
+
+    if (variant === "stages") {
+      result += `: ${currentItem?.text || ""}`;
+    }
+
+    return result;
+  }
 </script>
 
-<div>
+<div class="hidden md:block">
   <Title level={2}>
     <span class="text-surface uppercase text-sm">{title}</span>
   </Title>
@@ -92,4 +119,8 @@
       </li>
     {/each}
   </ul>
+</div>
+
+<div class="block md:hidden text-surface text-sm">
+  {getMobileText()}
 </div>
