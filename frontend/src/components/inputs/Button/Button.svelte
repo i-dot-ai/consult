@@ -177,7 +177,8 @@
   *:is(button, a)[data-variant="danger"]:not(.disabled):hover :global(svg) {
     fill: white;
   }
-  *:is(button, a)[data-variant="danger-outline"]:not(.disabled):hover :global(svg) {
+  *:is(button, a)[data-variant="danger-outline"]:not(.disabled):hover
+    :global(svg) {
     fill: var(--color-error);
   }
   *:is(button, a)[data-variant="ghost"]:not(.disabled):not(
