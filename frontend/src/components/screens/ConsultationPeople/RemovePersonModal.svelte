@@ -30,7 +30,6 @@
   variant="danger"
   title="Remove from consultation"
   confirmText="Remove"
-  Icon={Delete}
   confirmDisabled={saving}
   setOpen={(next) => {
     if (!next) {
