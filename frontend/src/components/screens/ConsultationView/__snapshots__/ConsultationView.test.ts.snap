@@ -93,7 +93,7 @@ exports[`ConsultationView > should match snapshot after loading 1`] = `
         <!---->
         <button
           aria-pressed="false"
-          class="text-md cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error hover:text-white hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+          class="text-md cursor-pointer rounded-md py-1 px-2 border border-error bg-error text-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error-dark-25 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
           data-variant="danger"
           role="button"
           tabindex="0"
@@ -105,7 +105,7 @@ exports[`ConsultationView > should match snapshot after loading 1`] = `
           >
             <svg
               aria-hidden="true"
-              class="fill-error-dark-25"
+              class="fill-white"
               height="1rem"
               viewBox="0 -960 960 960"
               width="1rem"
