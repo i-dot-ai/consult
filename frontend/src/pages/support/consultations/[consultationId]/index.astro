@@ -92,15 +92,14 @@ if (questionsError) {
           </Link>
         </li>
       )}
-      <li>
+      <li class="mt-6">
         <Button
           href={getSupportConsultationDeleteUrl(consultationId)}
-          variant="danger"
+          variant="danger-outline"
         >
-          <MaterialIcon color="fill-white">
-            <Delete />
-          </MaterialIcon>
-          Delete this consultation
+          <span class="p-2">
+            Delete this consultation
+          </span>
         </Button>
       </li>
     </ul>
@@ -142,9 +141,6 @@ if (questionsError) {
           href={`/support/consultations/${consultationId}/users/new/`}
           variant="primary"
         >
-          <MaterialIcon color="fill-white">
-            <Plus />
-          </MaterialIcon>
           Add users
         </Button>
       </div>
@@ -176,12 +172,13 @@ if (questionsError) {
                 {question.has_multiple_choice ? "Yes" : "No"}
               </td>
               <td class="py-2 pr-2">
-                <Link
+                <Button
+                  variant="danger-outline"
                   href={`/support/consultations/${consultationId}/questions/${question.id}/delete`}
                   ariaLabel={`delete question ${question.number}`}
                 >
-                  delete this question
-                </Link>
+                  Delete this question
+                </Button>
               </td>
             </tr>
           ))}

@@ -33,8 +33,6 @@
     ConsultationV2User,
   } from "../../../global/queries/consultations/types";
   import { buildCurrentUserGetQuery } from "../../../global/queries/users/queries";
-  import Delete from "../../svg/material/Delete.svelte";
-  import Plus from "../../svg/material/Plus.svelte";
 
   interface Props {
     consultationId: string;
@@ -166,10 +164,6 @@
   <Title level={2}>People on this consultation</Title>
   {#if canManage}
     <Button variant="primary" size="sm" handleClick={openAddPeople}>
-      <MaterialIcon color="fill-white">
-        <Plus />
-      </MaterialIcon>
-
       Add people
     </Button>
   {/if}
@@ -248,14 +242,10 @@
       {:else if person.id !== creatorId}
         <Button
           size="sm"
-          variant="danger"
+          variant="danger-outline"
           ariaLabel={`Remove ${person.email}`}
           handleClick={() => openRemove(person)}
         >
-          <MaterialIcon color="fill-white">
-            <Delete />
-          </MaterialIcon>
-
           Remove
         </Button>
       {/if}

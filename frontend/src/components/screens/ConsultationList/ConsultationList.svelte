@@ -438,15 +438,12 @@
           {#if canDelete(userData, createdBy)}
             <div>
               <Button
+                variant="danger-outline"
                 ariaLabel={`Delete ${name}`}
                 handleClick={() => {
                   deleteConsultationId = id;
                 }}
               >
-                <MaterialIcon color="fill-surface">
-                  <Delete />
-                </MaterialIcon>
-
                 Delete
               </Button>
             </div>
