@@ -121,6 +121,6 @@
   </ul>
 </div>
 
-<div class="block md:hidden text-surface text-sm">
+<div class="block md:hidden text-surface text-xs uppercase">
   {getMobileText()}
 </div>
