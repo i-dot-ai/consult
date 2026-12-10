@@ -120,15 +120,13 @@
         {/if}
         <h3
           use:melt={$titleMelt}
-          class={clsx(
-            [
-              "text-lg",
-              variant === "primary" && "text-plain-dark",
-              variant === "secondary" && "text-success",
-              variant === "warning" && "text-warning",
-              variant === "danger" && "text-error",
-            ],
-          )}
+          class={clsx([
+            "text-lg",
+            variant === "primary" && "text-plain-dark",
+            variant === "secondary" && "text-success",
+            variant === "warning" && "text-warning",
+            variant === "danger" && "text-error",
+          ])}
         >
           {title}
         </h3>
