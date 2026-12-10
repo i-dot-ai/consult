@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import pytest
 import structlog
 
@@ -101,3 +103,9 @@ class TestRQContextJob:
     def test_delay_and_enqueue_are_the_same_wrapped_function(self):
         """Production calls both .delay() and .enqueue(); this is the only test guarding .enqueue."""
         assert probe_job.delay is probe_job.enqueue
+
+    def test_closes_old_database_connections_at_job_boundaries(self):
+        with patch("rq_context.close_old_connections") as close_old_connections:
+            probe_job(1, context_id="known-id")
+
+        assert close_old_connections.call_count == 2

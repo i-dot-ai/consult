@@ -1,5 +1,6 @@
 import functools
 
+from django.db import close_old_connections
 from django_rq import job as _rq_job
 
 from logging_context import get_or_create_context_id, rebind_context
@@ -17,6 +18,9 @@ def job(*job_args, **job_kwargs):
     def decorator(func):
         @functools.wraps(func)
         def context_aware(*args, context_id: str | None = None, **kwargs):
+            # RQ workers outlive individual jobs, unlike Django requests.
+            # Reap idle or unusable database connections at each job boundary.
+            close_old_connections()
             rebind_context(context_id)
             # Resolve after rebinding so the span carries the same id as the logs.
             resolved_context_id = get_or_create_context_id()
@@ -28,6 +32,7 @@ def job(*job_args, **job_kwargs):
                 ):
                     return func(*args, **kwargs)
             finally:
+                close_old_connections()
                 # A worker can idle after a job, so flush at the boundary rather
                 # than wait for the batch processor's timer.
                 flush_otel()
