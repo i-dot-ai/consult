@@ -57,7 +57,6 @@
 
 <Modal
   open={true}
-  compact={true}
   title="Add people"
   confirmText="Add people"
   confirmDisabled={saving}
@@ -83,7 +82,7 @@
     </div>
   {/if}
 
-  <div class="emails-field">
+  <div class="emails-field my-4">
     <Textarea
       id={FIELD_ID}
       label="Email addresses"
