@@ -349,18 +349,6 @@
           {isRenaming ? "Cancel" : "Rename"}
         </div>
       </Button>
-
-      {#if userCanDelete && !isRenaming}
-        <Button variant="danger" handleClick={() => (isDeleting = true)}>
-          <div class="flex gap-1 items-center text-xs delete-button">
-            <MaterialIcon color="fill-white">
-              <Delete />
-            </MaterialIcon>
-
-            Delete
-          </div>
-        </Button>
-      {/if}
     </div>
   </div>
 
@@ -439,6 +427,16 @@
       </div>
     {/each}
   </section>
+{/if}
+
+{#if userCanDelete}
+  <div class="mt-12">
+    <Button variant="danger-outline" handleClick={() => (isDeleting = true)}>
+      <div class="flex gap-1 items-center p-2 text-sm w-full flex justify-center">
+        Delete this consultation
+      </div>
+    </Button>
+  </div>
 {/if}
 
 <DeleteConsultationModal
