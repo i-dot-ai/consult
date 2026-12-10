@@ -2,7 +2,9 @@
 
 exports[`StagesSidebar > matches snapshot 1`] = `
 <div>
-  <div>
+  <div
+    class="hidden md:block"
+  >
     <!---->
     <h2
       class="text-surface-dark-25 text-lg"
@@ -108,6 +110,12 @@ exports[`StagesSidebar > matches snapshot 1`] = `
       </li>
       
     </ul>
+  </div>
+   
+  <div
+    class="block md:hidden text-surface text-sm"
+  >
+    Stage 2 of 3: Item 2
   </div>
   
 </div>
