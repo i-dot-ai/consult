@@ -1,4 +1,3 @@
-import ast
 import json
 import logging
 from collections import defaultdict
@@ -11,20 +10,14 @@ logger = logging.getLogger(__file__)
 
 
 def _decode_json_responses(value: Any) -> Any:
-    """Decode a JSON-encoded response array or Python-literal equivalent."""
+    """Decode a JSON-encoded response array returned in the responses field."""
     if not isinstance(value, str):
         return value
 
     try:
         decoded = json.loads(value)
-    except json.JSONDecodeError as error:
-        if error.msg == "Extra data" and value[error.pos :].strip() == "}":
-            decoded = json.loads(value[: error.pos])
-        else:
-            try:
-                decoded = ast.literal_eval(value)
-            except (SyntaxError, ValueError):
-                return value
+    except json.JSONDecodeError:
+        return value
 
     if isinstance(decoded, list):
         return decoded
@@ -328,28 +321,9 @@ class ThemeRefinementResponses(ValidatedModel):
     @model_validator(mode="before")
     @classmethod
     def decode_responses(cls, data: Any) -> Any:
-        if not isinstance(data, dict):
-            return data
-
-        responses = _decode_json_responses(data.get("responses"))
-        if not isinstance(responses, list):
-            return {**data, "responses": responses}
-
-        condensed_theme_keys = {
-            "topic_label",
-            "topic_description",
-            "source_topic_count",
-        }
-        normalised_responses = [
-            {
-                "topic": f"{response['topic_label']}: {response['topic_description']}",
-                "source_topic_count": response["source_topic_count"],
-            }
-            if isinstance(response, dict) and set(response) == condensed_theme_keys
-            else response
-            for response in responses
-        ]
-        return {**data, "responses": normalised_responses}
+        if isinstance(data, dict):
+            return {**data, "responses": _decode_json_responses(data.get("responses"))}
+        return data
 
     @model_validator(mode="after")
     def run_validations(self) -> "ThemeRefinementResponses":
@@ -398,26 +372,10 @@ class ThemeMappingResponses(ValidatedModel):
 
     @model_validator(mode="before")
     @classmethod
-    def unwrap_responses(cls, data: Any) -> Any:
-        if not isinstance(data, dict):
-            return data
-
-        responses = _decode_json_responses(data.get("responses"))
-        if not isinstance(responses, list):
-            return {**data, "responses": responses}
-
-        unwrapped_responses = []
-        for response in responses:
-            if (
-                isinstance(response, dict)
-                and set(response) == {"responses"}
-                and isinstance(response["responses"], list)
-            ):
-                unwrapped_responses.extend(response["responses"])
-            else:
-                unwrapped_responses.append(response)
-
-        return {**data, "responses": unwrapped_responses}
+    def decode_responses(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            return {**data, "responses": _decode_json_responses(data.get("responses"))}
+        return data
 
     @model_validator(mode="after")
     def run_validations(self) -> "ThemeMappingResponses":

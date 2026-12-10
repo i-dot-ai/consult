@@ -9,7 +9,6 @@ import httpx
 import openai
 import pytest
 from pydantic import BaseModel
-
 from themefinder.llm import (
     GatewayMetricsError,
     OpenAILLM,
@@ -243,13 +242,15 @@ async def test_structured_call_normalises_json_encoded_responses():
             content=json.dumps(
                 {
                     "responses": json.dumps(
-                        [
-                            {
-                                "topic_label": "Access",
-                                "topic_description": "Access to support",
-                                "source_topic_count": 1,
-                            }
-                        ]
+                        {
+                            "responses": [
+                                {
+                                    "topic_label": "Access",
+                                    "topic_description": "Access to support",
+                                    "source_topic_count": 1,
+                                }
+                            ]
+                        }
                     )
                 }
             )
