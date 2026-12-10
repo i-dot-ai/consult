@@ -74,7 +74,7 @@
       return "fill-success";
     }
     if (variant === "warning") {
-      return "fill-warning";
+      return "fill-plain-dark";
     }
     if (variant === "danger") {
       return "fill-plain-dark";
@@ -121,11 +121,7 @@
         <h3
           use:melt={$titleMelt}
           class={clsx([
-            "text-lg",
-            variant === "primary" && "text-plain-dark",
-            variant === "secondary" && "text-success",
-            variant === "warning" && "text-warning",
-            variant === "danger" && "text-plain-dark",
+            "text-lg text-plain-dark",
           ])}
         >
           {title}
