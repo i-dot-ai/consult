@@ -23,7 +23,7 @@
 </script>
 
 <Modal
-  variant="warning"
+  variant="danger"
   open={isOpen}
   setOpen={(newOpen: boolean) => {
     if (newOpen === false) {
