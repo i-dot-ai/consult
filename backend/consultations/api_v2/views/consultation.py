@@ -39,7 +39,6 @@ from data_pipeline.sync.consultation_inputs import (
     assign_consultation_code,
     sync_has_free_text_with_type,
 )
-from data_pipeline.sync.selected_themes import export_selected_themes_to_s3
 from ingest.consultation_file import read_consultation_file
 from ingest.deep_validation import deep_validate_file
 from ingest.jobs import add_consultation_job, delete_consultation_job
@@ -266,16 +265,11 @@ class ConsultationViewSet(
     )
     def find_themes(self, request, pk=None) -> Response:
         """
-        Submit AWS batch job to find themes for each free-text question.
+        Queue the worker that finds themes for each free-text question.
 
-        The found themes are automatically saved to the database as candidate
-        themes when the job completes.
-        (See: lambda/import_candidate_themes/import_candidate_themes_handler.py)
-
-        Before submitting, derives has_free_text from question type, renders
-        the ThemeFinder inputs layout to S3 from the database (the mirror of
-        what scripts/setup_consultation.py used to upload), assigning a
-        consultation code first if the consultation doesn't have one yet.
+        The worker reads responses from the database and saves candidate themes
+        after each question. Before enqueueing, this action derives has_free_text
+        from question type and assigns a consultation code if needed.
 
         Advances consultation to FINDING_THEMES stage
 
@@ -382,9 +376,8 @@ class ConsultationViewSet(
     def assign_themes(self, request, pk=None) -> Response:
         """Queue the worker that assigns selected themes to consultation responses.
 
-        Adds the default generic themes, exports the existing ThemeFinder S3 input
-        contract, and atomically advances the consultation to ``ASSIGNING_THEMES``
-        before enqueueing the worker.
+        Adds the default generic themes and atomically advances the consultation
+        to ``ASSIGNING_THEMES`` before enqueueing the database-backed worker.
 
         URL: /api/v2/consultations/{consultation_id}/assign-themes/
         """
@@ -402,7 +395,7 @@ class ConsultationViewSet(
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        # Claim before writing S3 inputs so concurrent requests cannot both export.
+        # Claim before preparing inputs so concurrent requests cannot both enqueue work.
         transitions = Consultation.objects.filter(
             pk=consultation.pk,
             stage=Consultation.Stage.FINALISING_THEMES,
@@ -434,31 +427,22 @@ class ConsultationViewSet(
                 },
             )
 
-        try:
-            export_selected_themes_to_s3(consultation)
-        except ValueError as error:
+        generic_themes = Q(name__iexact=OTHER_THEME_NAME) | Q(
+            name__iexact=NO_REASON_GIVEN_THEME_NAME
+        )
+        questions_without_themes = any(
+            not question.selectedtheme_set.exclude(generic_themes).exists()
+            for question in consultation.question_set.filter(has_free_text=True)
+        )
+        if questions_without_themes:
             _release_assign_themes_claim(consultation.id)
             return Response(
                 {
                     "error": "No selected themes found for at least one question.",
-                    "detail": str(error),
+                    "detail": "Every free-text question must have at least one selected theme.",
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        except Exception as error:
-            _release_assign_themes_claim(consultation.id)
-            logger.exception(
-                "Failed to export selected themes to S3 for consultation {consultation_code}",
-                consultation_code=consultation.code,
-            )
-            return Response(
-                {
-                    "error": "Failed to export themes to S3",
-                    "detail": str(error) if settings.DEBUG else "Export failed",
-                },
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            )
-
         model_name = consultation.model_name or Consultation.ModelName.GPT_41
         try:
             process_assign_themes.delay(

@@ -11,7 +11,7 @@ from django.contrib.postgres.search import SearchVector, SearchVectorField
 from django.core.validators import BaseValidator
 from django.db import models
 from django.db.models import Count, Q, QuerySet
-from django.db.models.signals import post_save
+from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 from django.utils import timezone
 from pgvector.django import VectorField
@@ -323,7 +323,10 @@ class Question(UUIDPrimaryKeyModel, TimeStampedModel):
         """
         Get queryset of non-empty responses for this question.
         """
-        return self.response_set.exclude(free_text__isnull=True).exclude(free_text="")
+        return self.response_set.filter(
+            (Q(text__isnull=False) & ~Q(text=""))
+            | (Q(text__isnull=True) & Q(free_text__isnull=False) & ~Q(free_text=""))
+        )
 
     def sample_responses(self, keep_count: int) -> SampleResult:
         """
@@ -499,6 +502,12 @@ class SelectedTheme(UUIDPrimaryKeyModel, TimeStampedModel):
 
     def __str__(self):
         return self.name
+
+
+@receiver(post_delete, sender=SelectedTheme)
+def mark_question_modified_after_selected_theme_delete(sender, instance, **kwargs):
+    """Invalidate persisted assignment checkpoints when a selected theme is removed."""
+    Question.objects.filter(pk=instance.question_id).update(modified_at=timezone.now())
 
 
 class CandidateTheme(UUIDPrimaryKeyModel, TimeStampedModel):

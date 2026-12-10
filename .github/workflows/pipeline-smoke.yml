@@ -49,8 +49,8 @@ jobs:
               -e LITELLM_CONSULT_OPENAI_API_KEY=x
               -e SLACK_WEBHOOK_URL=x
               pipeline-sign-off:smoke --help
-          # backend has no --help entrypoint; importing both worker pipeline modules
-          # exercises their top-level dependencies and the editable themefinder member.
+          # backend has no --help entrypoint; importing the active worker pipeline
+          # modules exercises their dependencies and editable themefinder member.
           - service: backend
             smoke_run: >-
               docker run --rm --env-file .env.test

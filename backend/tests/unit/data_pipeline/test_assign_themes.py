@@ -1,141 +1,253 @@
-import asyncio
-import json
-from pathlib import Path
-from unittest.mock import Mock, patch
+import datetime
+from unittest.mock import AsyncMock, patch
 
 import pandas as pd
+import pytest
 
-from data_pipeline.assign_themes import (
-    load_question,
-    process_consultation,
-    upload_assign_themes_outputs,
+from consultations.models import (
+    CandidateTheme,
+    CandidateThemeResponse,
+    Consultation,
+    Respondent,
+    Response,
+    ResponseAnnotation,
+    SelectedTheme,
 )
+from data_pipeline.assign_themes import assign_themes
+from factories import ConsultationFactory, QuestionFactory
 
 
-@patch("data_pipeline.assign_themes.boto3")
-@patch("data_pipeline.assign_themes.settings")
-def test_upload_assign_themes_outputs_preserves_s3_contract(settings, boto3, tmp_path: Path):
-    settings.AWS_BUCKET_NAME = "bucket"
-    settings.AWS_ACCOUNT_ID = "123456789012"
-    output = tmp_path / "outputs"
-    question = output / "question_part_1"
-    question.mkdir(parents=True)
-    (question / "mapping.jsonl").write_text('{"themefinder_id": 1, "theme_keys": ["A"]}\n')
-    client = Mock()
-    boto3.client.return_value = client
-
-    upload_assign_themes_outputs("consultation-code", "run-date", output)
-
-    call = client.put_object.call_args.kwargs
-    assert call["Bucket"] == "bucket"
-    assert call["Key"] == (
-        "app_data/consultations/consultation-code/outputs/mapping/"
-        "run-date/question_part_1/mapping.jsonl"
+def create_response(question, themefinder_id, text):
+    respondent = Respondent.objects.create(
+        consultation=question.consultation,
+        themefinder_id=themefinder_id,
     )
-    assert call["ExpectedBucketOwner"] == "123456789012"
+    return Response.objects.create(question=question, respondent=respondent, text=text)
 
 
-def test_load_question_preserves_mapping_input_contract(tmp_path: Path):
-    question_directory = tmp_path / "inputs" / "question_part_1"
-    question_directory.mkdir(parents=True)
-    (question_directory / "question.json").write_text(
-        json.dumps({"question_text": "What should change?"})
+@pytest.mark.django_db
+def test_assign_candidate_themes_persists_mapping_and_detail_detection():
+    consultation = ConsultationFactory(stage=Consultation.Stage.FINALISING_THEMES)
+    question = QuestionFactory(consultation=consultation, number=1)
+    response = create_response(question, 10, "Canonical V2 response")
+    theme = CandidateTheme.objects.create(
+        question=question, name="Access", description="Improving access"
     )
-    (question_directory / "responses.jsonl").write_text(
-        json.dumps({"themefinder_id": 7, "text": "Improve access"}) + "\n"
+    existing_annotation = ResponseAnnotation.objects.create(
+        response=response,
+        evidence_rich=False,
+        sentiment=ResponseAnnotation.Sentiment.AGREEMENT,
+        human_reviewed=True,
     )
-    (question_directory / "themes.csv").write_text(
-        "Theme Name,Theme Description\nAccess,Improving access\n"
+    ResponseAnnotation.objects.filter(pk=existing_annotation.pk).update(
+        modified_at=theme.created_at - datetime.timedelta(seconds=1)
     )
+    details = pd.DataFrame([{"response_id": 10, "evidence_rich": "YES"}])
+    mappings = pd.DataFrame([{"response_id": 10, "labels": ["A"]}])
 
-    question, responses, themes = load_question(tmp_path, "question_part_1")
+    with (
+        patch("data_pipeline.assign_themes._llm"),
+        patch(
+            "data_pipeline.assign_themes._assign_themes_for_question",
+            new=AsyncMock(return_value=(details, mappings)),
+        ) as process,
+    ):
+        assign_themes(consultation, consultation.model_name, "candidate_themes")
 
-    assert question == "What should change?"
-    assert responses.to_dict(orient="records") == [
-        {"response_id": 7, "response": "Improve access"}
+    assert process.await_args.args[1].to_dict("records") == [
+        {"response_id": 10, "response": "Canonical V2 response"}
     ]
-    assert themes[["topic_id", "topic"]].to_dict(orient="records") == [
-        {"topic_id": "A", "topic": "Access: Improving access"}
-    ]
+    assert CandidateThemeResponse.objects.filter(candidate_theme=theme, response=response).exists()
+    annotation = ResponseAnnotation.objects.get(response=response)
+    assert annotation.evidence_rich is True
+    assert annotation.sentiment == ResponseAnnotation.Sentiment.UNCLEAR
+    assert annotation.human_reviewed is False
+    assert ResponseAnnotation.objects.filter(response=response).count() == 1
 
 
-def test_process_consultation_writes_existing_output_contract(tmp_path: Path):
-    question_directory = tmp_path / "inputs" / "question_part_1"
-    question_directory.mkdir(parents=True)
-    (question_directory / "responses.jsonl").touch()
-    (question_directory / "themes.csv").touch()
-    responses = pd.DataFrame([{"response_id": 7, "response": "Improve access"}])
-    themes = pd.DataFrame(
+@pytest.mark.django_db
+def test_assign_selected_themes_persists_all_worker_outputs():
+    consultation = ConsultationFactory(stage=Consultation.Stage.ASSIGNING_THEMES)
+    question = QuestionFactory(consultation=consultation, number=1)
+    response = create_response(question, 10, "Detailed response")
+    theme = SelectedTheme.objects.create(
+        question=question, name="Access", description="Improving access"
+    )
+    details = pd.DataFrame([{"response_id": 10, "evidence_rich": "YES"}])
+    mappings = pd.DataFrame([{"response_id": 10, "labels": ["A"]}])
+
+    with (
+        patch("data_pipeline.assign_themes._llm"),
+        patch(
+            "data_pipeline.assign_themes._assign_themes_for_question",
+            new=AsyncMock(return_value=(details, mappings)),
+        ),
+    ):
+        assign_themes(consultation, consultation.model_name, "selected_themes")
+
+    annotation = ResponseAnnotation.objects.get(response=response)
+    theme.refresh_from_db()
+    assert annotation.evidence_rich is True
+    assert annotation.sentiment == ResponseAnnotation.Sentiment.UNCLEAR
+    assert list(annotation.themes.all()) == [theme]
+    assert theme.key == "A"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("assignment_target", ["selected_themes", "candidate_themes"])
+def test_assign_themes_maps_duplicate_names_by_topic_id(assignment_target):
+    stage = (
+        Consultation.Stage.ASSIGNING_THEMES
+        if assignment_target == "selected_themes"
+        else Consultation.Stage.FINALISING_THEMES
+    )
+    model = SelectedTheme if assignment_target == "selected_themes" else CandidateTheme
+    consultation = ConsultationFactory(stage=stage)
+    question = QuestionFactory(consultation=consultation, number=1)
+    first_response = create_response(question, 10, "First response")
+    second_response = create_response(question, 11, "Second response")
+    first_theme = model.objects.create(
+        question=question, name="Access", description="Physical access"
+    )
+    second_theme = model.objects.create(
+        question=question, name="Access", description="Digital access"
+    )
+    details = pd.DataFrame(
         [
-            {
-                "topic_id": "A",
-                "topic": "Access: Improving access",
-                "Theme Name": "Access",
-                "Theme Description": "Improving access",
-            }
+            {"response_id": 10, "evidence_rich": "YES"},
+            {"response_id": 11, "evidence_rich": "NO"},
         ]
     )
-    details = pd.DataFrame([{"response_id": 7, "evidence_rich": "YES"}])
-    mappings = pd.DataFrame([{"response_id": 7, "labels": ["A"]}])
+    mappings = pd.DataFrame(
+        [
+            {"response_id": 10, "labels": ["A"]},
+            {"response_id": 11, "labels": ["B"]},
+        ]
+    )
 
     with (
-        patch("data_pipeline.assign_themes.OpenAILLM"),
+        patch("data_pipeline.assign_themes._llm"),
         patch(
-            "data_pipeline.assign_themes.load_question",
-            return_value=("Question", responses, themes),
+            "data_pipeline.assign_themes._assign_themes_for_question",
+            new=AsyncMock(return_value=(details, mappings)),
         ),
-        patch("data_pipeline.assign_themes.detail_detection", return_value=(details, Mock())),
-        patch("data_pipeline.assign_themes.theme_mapping", return_value=(mappings, Mock())),
     ):
-        output_directory, skipped_questions = asyncio.run(
-            process_consultation(tmp_path, "gpt-4.1", "run-date")
-        )
+        assign_themes(consultation, consultation.model_name, assignment_target)
 
-    assert skipped_questions == []
-    question_output = output_directory / "question_part_1"
-    assert json.loads((question_output / "themes.json").read_text()) == [
-        {
-            "theme_key": "A",
-            "theme_name": "Access",
-            "theme_description": "Improving access",
-        }
-    ]
-    assert (question_output / "mapping.jsonl").read_text().strip() == (
-        '{"themefinder_id":7,"theme_keys":["A"]}'
+    if assignment_target == "selected_themes":
+        assert list(first_response.annotation.themes.all()) == [first_theme]
+        assert list(second_response.annotation.themes.all()) == [second_theme]
+    else:
+        assert CandidateThemeResponse.objects.filter(
+            candidate_theme=first_theme, response=first_response
+        ).exists()
+        assert CandidateThemeResponse.objects.filter(
+            candidate_theme=second_theme, response=second_response
+        ).exists()
+
+
+@pytest.mark.django_db
+def test_assign_themes_retry_skips_completed_questions():
+    consultation = ConsultationFactory(stage=Consultation.Stage.FINALISING_THEMES)
+    completed_question = QuestionFactory(consultation=consultation, number=1)
+    incomplete_question = QuestionFactory(consultation=consultation, number=2)
+    completed_response = create_response(completed_question, 10, "Completed response")
+    create_response(incomplete_question, 11, "Incomplete response")
+    completed_theme = CandidateTheme.objects.create(
+        question=completed_question, name="Access", description="Access"
     )
-    assert (question_output / "detail_detection.jsonl").read_text().strip() == (
-        '{"themefinder_id":7,"evidence_rich":"YES"}'
+    CandidateTheme.objects.create(question=incomplete_question, name="Cost", description="Cost")
+    ResponseAnnotation.objects.create(
+        response=completed_response,
+        evidence_rich=True,
+        sentiment=ResponseAnnotation.Sentiment.UNCLEAR,
     )
-
-
-def test_process_consultation_preserves_successful_outputs_when_a_question_fails(tmp_path: Path):
-    inputs = tmp_path / "inputs"
-    failed_question = inputs / "question_part_1"
-    successful_question = inputs / "question_part_2"
-    failed_question.mkdir(parents=True)
-    successful_question.mkdir()
-    for question in (failed_question, successful_question):
-        (question / "responses.jsonl").touch()
-        (question / "themes.csv").touch()
-
-    async def process_question(_, question_directory, output_directory, __):
-        if question_directory == failed_question.name:
-            raise RuntimeError("LLM unavailable")
-        (output_directory / "mapping.jsonl").write_text("{}\n")
+    ResponseAnnotation.objects.filter(response=completed_response).update(
+        modified_at=completed_theme.created_at + pd.Timedelta(seconds=1)
+    )
+    details = pd.DataFrame([{"response_id": 11, "evidence_rich": "NO"}])
+    mappings = pd.DataFrame([{"response_id": 11, "labels": ["A"]}])
 
     with (
-        patch("data_pipeline.assign_themes.OpenAILLM"),
-        patch("data_pipeline.assign_themes.process_question", side_effect=process_question),
-        patch("data_pipeline.assign_themes.logger") as logger,
+        patch("data_pipeline.assign_themes._llm"),
+        patch(
+            "data_pipeline.assign_themes._assign_themes_for_question",
+            new=AsyncMock(return_value=(details, mappings)),
+        ) as process,
     ):
-        output_directory, skipped_questions = asyncio.run(
-            process_consultation(tmp_path, "gpt-4.1", "run-date")
-        )
+        assign_themes(consultation, consultation.model_name, "candidate_themes")
 
-    assert skipped_questions == [failed_question.name]
-    assert not (output_directory / failed_question.name / "mapping.jsonl").exists()
-    assert (output_directory / successful_question.name / "mapping.jsonl").exists()
-    logger.warning.assert_called_once_with(
-        "Skipped questions: {skipped_questions}",
-        skipped_questions=[failed_question.name],
+    process.assert_awaited_once()
+    assert process.await_args.args[0] == incomplete_question
+
+
+@pytest.mark.django_db
+def test_assign_selected_themes_retry_reprocesses_an_edited_theme():
+    consultation = ConsultationFactory(stage=Consultation.Stage.ASSIGNING_THEMES)
+    question = QuestionFactory(consultation=consultation, number=1)
+    response = create_response(question, 10, "Response")
+    theme = SelectedTheme.objects.create(
+        question=question, name="Access", description="Access", key="A"
     )
+    annotation = ResponseAnnotation.objects.create(
+        response=response,
+        evidence_rich=True,
+        sentiment=ResponseAnnotation.Sentiment.UNCLEAR,
+    )
+    ResponseAnnotation.objects.filter(pk=annotation.pk).update(
+        modified_at=theme.modified_at - datetime.timedelta(seconds=1)
+    )
+    details = pd.DataFrame([{"response_id": 10, "evidence_rich": "YES"}])
+    mappings = pd.DataFrame([{"response_id": 10, "labels": ["A"]}])
+
+    with (
+        patch("data_pipeline.assign_themes._llm"),
+        patch(
+            "data_pipeline.assign_themes._assign_themes_for_question",
+            new=AsyncMock(return_value=(details, mappings)),
+        ) as process,
+    ):
+        assign_themes(consultation, consultation.model_name, "selected_themes")
+
+    process.assert_awaited_once()
+
+
+@pytest.mark.django_db
+def test_assign_selected_themes_retry_reprocesses_after_theme_deletion():
+    consultation = ConsultationFactory(stage=Consultation.Stage.ASSIGNING_THEMES)
+    question = QuestionFactory(consultation=consultation, number=1)
+    question_modified_at = question.modified_at
+    response = create_response(question, 10, "Response")
+    retained_theme = SelectedTheme.objects.create(
+        question=question, name="Access", description="Access", key="A"
+    )
+    deleted_theme = SelectedTheme.objects.create(
+        question=question, name="Cost", description="Cost", key="B"
+    )
+    annotation = ResponseAnnotation.objects.create(
+        response=response,
+        evidence_rich=True,
+        sentiment=ResponseAnnotation.Sentiment.UNCLEAR,
+    )
+    annotation.themes.add(retained_theme, deleted_theme)
+    deleted_theme.delete()
+
+    question.refresh_from_db()
+    assert question.modified_at > question_modified_at
+    assert list(annotation.themes.all()) == [retained_theme]
+
+    details = pd.DataFrame([{"response_id": 10, "evidence_rich": "YES"}])
+    mappings = pd.DataFrame([{"response_id": 10, "labels": ["A"]}])
+
+    with (
+        patch("data_pipeline.assign_themes._llm"),
+        patch(
+            "data_pipeline.assign_themes._assign_themes_for_question",
+            new=AsyncMock(return_value=(details, mappings)),
+        ) as process,
+    ):
+        assign_themes(consultation, consultation.model_name, "selected_themes")
+
+    process.assert_awaited_once()
+    persisted_annotation = ResponseAnnotation.objects.get(response=response)
+    assert list(persisted_annotation.themes.all()) == [retained_theme]
