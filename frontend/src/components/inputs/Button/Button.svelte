@@ -68,7 +68,7 @@
     variant === "danger" &&
       clsx([
         disabled ? "border-surface-light-50" : "border-error",
-        "bg-transparent text-error",
+        "bg-error text-white",
       ]),
     variant === "ghost" &&
       clsx([
@@ -94,7 +94,7 @@
       ? clsx([highlightVariant === "approve" && "hover:text-success"])
       : clsx([
           variant === "warning" && "hover:bg-warning-light-80",
-          variant === "danger" && "hover:bg-error hover:text-white",
+          variant === "danger" && "hover:bg-error-dark-25",
           variant === "text" && "hover:text-primary",
           variant !== "warning" &&
             variant !== "danger" &&
