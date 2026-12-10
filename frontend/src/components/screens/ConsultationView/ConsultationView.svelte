@@ -353,7 +353,7 @@
       {#if userCanDelete && !isRenaming}
         <Button variant="danger" handleClick={() => (isDeleting = true)}>
           <div class="flex gap-1 items-center text-xs delete-button">
-            <MaterialIcon color="fill-error-dark-25">
+            <MaterialIcon color="fill-white">
               <Delete />
             </MaterialIcon>
 
