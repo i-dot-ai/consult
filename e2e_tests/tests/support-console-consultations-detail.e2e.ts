@@ -41,7 +41,7 @@ test.describe("Support Console - Consultations Detail", () => {
   
   NAV_LINKS.forEach(({ text, url }) => {
     test(`displays nav link: ${text}`, async ({ page }) => {
-      const link = page.getByRole("button", { name: text });
+      const link = page.getByRole("link", { name: text });
       await link.click();
       await expect(page).toHaveURL(url);
     })
@@ -65,9 +65,7 @@ test.describe("Support Console - Consultations Detail", () => {
   setupConsultation.questions?.forEach((question) => {
     test(`displays question ${question.number}`, async ({ page }) => {
       await expect(page.getByRole("cell", { name: question.text })).toBeVisible();
-      const removeQuestionButton = page.getByLabel(`delete question ${question.number}`, {
-        exact: true,
-      });
+      const removeQuestionButton = page.getByRole("link", { name: `delete question ${question.number}`, exact: true });
 
       await removeQuestionButton.click();
       await expect(page).toHaveURL(new RegExp(`/support/consultations/.*/questions/.*/delete`));
