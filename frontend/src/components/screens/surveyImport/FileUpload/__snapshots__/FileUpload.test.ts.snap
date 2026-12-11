@@ -3,63 +3,72 @@
 exports[`FileUpload > matches snapshot 1`] = `
 <div>
   <section>
-    <div
-      class="flex gap-4 items-center flex-wrap"
-    >
-      <div
-        class="rounded-full border border-surface-light-50 bg-surface-light-95 w-12 h-12 flex justify-center items-center"
+    <div>
+      <!---->
+      <a
+        aria-label=""
+        class="transition-colors duration-300 focus-highlighted hover:decoration-3 underline decoration-1"
+        data-testid=""
+        href="/consultations/test-consultation/data-upload/checks"
+        role="button"
+        tabindex="0"
+        title=""
       >
+        <!---->
         <div
-          class="shrink-0"
+          class="flex items-center gap-1"
         >
-          <svg
-            aria-hidden="true"
-            class="fill-surface"
-            height="1.6rem"
-            viewBox="0 -960 960 960"
-            width="1.6rem"
-            xmlns="http://www.w3.org/2000/svg"
+          <div
+            class="rotate-180"
           >
-            <!---->
-            <!---->
-            <path
-              d="M440-320v-326L336-542l-56-58 200-200 200 200-56 58-104-104v326h-80ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"
+            <svg
+              aria-hidden="true"
+              class="fill-plain-dark"
+              height="1rem"
+              viewBox="0 -960 960 960"
+              width="1rem"
               xmlns="http://www.w3.org/2000/svg"
-            />
-            
+            >
+              <!---->
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                xmlns="http://www.w3.org/2000/svg"
+              />
+              <!---->
+            </svg>
             <!---->
-          </svg>
-          <!---->
+          </div>
+           Back to step 2
         </div>
+        
+        
+      </a>
+      
+      <!---->
+       
+      <div
+        class="mt-4"
+      >
+        <!---->
+        <h1
+          class="text-surface-dark-25 text-xl"
+        >
+          <!---->
+          <!---->
+          <span
+            class="font-[500] text-4xl"
+          >
+            Upload your file
+          </span>
+          
+          
+          
+        </h1>
+        
+        <!---->
       </div>
        
-      <div>
-        <small
-          class="text-surface"
-        >
-          Step 3 of 6
-        </small>
-         
-        <div
-          class="flex gap-2 items-center flex-wrap"
-        >
-          <!---->
-          <h1
-            class="text-surface-dark-25 text-xl"
-          >
-            <!---->
-            <!---->
-            Upload your file
-            
-            
-            
-          </h1>
-          
-          <!---->
-           
-          <!---->
-        </div>
-      </div>
+      <!---->
     </div>
     <!---->
      

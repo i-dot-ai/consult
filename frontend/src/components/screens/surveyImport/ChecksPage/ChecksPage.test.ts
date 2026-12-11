@@ -12,10 +12,9 @@ describe("ChecksPage", () => {
     dataSource: "qualtrics" as const,
   };
 
-  it("renders the step title", () => {
+  it("renders the title", () => {
     render(ChecksPage, TEST_DATA);
 
-    expect(screen.getByText("Step 2 of 6")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 1, name: "Prepare your file" }),
     ).toBeInTheDocument();

@@ -126,11 +126,10 @@ describe("ChartsAndFiltersPage", () => {
     queryClient.resetQueries();
   });
 
-  it("renders step 6 and lists every closed, hybrid and demographic question", async () => {
+  it("renders title and lists every closed, hybrid and demographic question", async () => {
     mockAnswers();
     await renderLoaded();
 
-    expect(screen.getByText("Step 6 of 6")).toBeInTheDocument();
     expect(
       screen.getByText("Set up your charts and filters"),
     ).toBeInTheDocument();

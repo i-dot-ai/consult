@@ -66,6 +66,7 @@
     condition={clickable && !skeleton}
     variant="block"
     href={url}
+    colorVariant="subtle"
     title={`Q${question.number}: ${questionText}`}
     ariaLabel={`Click to view question: ${questionText}`}
     testId={`question-link-${question.id}`}

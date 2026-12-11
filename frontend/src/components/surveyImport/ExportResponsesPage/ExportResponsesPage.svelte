@@ -3,12 +3,10 @@
 
   import Title from "../../Title.svelte";
   import Alert from "../../Alert/Alert.svelte";
-  import Download from "../../svg/material/Download.svelte";
   import Button from "../../inputs/Button/Button.svelte";
   import RadioCards, {
     type RadioCardItem,
   } from "../../inputs/RadioCards/RadioCards.svelte";
-  import StepTitle from "../StepTitle/StepTitle.svelte";
 
   import {
     getDataUploadUrl,
@@ -21,6 +19,7 @@
     ConsultationV2UpdateBody,
     DataSource,
   } from "../../../global/queries/consultations/types.ts";
+  import StepHeader from "../StepHeader/StepHeader.svelte";
 
   interface Props {
     consultationId: string;
@@ -163,10 +162,10 @@
   </div>
 {/if}
 
-<StepTitle
-  stepNo={1}
+<StepHeader
+  backText="Back to overview"
+  backUrl={getDataUploadUrl(consultationId)}
   title="Export the responses"
-  Icon={Download}
   isExternal={true}
 />
 

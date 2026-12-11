@@ -61,6 +61,7 @@ import ChecksPageStory from "../screens/surveyImport/ChecksPage/ChecksPageStory.
 import ReviewQuestionsPageStory from "../surveyImport/ReviewQuestionsPage/ReviewQuestionsPageStory.svelte";
 import ConsultationPeopleStory from "../screens/ConsultationPeople/ConsultationPeopleStory.svelte";
 import ButtonStory from "../inputs/Button/ButtonStory.svelte.ts";
+import StagesSidebarStory from "../StagesSidebar/StagesSidebarStory.svelte.ts";
 
 interface StoryProp {
   name: string;
@@ -148,4 +149,5 @@ export default [
   ChartsAndFiltersPageStory,
   ConsultationPeopleStory,
   ButtonStory,
+  StagesSidebarStory,
 ] as Story[];

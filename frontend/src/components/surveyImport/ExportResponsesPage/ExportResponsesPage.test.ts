@@ -38,13 +38,12 @@ describe("ExportResponsesPage", () => {
     process.env.PUBLIC_DATA_SETUP_V2_ENABLED = originalV2Flag;
   });
 
-  it("renders step 1 with Citizen Space selected when nothing is saved", () => {
+  it("renders title with Citizen Space selected when nothing is saved", () => {
     render(ExportResponsesPage, {
       consultationId: CONSULTATION_ID,
       dataSource: null,
     });
 
-    expect(screen.getByText("Step 1 of 6")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 1, name: "Export the responses" }),
     ).toBeInTheDocument();

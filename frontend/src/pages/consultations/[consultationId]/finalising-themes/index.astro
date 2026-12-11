@@ -1,16 +1,26 @@
 ---
 import Layout from "../../../../layouts/Layout.astro";
+import WithAside from "../../../../layouts/WithAside.astro";
 
 import FinalisingThemesArchive from "../../../../components/screens/FinalisingThemesArchive/FinalisingThemesArchive.svelte";
 import Section from "../../../../components/Section/Section.svelte";
 import type { AstroGlobalRuntime } from "../../../../global/types";
 import { buildResponse, fetchBackendApi } from "../../../../global/api";
+import { buildStagesSidebarItems } from "../../../../global/utils";
 import { getApiConsultationUrl } from "../../../../global/routes";
+import StagesSidebar from "../../../../components/StagesSidebar/StagesSidebar.svelte";
+import type { ConsultationV2 } from "../../../../global/queries/consultations/types";
 
 const { consultationId } = (Astro as unknown as AstroGlobalRuntime).params;
 
-const { error: consultationError, status: consultationStatus } =
-  await fetchBackendApi(Astro, getApiConsultationUrl(consultationId || ""));
+const {
+  error: consultationError,
+  data: consultationData,
+  status: consultationStatus,
+} = await fetchBackendApi<ConsultationV2>(
+  Astro,
+  getApiConsultationUrl(consultationId || ""),
+);
 
 if (consultationError) {
   return buildResponse(consultationStatus);
@@ -18,10 +28,23 @@ if (consultationError) {
 ---
 
 <Layout>
-  <Section>
-    <FinalisingThemesArchive
-      client:only="svelte"
-      consultationId={consultationId || ""}
-    />
-  </Section>
+  <WithAside>
+    <div slot="aside">
+      <StagesSidebar
+        title="Stages of this consultation"
+        items={buildStagesSidebarItems(
+          "consultationStages",
+          consultationData as ConsultationV2,
+        )}
+        variant="stages"
+      />
+    </div>
+
+    <Section>
+      <FinalisingThemesArchive
+        client:only="svelte"
+        consultationId={consultationId || ""}
+      />
+    </Section>
+  </WithAside>
 </Layout>

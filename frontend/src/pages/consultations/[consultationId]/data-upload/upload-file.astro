@@ -5,6 +5,7 @@ import Section from "../../../../components/Section/Section.svelte";
 import FileUpload from "../../../../components/screens/surveyImport/FileUpload/FileUpload.svelte";
 import {
   assertSurveyImportState,
+  buildStagesSidebarItems,
   getDataSetupV2Enabled,
   setSurveyImportStatus,
 } from "../../../../global/utils";
@@ -12,6 +13,8 @@ import type { AstroGlobalRuntime } from "../../../../global/types";
 import type { ConsultationV2 } from "../../../../global/queries/consultations/types";
 import { buildResponse, fetchBackendApi } from "../../../../global/api";
 import { consultationV2QueryParts } from "../../../../global/queries/consultations/parts";
+import WithAside from "../../../../layouts/WithAside.astro";
+import StagesSidebar from "../../../../components/StagesSidebar/StagesSidebar.svelte";
 
 if (!getDataSetupV2Enabled()) {
   return Astro.rewrite("/404");
@@ -43,7 +46,21 @@ await setSurveyImportStatus(
 ---
 
 <Layout>
-  <Section>
-    <FileUpload client:load consultationId={consultationId || ""} />
-  </Section>
+  <WithAside>
+    <div slot="aside">
+      <StagesSidebar
+        title="Upload and Check the Responses"
+        items={buildStagesSidebarItems(
+          "surveyImportSteps",
+          data as ConsultationV2,
+          "uploadFile",
+        )}
+        variant="steps"
+      />
+    </div>
+
+    <Section>
+      <FileUpload client:load consultationId={consultationId || ""} />
+    </Section>
+  </WithAside>
 </Layout>

@@ -298,7 +298,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
               <!---->
               <a
                 aria-label="View Consultation 4"
-                class="transition-colors duration-300 focus-highlighted hover:underline"
+                class="transition-colors duration-300 focus-highlighted hover:decoration-3 underline decoration-1"
                 data-testid="consultation-link"
                 href="/support/consultations/c-four"
                 role="button"
@@ -334,7 +334,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
               <!---->
               <a
                 aria-label="View Consultation 1"
-                class="transition-colors duration-300 focus-highlighted hover:underline"
+                class="transition-colors duration-300 focus-highlighted hover:decoration-3 underline decoration-1"
                 data-testid="consultation-link"
                 href="/support/consultations/c-one"
                 role="button"
@@ -370,7 +370,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
               <!---->
               <a
                 aria-label="View Consultation 3"
-                class="transition-colors duration-300 focus-highlighted hover:underline"
+                class="transition-colors duration-300 focus-highlighted hover:decoration-3 underline decoration-1"
                 data-testid="consultation-link"
                 href="/support/consultations/c-three"
                 role="button"
@@ -406,7 +406,7 @@ exports[`ManageConsultationsArchive > should match snapshot initially 1`] = `
               <!---->
               <a
                 aria-label="View Consultation 2"
-                class="transition-colors duration-300 focus-highlighted hover:underline"
+                class="transition-colors duration-300 focus-highlighted hover:decoration-3 underline decoration-1"
                 data-testid="consultation-link"
                 href="/support/consultations/c-two"
                 role="button"

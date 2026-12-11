@@ -10,10 +10,13 @@ import { buildResponse, fetchBackendApi } from "../../../../global/api";
 import { consultationV2QueryParts } from "../../../../global/queries/consultations/parts";
 import {
   assertSurveyImportState,
+  buildStagesSidebarItems,
   getDataSetupV2Enabled,
   setSurveyImportStatus,
 } from "../../../../global/utils";
 import { getDataUploadSelectProviderUrl } from "../../../../global/routes";
+import WithAside from "../../../../layouts/WithAside.astro";
+import StagesSidebar from "../../../../components/StagesSidebar/StagesSidebar.svelte";
 
 if (!getDataSetupV2Enabled()) {
   return Astro.rewrite("/404");
@@ -51,13 +54,27 @@ await setSurveyImportStatus(
 ---
 
 <Layout>
-  <Section>
-    <div class="mx-auto max-w-4xl">
-      <ChecksPage
-        client:load
-        consultationId={consultationId || ""}
-        dataSource={dataSource}
+  <WithAside>
+    <div slot="aside">
+      <StagesSidebar
+        title="Upload and Check the Responses"
+        items={buildStagesSidebarItems(
+          "surveyImportSteps",
+          data as ConsultationV2,
+          "checks",
+        )}
+        variant="steps"
       />
     </div>
-  </Section>
+
+    <Section>
+      <div class="mx-auto max-w-4xl">
+        <ChecksPage
+          client:load
+          consultationId={consultationId || ""}
+          dataSource={dataSource}
+        />
+      </div>
+    </Section>
+  </WithAside>
 </Layout>

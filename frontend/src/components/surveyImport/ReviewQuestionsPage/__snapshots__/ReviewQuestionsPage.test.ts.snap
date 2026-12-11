@@ -3,63 +3,72 @@
 exports[`ReviewQuestionsPage > matches snapshot 1`] = `
 <div>
   <!---->
-  <div
-    class="flex gap-4 items-center flex-wrap"
-  >
-    <div
-      class="rounded-full border border-surface-light-50 bg-surface-light-95 w-12 h-12 flex justify-center items-center"
+  <div>
+    <!---->
+    <a
+      aria-label=""
+      class="transition-colors duration-300 focus-highlighted hover:decoration-3 underline decoration-1"
+      data-testid=""
+      href="/consultations/95ab7567-9381-48eb-8d20-ddeb43691b58/data-upload/delete-questions"
+      role="button"
+      tabindex="0"
+      title=""
     >
+      <!---->
       <div
-        class="shrink-0"
+        class="flex items-center gap-1"
       >
-        <svg
-          aria-hidden="true"
-          class="fill-surface"
-          height="1.6rem"
-          viewBox="0 -960 960 960"
-          width="1.6rem"
-          xmlns="http://www.w3.org/2000/svg"
+        <div
+          class="rotate-180"
         >
-          <!---->
-          <!---->
-          <path
-            d="M222-200 80-342l56-56 85 85 170-170 56 57-225 226Zm0-320L80-662l56-56 85 85 170-170 56 57-225 226Zm298 240v-80h360v80H520Zm0-320v-80h360v80H520Z"
+          <svg
+            aria-hidden="true"
+            class="fill-plain-dark"
+            height="1rem"
+            viewBox="0 -960 960 960"
+            width="1rem"
             xmlns="http://www.w3.org/2000/svg"
-          />
-          
+          >
+            <!---->
+            <path
+              d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              xmlns="http://www.w3.org/2000/svg"
+            />
+            <!---->
+          </svg>
           <!---->
-        </svg>
-        <!---->
+        </div>
+         Back to step 4
       </div>
+      
+      
+    </a>
+    
+    <!---->
+     
+    <div
+      class="mt-4"
+    >
+      <!---->
+      <h1
+        class="text-surface-dark-25 text-xl"
+      >
+        <!---->
+        <!---->
+        <span
+          class="font-[500] text-4xl"
+        >
+          Review your questions
+        </span>
+        
+        
+        
+      </h1>
+      
+      <!---->
     </div>
      
-    <div>
-      <small
-        class="text-surface"
-      >
-        Step 5 of 6
-      </small>
-       
-      <div
-        class="flex gap-2 items-center flex-wrap"
-      >
-        <!---->
-        <h1
-          class="text-surface-dark-25 text-xl"
-        >
-          <!---->
-          <!---->
-          Review your questions
-          
-          
-          
-        </h1>
-        
-        <!---->
-         
-        <!---->
-      </div>
-    </div>
+    <!---->
   </div>
   <!---->
    

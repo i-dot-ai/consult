@@ -4,12 +4,10 @@
   import Button from "../../../inputs/Button/Button.svelte";
   import Alert from "../../../Alert/Alert.svelte";
   import FileInput from "../../../inputs/FileInput/FileInput.svelte";
-  import StepTitle from "../../../surveyImport/StepTitle/StepTitle.svelte";
   import LoadingIndicator from "../../../LoadingIndicator/LoadingIndicator.svelte";
   import MaterialIcon from "../../../MaterialIcon.svelte";
   import Check from "../../../svg/material/Check.svelte";
   import CheckCircle from "../../../svg/material/CheckCircle.svelte";
-  import Upload from "../../../svg/material/Upload.svelte";
   import Warning from "../../../svg/material/Warning.svelte";
 
   import {
@@ -20,6 +18,7 @@
     getConsultationViewUrl,
     getDataUploadChecksUrl,
   } from "../../../../global/routes";
+  import StepHeader from "../../../surveyImport/StepHeader/StepHeader.svelte";
 
   interface Props {
     consultationId: string;
@@ -61,7 +60,11 @@
 </script>
 
 <section>
-  <StepTitle stepNo={3} title="Upload your file" Icon={Upload} />
+  <StepHeader
+    backText="Back to step 2"
+    backUrl={getDataUploadChecksUrl(consultationId)}
+    title="Upload your file"
+  />
 
   <p class="text-surface mt-4 mb-6">
     Provided data is in the correct format, Consult uploads it into the app.

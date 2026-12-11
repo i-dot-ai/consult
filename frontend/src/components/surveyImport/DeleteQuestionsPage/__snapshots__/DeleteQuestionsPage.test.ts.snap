@@ -3,63 +3,72 @@
 exports[`DeleteQuestionsPage > matches snapshot 1`] = `
 <div>
   <!---->
-  <div
-    class="flex gap-4 items-center flex-wrap"
-  >
-    <div
-      class="rounded-full border border-surface-light-50 bg-surface-light-95 w-12 h-12 flex justify-center items-center"
+  <div>
+    <!---->
+    <a
+      aria-label=""
+      class="transition-colors duration-300 focus-highlighted hover:decoration-3 underline decoration-1"
+      data-testid=""
+      href="/consultations/95ab7567-9381-48eb-8d20-ddeb43691b58"
+      role="button"
+      tabindex="0"
+      title=""
     >
+      <!---->
       <div
-        class="shrink-0"
+        class="flex items-center gap-1"
       >
-        <svg
-          aria-hidden="true"
-          class="fill-surface"
-          height="1.6rem"
-          viewBox="0 -960 960 960"
-          width="1.6rem"
-          xmlns="http://www.w3.org/2000/svg"
+        <div
+          class="rotate-180"
         >
-          <!---->
-          <!---->
-          <path
-            d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+          <svg
+            aria-hidden="true"
+            class="fill-plain-dark"
+            height="1rem"
+            viewBox="0 -960 960 960"
+            width="1rem"
             xmlns="http://www.w3.org/2000/svg"
-          />
-          
+          >
+            <!---->
+            <path
+              d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              xmlns="http://www.w3.org/2000/svg"
+            />
+            <!---->
+          </svg>
           <!---->
-        </svg>
-        <!---->
+        </div>
+         Back to the consultation
       </div>
+      
+      
+    </a>
+    
+    <!---->
+     
+    <div
+      class="mt-4"
+    >
+      <!---->
+      <h1
+        class="text-surface-dark-25 text-xl"
+      >
+        <!---->
+        <!---->
+        <span
+          class="font-[500] text-4xl"
+        >
+          Delete questions
+        </span>
+        
+        
+        
+      </h1>
+      
+      <!---->
     </div>
      
-    <div>
-      <small
-        class="text-surface"
-      >
-        Step 4 of 6
-      </small>
-       
-      <div
-        class="flex gap-2 items-center flex-wrap"
-      >
-        <!---->
-        <h1
-          class="text-surface-dark-25 text-xl"
-        >
-          <!---->
-          <!---->
-          Delete questions
-          
-          
-          
-        </h1>
-        
-        <!---->
-         
-        <!---->
-      </div>
-    </div>
+    <!---->
   </div>
   <!---->
    

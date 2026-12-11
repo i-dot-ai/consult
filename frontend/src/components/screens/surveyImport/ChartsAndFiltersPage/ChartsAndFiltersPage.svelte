@@ -5,9 +5,7 @@
   import Alert from "../../../Alert/Alert.svelte";
   import LoadingMessage from "../../../LoadingMessage/LoadingMessage.svelte";
   import Button from "../../../inputs/Button/Button.svelte";
-  import StepTitle from "../../../surveyImport/StepTitle/StepTitle.svelte";
   import ErrorIcon from "../../../svg/material/Error.svelte";
-  import Tune from "../../../svg/material/Tune.svelte";
   import QuestionSetupRow from "./QuestionSetupRow.svelte";
   import type { QuestionKind } from "./kinds";
   import { getShortNameProblemText } from "./shortName";
@@ -30,6 +28,7 @@
     getDataUploadReviewQuestionsUrl,
   } from "../../../../global/routes";
   import { buildFindingThemesV2Query } from "../../../../global/queries/consultations/queries";
+  import StepHeader from "../../../surveyImport/StepHeader/StepHeader.svelte";
 
   interface Props {
     consultationId: string;
@@ -262,11 +261,10 @@
   }
 </script>
 
-<StepTitle
-  stepNo={6}
-  maxStepNo={6}
+<StepHeader
   title="Set up your charts and filters"
-  Icon={Tune}
+  backText="Back to step 5"
+  backUrl={getDataUploadReviewQuestionsUrl(consultationId)}
 />
 
 {#if intro}
