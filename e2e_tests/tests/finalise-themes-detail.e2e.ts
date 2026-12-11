@@ -1,5 +1,6 @@
 import { test, expect, Page } from "@playwright/test";
 import {
+  analyzeAccessibility,
   CleanupManager,
   createFixtureData,
 } from "./helpers";
@@ -270,6 +271,11 @@ test.describe("Finalise Themes - Detail Page", () => {
     await expect(page.getByRole("button", { name: `Sign Off Selected Themes (${selectedThemeCount})` })).toBeVisible();
     await expect(page.getByText(descriptionText)).toBeVisible();
   })
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
+  });
 
   test.afterEach(async () => {
     await cleanupManager.cleanup();

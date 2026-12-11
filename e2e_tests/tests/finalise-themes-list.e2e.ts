@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import {
+  analyzeAccessibility,
   CleanupManager,
   createFixtureData,
 } from "./helpers";
@@ -175,6 +176,13 @@ test.describe("Finalise Themes - List Page", () => {
     await expect(page).toHaveURL(
       new RegExp(`/consultations/${consultationId}/finalising-themes/[^/]+$`),
     );
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    await gotoFinaliseThemesList(page, signOffConsultation.title);
+
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterAll(async () => {

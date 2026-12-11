@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import {
+  analyzeAccessibility,
   createFixtureData,
   deleteFixtureData,
 } from "./helpers";
@@ -85,6 +86,11 @@ test.describe("Dashboard Page", () => {
 
       await expect (questionSection).toHaveCount(1);
     }
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterAll(async () => {
