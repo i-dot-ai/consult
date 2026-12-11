@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import {
+  analyzeAccessibility,
   CleanupManager,
   createFixtureData,
 } from "./helpers";
@@ -255,6 +256,11 @@ test.describe("Respondent Detail Page", () => {
     await page.waitForLoadState("networkidle");
 
     await expect(page.getByText(stakeholderName)).toBeVisible();
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterAll(async () => {
