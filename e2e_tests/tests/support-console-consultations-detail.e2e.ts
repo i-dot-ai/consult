@@ -32,16 +32,16 @@ test.describe("Support Console - Consultations Detail", () => {
   })
 
   const NAV_LINKS = [
-    { text: "View on frontend (question review)", url: new RegExp("/evaluations/.*/questions/") },
-    { text: "View finalise themes", url: new RegExp("/consultations/.*/finalising-themes") },
-    { text: "View on frontend (dashboard)", url: new RegExp("/consultations/.*") },
-    { text: "Import finalised themes from another consultation", url: new RegExp("/support/consultations/.*/import-themes") },
-    { text: "Delete this consultation", url: new RegExp("/support/consultations/.*/delete") },
-  ]
+    { text: "View on frontend (question review)", url: new RegExp("/evaluations/.*/questions/"), role: "button" },
+    { text: "View finalise themes", url: new RegExp("/consultations/.*/finalising-themes"), role: "button" },
+    { text: "View on frontend (dashboard)", url: new RegExp("/consultations/.*"), role: "button" },
+    { text: "Import finalised themes from another consultation", url: new RegExp("/support/consultations/.*/import-themes"), role: "button" },
+    { text: "Delete this consultation", url: new RegExp("/support/consultations/.*/delete"), role: "link" },
+  ] as const;
   
-  NAV_LINKS.forEach(({ text, url }) => {
+  NAV_LINKS.forEach(({ text, url, role }) => {
     test(`displays nav link: ${text}`, async ({ page }) => {
-      const link = page.getByRole("link", { name: text });
+      const link = page.getByRole(role, { name: text });
       await link.click();
       await expect(page).toHaveURL(url);
     })
