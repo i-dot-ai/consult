@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { CleanupManager, createFixtureData } from "./helpers";
+import { analyzeAccessibility, CleanupManager, createFixtureData } from "./helpers";
 
 import {
   defaultUser,
@@ -73,6 +73,11 @@ test.describe("Support Console - Consultations Detail", () => {
       await expect(page).toHaveURL(new RegExp(`/support/consultations/.*/questions/.*/delete`));
     })
   })
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
+  });
 
   test.afterAll(async () => {
     await cleanupManager.cleanup();
