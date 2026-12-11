@@ -319,16 +319,21 @@ class Question(UUIDPrimaryKeyModel, TimeStampedModel):
         )
 
         # total_response_count is the overall response count for the question.
-        # For free-text questions this is the raw respondent row count; for multi-choice-only
-        # questions we use the number of responses with at least one selected option.
-        respondents = responses.values("respondent_id").distinct()
-        if filtered_respondent_ids is None and self.answers_question_id not in (None, self.id):
-            # Either part of a hybrid counts as answering it
-            respondents = respondents.union(self.answer_rows().values("respondent_id").distinct())
-        self.total_response_count = respondents.count()
+        # When a filtered queryset is passed in, total_response_count should keep
+        # the denormalised (unfiltered) value already loaded from the DB.
+        if filtered_respondent_ids is None:
+            # For free-text questions this is the raw respondent row count; for multi-choice-only
+            # questions we use the number of responses with at least one selected option.
+            respondents = responses.values("respondent_id").distinct()
+            if self.answers_question_id not in (None, self.id):
+                # Either part of a hybrid counts as answering it
+                respondents = respondents.union(
+                    self.answer_rows().values("respondent_id").distinct()
+                )
+            self.total_response_count = respondents.count()
 
-        if self.has_multiple_choice and not self.has_free_text:
-            self.total_response_count = self.multi_choice_response_count
+            if self.has_multiple_choice and not self.has_free_text:
+                self.total_response_count = self.multi_choice_response_count
 
     def update_response_counts(self):
         """Calculate and persist denormalised response counts."""

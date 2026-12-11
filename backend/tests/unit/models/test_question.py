@@ -177,7 +177,9 @@ def test_unfiltered_counts_include_respondents_who_only_answered_the_closed_part
     assert closed_answers.open_question.multi_choice_response_count == 3
     assert closed_answers.open_question.total_response_count == 4
 
-    closed_answers.open_question.calculate_response_counts(
-        closed_answers.open_question.response_set.all()
-    )
-    assert closed_answers.open_question.multi_choice_response_count == 2
+    # Pass a genuinely filtered queryset: only one respondent's free-text response.
+    single_only = closed_answers.open_question.response_set.filter(respondent=closed_answers.single)
+    closed_answers.open_question.calculate_response_counts(single_only)
+    assert closed_answers.open_question.multi_choice_response_count == 1
+    # total_response_count remains the stored (unfiltered) total even when a queryset is passed.
+    assert closed_answers.open_question.total_response_count == 4
