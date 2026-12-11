@@ -16,6 +16,7 @@ from typing import Any, Protocol, runtime_checkable
 
 import httpx
 import openai
+from openai.lib._parsing import type_to_response_format_param
 from pydantic import BaseModel
 
 
@@ -328,19 +329,19 @@ class OpenAILLM:
         collector = _active_gateway_metrics.get()
         headers_token = _gateway_response_headers.set(None) if collector else None
         if output_model:
-            kwargs["response_format"] = output_model
+            kwargs["response_format"] = type_to_response_format_param(output_model)
             try:
                 with self._langfuse_generation(kwargs["messages"]) as generation:
-                    response = await self.client.chat.completions.parse(**kwargs)
+                    response = await self.client.chat.completions.create(**kwargs)
                     if collector is not None:
                         self._record_gateway_metrics(collector, response)
                     self._update_langfuse_generation(generation, response)
-                    parsed = response.choices[0].message.parsed
-                    if parsed is None:
+                    content = response.choices[0].message.content
+                    if content is None:
                         raise ValueError(
                             f"{self.model} did not return valid structured output"
                         )
-                    return LLMResponse(parsed=parsed)
+                    return LLMResponse(parsed=output_model.model_validate_json(content))
             except openai.BadRequestError as error:
                 if not _json_schema_is_unsupported(error):
                     raise

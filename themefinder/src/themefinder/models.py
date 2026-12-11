@@ -1,10 +1,33 @@
+import json
 import logging
 from collections import defaultdict
-from typing import List, Optional, Annotated
 from enum import Enum
-from pydantic import BaseModel, ConfigDict, Field, model_validator, AfterValidator
+from typing import Annotated, Any, List, Optional
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 logger = logging.getLogger(__file__)
+
+
+def _decode_json_responses(value: Any) -> Any:
+    """Decode a JSON-encoded response array returned in the responses field."""
+    if not isinstance(value, str):
+        return value
+
+    try:
+        decoded = json.loads(value)
+    except json.JSONDecodeError:
+        return value
+
+    if isinstance(decoded, list):
+        return decoded
+    if (
+        isinstance(decoded, dict)
+        and set(decoded) == {"responses"}
+        and isinstance(decoded["responses"], list)
+    ):
+        return decoded["responses"]
+    return value
 
 
 class Position(str, Enum):
@@ -157,6 +180,13 @@ class ThemeGenerationResponses(BaseModel):
         ..., description="List of extracted themes", min_length=1
     )
 
+    @model_validator(mode="before")
+    @classmethod
+    def decode_responses(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            return {**data, "responses": _decode_json_responses(data.get("responses"))}
+        return data
+
     @model_validator(mode="after")
     def run_validations(self) -> "ThemeGenerationResponses":
         """Ensure there are no duplicate themes. Uses O(n) grouping."""
@@ -206,6 +236,13 @@ class ThemeCondensationResponses(BaseModel):
     responses: list[CondensedTheme] = Field(
         ..., description="List of condensed themes", min_length=1
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def decode_responses(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            return {**data, "responses": _decode_json_responses(data.get("responses"))}
+        return data
 
     @model_validator(mode="after")
     def run_validations(self) -> "ThemeCondensationResponses":
@@ -281,6 +318,13 @@ class ThemeRefinementResponses(ValidatedModel):
 
     responses: List[RefinedTheme] = Field(..., description="List of refined themes")
 
+    @model_validator(mode="before")
+    @classmethod
+    def decode_responses(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            return {**data, "responses": _decode_json_responses(data.get("responses"))}
+        return data
+
     @model_validator(mode="after")
     def run_validations(self) -> "ThemeRefinementResponses":
         """Ensure there are no duplicate themes"""
@@ -298,6 +342,17 @@ class ThemeMappingOutput(ValidatedModel):
     response_id: int = Field(gt=0, description="Response ID, must be greater than 0")
     labels: List[str] = Field(..., description="List of theme labels")
 
+    @model_validator(mode="before")
+    @classmethod
+    def deduplicate_labels(cls, data: Any) -> Any:
+        if (
+            isinstance(data, dict)
+            and isinstance(labels := data.get("labels"), list)
+            and all(isinstance(label, str) for label in labels)
+        ):
+            return {**data, "labels": list(dict.fromkeys(labels))}
+        return data
+
     @model_validator(mode="after")
     def run_validations(self) -> "ThemeMappingOutput":
         """
@@ -314,6 +369,13 @@ class ThemeMappingResponses(ValidatedModel):
     responses: List[ThemeMappingOutput] = Field(
         ..., description="List of theme mapping outputs"
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def decode_responses(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            return {**data, "responses": _decode_json_responses(data.get("responses"))}
+        return data
 
     @model_validator(mode="after")
     def run_validations(self) -> "ThemeMappingResponses":

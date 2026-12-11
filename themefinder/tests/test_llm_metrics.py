@@ -1,5 +1,6 @@
 """Tests for evaluation metrics collected from LLM gateway responses."""
 
+import json
 from contextlib import nullcontext
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
@@ -8,7 +9,6 @@ import httpx
 import openai
 import pytest
 from pydantic import BaseModel
-
 from themefinder.llm import (
     GatewayMetricsError,
     OpenAILLM,
@@ -16,19 +16,23 @@ from themefinder.llm import (
     collect_gateway_metrics,
     exclude_from_gateway_metrics,
 )
+from themefinder.models import ThemeCondensationResponses
 
 
-def _response(*, content: str = "answer", parsed=None, tool_calls=None, usage=None):
-    message = SimpleNamespace(content=content, parsed=parsed, tool_calls=tool_calls)
+def _response(*, content: str = "answer", tool_calls=None, usage=None):
+    message = SimpleNamespace(content=content, tool_calls=tool_calls)
     return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=usage)
 
 
-def _llm(*, create=None, parse=None) -> OpenAILLM:
+def _llm(*, create=None) -> OpenAILLM:
     def response_effect(response):
         responses = iter(response) if isinstance(response, list) else None
 
         async def call(**kwargs):
-            result, headers = next(responses) if responses else response
+            next_response = next(responses) if responses else response
+            if isinstance(next_response, Exception):
+                raise next_response
+            result, headers = next_response
             await _capture_gateway_response_headers(SimpleNamespace(headers=headers))
             return result
 
@@ -39,7 +43,6 @@ def _llm(*, create=None, parse=None) -> OpenAILLM:
         chat=SimpleNamespace(
             completions=SimpleNamespace(
                 create=AsyncMock(side_effect=response_effect(create)),
-                parse=AsyncMock(side_effect=response_effect(parse)),
             )
         )
     )
@@ -100,8 +103,10 @@ async def test_excluded_calls_are_left_out_of_the_collection_scope():
         answer: str
 
     judge = _llm(
-        create=(_response(), _headers()),
-        parse=(_response(parsed=Verdict(answer="scored")), _headers()),
+        create=[
+            (_response(), _headers()),
+            (_response(content='{"answer": "scored"}'), _headers()),
+        ]
     )
     task = _llm(create=(_response(), _headers()))
 
@@ -122,12 +127,12 @@ async def test_collects_metrics_for_structured_calls():
 
     response = (
         _response(
-            parsed=Output(answer="structured"),
+            content='{"answer": "structured"}',
             usage=SimpleNamespace(prompt_tokens=3, completion_tokens=2, total_tokens=5),
         ),
         _headers(cost="0.001", duration_ms="50"),
     )
-    llm = _llm(parse=response)
+    llm = _llm(create=response)
 
     with collect_gateway_metrics() as collector:
         result = await llm.ainvoke("prompt", Output)
@@ -142,7 +147,7 @@ async def test_rejects_unparsed_structured_output():
     class Output(BaseModel):
         answer: str
 
-    llm = _llm(parse=(_response(parsed=None), _headers()))
+    llm = _llm(create=(_response(content=None), _headers()))
 
     with pytest.raises(ValueError, match="did not return valid structured output"):
         await llm.ainvoke("prompt", Output)
@@ -164,10 +169,7 @@ async def test_retries_schema_rejection_with_a_validated_tool_call():
         ),
         _headers(cost="0.001", duration_ms="50"),
     )
-    llm = _llm(create=response)
-    llm.client.chat.completions.parse = AsyncMock(
-        side_effect=_json_schema_unsupported_error()
-    )
+    llm = _llm(create=[_json_schema_unsupported_error(), response])
 
     with collect_gateway_metrics() as collector:
         result = await llm.ainvoke("prompt", Output)
@@ -198,10 +200,7 @@ async def test_schema_fallback_rejects_invalid_tool_arguments():
         ),
         _headers(),
     )
-    llm = _llm(create=response)
-    llm.client.chat.completions.parse = AsyncMock(
-        side_effect=_json_schema_unsupported_error()
-    )
+    llm = _llm(create=[_json_schema_unsupported_error(), response])
 
     with pytest.raises(ValueError, match="invalid structured-output tool arguments"):
         await llm.ainvoke("prompt", Output)
@@ -211,10 +210,7 @@ async def test_schema_fallback_reports_an_unsupported_model():
     class Output(BaseModel):
         answer: str
 
-    llm = _llm(create=(_response(), _headers()))
-    llm.client.chat.completions.parse = AsyncMock(
-        side_effect=_json_schema_unsupported_error()
-    )
+    llm = _llm(create=[_json_schema_unsupported_error(), (_response(), _headers())])
 
     with pytest.raises(
         ValueError, match="does not support the required structured output"
@@ -228,9 +224,8 @@ async def test_does_not_retry_unrelated_bad_requests():
 
     request = httpx.Request("POST", "https://gateway.example.invalid/chat/completions")
     response = httpx.Response(status_code=400, request=request)
-    llm = _llm()
-    llm.client.chat.completions.parse = AsyncMock(
-        side_effect=openai.BadRequestError(
+    llm = _llm(
+        create=openai.BadRequestError(
             "model does not support this parameter", response=response, body=None
         )
     )
@@ -238,7 +233,35 @@ async def test_does_not_retry_unrelated_bad_requests():
     with pytest.raises(openai.BadRequestError):
         await llm.ainvoke("prompt", Output)
 
-    llm.client.chat.completions.create.assert_not_awaited()
+    assert llm.client.chat.completions.create.await_count == 1
+
+
+async def test_structured_call_normalises_json_encoded_responses():
+    response = (
+        _response(
+            content=json.dumps(
+                {
+                    "responses": json.dumps(
+                        {
+                            "responses": [
+                                {
+                                    "topic_label": "Access",
+                                    "topic_description": "Access to support",
+                                    "source_topic_count": 1,
+                                }
+                            ]
+                        }
+                    )
+                }
+            )
+        ),
+        _headers(),
+    )
+    llm = _llm(create=response)
+
+    result = await llm.ainvoke("prompt", ThemeCondensationResponses)
+
+    assert result.parsed.responses[0].topic_label == "access"
 
 
 async def test_sync_invoke_copies_metric_context_to_its_worker_thread():
