@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { CleanupManager, createFixtureData } from "./helpers";
+import { analyzeAccessibility, CleanupManager, createFixtureData } from "./helpers";
 import { defaultUser, analysisConsultation } from "../fixtures";
 import type { FixtureReference } from "../fixtures";
 
@@ -70,6 +70,11 @@ test.describe("Admin Dashboard - Dashboard Page", () => {
     await expect(page).toHaveURL(/\/admin\/consultations\/consultation/);
   });
 
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
+  })
+
   test.afterAll(async () => {
     await cleanupManager.cleanup();
   });
@@ -123,6 +128,11 @@ test.describe("Admin Dashboard - Delete Consultation", () => {
 
     const testConsultations = await page.getByRole('link', { name: analysisConsultation.title, exact: true }).count();
     expect(testConsultations).toBe(0);
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterEach(async () => {

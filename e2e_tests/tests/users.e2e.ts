@@ -5,6 +5,7 @@ import {
   deleteFixtureData,
   addUser,
   deleteUser,
+  analyzeAccessibility,
 } from './helpers';
 import { getConsultationId, getFirstConsultationLink } from './navigation';
 import { defaultUser, setupConsultation } from '../fixtures';
@@ -106,6 +107,9 @@ test.describe('Consultation Details - Adding Users', () => {
     const consultationId = getConsultationId(result!.href);
     await page.goto(`/support/consultations/${consultationId}/users/new`);
     await page.waitForLoadState('networkidle');
+    // Analyse accessibiliy of new user route
+    const analysisResult = await analyzeAccessibility(page);
+    expect(analysisResult.violations).toEqual([]);
     // Fill in the form with valid details
     await page.getByRole('textbox', { name: /email/i }).fill(defaultUser.email);
     // Submit the form
@@ -134,6 +138,11 @@ test.describe('Consultation Details - Adding Users', () => {
     await page.waitForLoadState('networkidle');
     // Check that the deleted user no longer appears in the consultation details page
     await expect(page.getByText(uniqueEmail)).not.toBeVisible();
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterAll(async () => {

@@ -5,6 +5,7 @@ import {
   testAccessToken,
 } from "../constants";
 import type { Fixture, FixtureReference } from "../fixtures";
+import AxeBuilder from "@axe-core/playwright";
 
 async function getToken(context: APIRequestContext) {
   const token_response = await context.fetch("/api/validate-token/", {
@@ -208,4 +209,11 @@ export function getDataSetupV2Enabled() {
     return true;
   }
   return flag === "true";
+}
+
+export async function analyzeAccessibility(page: Page) {
+  return await new AxeBuilder({ page })
+    .withTags(["wcag22aa"])
+    .withRules(["color-contrast"])
+    .analyze();
 }

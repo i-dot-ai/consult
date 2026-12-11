@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import {
   createFixtureData,
   deleteFixtureData,
+  analyzeAccessibility,
 } from "./helpers";
 import { analysisConsultation, hybridQuestion } from "../fixtures";
 import type { FixtureReference } from "../fixtures";
@@ -74,6 +75,11 @@ test.describe("Demographic Detail Page", () => {
 
     const q3Text = page.locator("#legend-id3");
     await expect(q3Text).toHaveText("Cost-effectiveness20%(2)Design30%(3)Durability30%(3)Sustainability20%(2)");
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterAll(async () => {

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { analyzeAccessibility } from "./helpers";
 
 
 test("get started link", async ({ page }) => {
@@ -30,3 +31,9 @@ test("access cookie is set when page loads", async ({ page }) => {
   expect(accessCookie).toBeDefined();
 });
 
+test("has accessible color contrast", async ({ page }) => {
+  await page.goto("/");
+
+  const result = await analyzeAccessibility(page);
+  expect(result.violations).toEqual([]);
+})

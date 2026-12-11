@@ -1,5 +1,5 @@
 import { test, expect, Locator } from "@playwright/test";
-import { CleanupManager, createFixtureData } from "./helpers";
+import { analyzeAccessibility, CleanupManager, createFixtureData } from "./helpers";
 
 import {
   defaultUser,
@@ -65,6 +65,11 @@ test.describe("Support Console - Users", () => {
 
     // Verify we navigated to the user detail page
     await expect(page).toHaveURL(new RegExp(`/support/users/.+`));
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 });
 
@@ -225,6 +230,11 @@ test.describe("Support Console - Consultations", () => {
     // Check for key action links
     const pageContent = await page.textContent("body");
     expect(pageContent).toBeTruthy();
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterAll(async () => {

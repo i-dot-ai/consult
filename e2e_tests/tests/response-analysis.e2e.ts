@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 import {
+  analyzeAccessibility,
   CleanupManager,
   createFixtureData,
   goToConsultationQuestion,
@@ -214,6 +215,11 @@ test.describe('Response Analysis Page', () => {
     // Should navigate to the respondent detail page
     await page.waitForURL(/\/respondent\/[0-9a-f-]+/);
     await expect(page.getByText(new RegExp(`Respondent\\s*\\d+`))).toBeVisible();
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterAll(async () => {

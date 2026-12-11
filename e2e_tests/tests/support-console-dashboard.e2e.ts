@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { CleanupManager, createFixtureData } from "./helpers";
+import { analyzeAccessibility, CleanupManager, createFixtureData } from "./helpers";
 import { defaultUser, setupConsultation } from "../fixtures";
 import type { FixtureReference } from "../fixtures";
 
@@ -100,6 +100,11 @@ test.describe("Support Console Dashboard - Dashboard Page", () => {
     });
   });
 
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
+  });
+
   test.afterAll(async () => {
     await cleanupManager.cleanup();
   });
@@ -156,6 +161,11 @@ test.describe("Support Console Dashboard - Remove Question", () => {
     await expect(
       page.getByRole("button", { name: /delete question .*/ })
     ).toHaveCount(questionCountBefore - 1);
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterEach(async () => {

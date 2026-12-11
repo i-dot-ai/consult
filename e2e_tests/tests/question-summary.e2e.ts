@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
-import { CleanupManager, createFixtureData } from "./helpers";
+import { analyzeAccessibility, CleanupManager, createFixtureData } from "./helpers";
 import { analysisConsultation, hybridQuestionWithThemes } from "../fixtures";
 import type { FixtureReference } from "../fixtures";
 
@@ -260,6 +260,11 @@ test.describe("Question Summary Page", () => {
     await expect(page).toHaveURL(
       new RegExp(`/consultations/${consultationId}/dashboard`),
     );
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterAll(async () => {

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { CleanupManager, createFixtureData } from "./helpers";
+import { analyzeAccessibility, CleanupManager, createFixtureData } from "./helpers";
 
 import {
   defaultUser,
@@ -70,6 +70,11 @@ test.describe("Support Console - Users Detail", () => {
     await expect(page.getByRole("cell", { name: setupConsultation.title }).first()).toBeVisible();
     await expect(page.getByRole("cell", { name: signOffConsultation.title }).first()).toBeVisible();
   })
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
+  });
 
   test.afterAll(async () => {
     await cleanupManager.cleanup();

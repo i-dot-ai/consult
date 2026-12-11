@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import {
+  analyzeAccessibility,
   createFixtureData,
   deleteFixtureData,
 } from "./helpers";
@@ -64,5 +65,22 @@ test.describe("Signed Off Themes", () => {
     await expect(page.getByText(signedOffConsultation.title).first()).toBeVisible();
     // Dashboard excludes demographic questions on v2 and shows each hybrid's closed sibling.
     await expect(page.getByTestId("question-card")).toHaveCount(6);
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    await page.goto(`/consultations/${consultationId}/finalising-themes`);
+    await page.waitForLoadState("networkidle");
+
+    let result;
+    result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
+
+    await page.goto(
+        `/consultations/${consultationId}/finalising-themes/${questionIds[0]}`
+      );
+    await page.waitForLoadState("networkidle");
+
+    result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 });

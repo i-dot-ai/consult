@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { CleanupManager, createFixtureData, getDataSetupV2Enabled } from "./helpers";
+import { analyzeAccessibility, CleanupManager, createFixtureData, getDataSetupV2Enabled } from "./helpers";
 import { getConsultationId, getFirstConsultationLink } from "./navigation";
 import {
   openQuestion,
@@ -57,6 +57,11 @@ test.describe("Consultations - List Page", () => {
 
     // Verify we navigated to a consultation detail page (could be root or a subpage)
     await expect(page).toHaveURL(new RegExp(`/consultations/[^/]+`));
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterAll(async () => {
@@ -152,6 +157,11 @@ test.describe("Consultations - Detail/Dashboard Page", () => {
     }
   });
 
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
+  });
+
   test.afterAll(async () => {
     await cleanupManager.cleanup();
   });
@@ -224,6 +234,11 @@ test.describe("Consultations - Evaluation Page", () => {
         new RegExp(`/(consultations|evaluations)/.+/(responses|questions)/.+`),
       );
     }
+  });
+
+  test("has accessible color contrast", async ({ page }) => {
+    const result = await analyzeAccessibility(page);
+    expect(result.violations).toEqual([]);
   });
 
   test.afterAll(async () => {
