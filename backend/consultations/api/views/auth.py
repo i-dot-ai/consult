@@ -83,10 +83,11 @@ def validate_token(request):
             email = jwt.decode(internal_access_token, options={"verify_signature": False})["email"]
             logger.info("Local environment authentication")
 
-        user = User.objects.get(email=email)
-    except User.DoesNotExist:
-        logger.warning("User does not exist")
-        return JsonResponse(data={"detail": "authentication failed"}, status=403)
+        try:
+            user = User.objects.get(email=email)
+        except User.DoesNotExist:
+            user = User.objects.create_user(email=email)
+            logger.info("Created user during token validation")
     except Exception:
         logger.exception("Error authenticating request")
         return JsonResponse(data={"detail": "authentication failed"}, status=403)
