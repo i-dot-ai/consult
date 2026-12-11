@@ -138,14 +138,18 @@ SETUP → FINDING_THEMES → FINALISING_THEMES → ASSIGNING_THEMES → ANALYSIS
 
 ### S3 Data Contract
 
+> **Legacy import compatibility:** The `inputs/` layout is only read when importing
+> consultations prepared through the legacy S3 setup flow. The application no longer
+> writes consultation questions or responses to `inputs/` for theme processing.
+
 ```
 app_data/consultations/{code}/
-├── inputs/
-│   ├── respondents.jsonl (S3 import only)
+├── inputs/ (legacy S3 import only)
+│   ├── respondents.jsonl
 │   └── question_{id}/
 │       ├── question.json (question_text, type, has_free_text, closed_question_number)
 │       ├── responses.jsonl (open questions: one free-text answer per line)
-│       ├── answers.jsonl (closed and demographic questions, S3 import only: one selected option per line)
+│       ├── answers.jsonl (closed and demographic questions: one selected option per line)
 │       └── themes.csv (for assign phase)
 └── outputs/
     ├── find-themes/{timestamp}/
