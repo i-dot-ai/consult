@@ -5,7 +5,6 @@
   import Modal from "../../Modal/Modal.svelte";
   import StepTitle from "../StepTitle/StepTitle.svelte";
   import Delete from "../../svg/material/Delete.svelte";
-  import Warning from "../../svg/material/Warning.svelte";
 
   import { SvelteMap, SvelteSet } from "svelte/reactivity";
 
@@ -276,13 +275,12 @@
 </div>
 
 <Modal
-  variant="warning"
+  variant="danger"
   open={confirmOpen}
   setOpen={(open) => {
     if (!open) confirmOpen = false;
   }}
   title="Delete questions"
-  Icon={Warning}
   confirmText="Delete questions"
   confirmDisabled={deleting}
   handleConfirm={handleConfirmDelete}

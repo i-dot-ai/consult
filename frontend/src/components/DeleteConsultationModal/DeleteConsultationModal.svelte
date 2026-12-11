@@ -4,7 +4,6 @@
   import type { Consultation } from "../../global/types";
   import Panel from "../dashboard/Panel/Panel.svelte";
   import Modal from "../Modal/Modal.svelte";
-  import Warning from "../svg/material/Warning.svelte";
 
   interface Props {
     consultation?: Consultation | ConsultationV2;
@@ -23,7 +22,7 @@
 </script>
 
 <Modal
-  variant="warning"
+  variant="danger"
   open={isOpen}
   setOpen={(newOpen: boolean) => {
     if (newOpen === false) {
@@ -35,7 +34,6 @@
     }
   }}
   title="Delete consultation"
-  Icon={Warning}
   canCancel={true}
   confirmText="Delete consultation"
   handleConfirm={async () => {
@@ -58,12 +56,14 @@
     }
   }}
 >
-  <div>
+  <div class="text-surface">
     Deleting removes the responses, the themes and the analysis. This cannot be
     undone.
 
-    <Panel variant="default">
-      {consultation?.title || "Consultation not selected"}
-    </Panel>
+    <div class="my-6">
+      <Panel variant="default" bg={true}>
+        {consultation?.title || "Consultation not selected"}
+      </Panel>
+    </div>
   </div>
 </Modal>

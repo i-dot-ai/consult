@@ -1,6 +1,5 @@
 <script lang="ts">
   import Modal from "../../Modal/Modal.svelte";
-  import Warning from "../../svg/material/Warning.svelte";
 
   export type ErrorType =
     | {
@@ -70,7 +69,6 @@
   open={isOpen}
   setOpen={(newOpen: boolean) => (isOpen = newOpen)}
   title={content.title}
-  Icon={Warning}
   canCancel={content.canCancel}
   confirmText={content.confirmText}
   {handleConfirm}

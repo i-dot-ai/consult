@@ -12,14 +12,13 @@
   import type { MouseEventHandler } from "svelte/elements";
 
   export interface Props {
-    variant?: "primary" | "secondary" | "warning";
+    variant?: "primary" | "secondary" | "warning" | "danger";
     title?: string;
     confirmText?: string;
     confirmDisabled?: boolean;
     canCancel?: boolean;
     canConfirm?: boolean;
     Icon?: Component;
-    compact?: boolean;
     open?: boolean;
     setOpen?: (newValue: boolean) => void;
     handleConfirm?: MouseEventHandler<HTMLElement>;
@@ -35,7 +34,6 @@
     canCancel = true,
     canConfirm = true,
     Icon,
-    compact = false,
     setOpen = () => {},
     handleConfirm = () => {},
     children,
@@ -55,12 +53,14 @@
     meltOpen.set(open);
   });
 
-  // Only the compact card gets the red confirm button, so existing warning modals look as before.
   function getConfirmVariant() {
     if (variant === "secondary") {
       return "approve";
     }
-    if (variant === "warning" && compact) {
+    if (variant === "warning") {
+      return "warning";
+    }
+    if (variant === "danger") {
       return "danger";
     }
     return "primary";
@@ -74,7 +74,10 @@
       return "fill-success";
     }
     if (variant === "warning") {
-      return "fill-warning";
+      return "fill-plain-dark";
+    }
+    if (variant === "danger") {
+      return "fill-plain-dark";
     }
     return "fill-surface";
   };
@@ -98,17 +101,8 @@
         "-translate-x-1/2",
         "-translate-y-1/2",
         "w-[90vw]",
-        compact
-          ? [
-              "max-w-md",
-              "max-h-[86vh]",
-              "overflow-y-auto",
-              "flex",
-              "flex-col",
-              "gap-3",
-              "p-7",
-            ]
-          : ["md:max-w-[50vw]", "p-6"],
+        "md:max-w-[50vw]",
+        "p-6",
         "rounded-xl",
         "bg-white",
         "shadow-lg",
@@ -118,24 +112,13 @@
         y: 8,
       }}
     >
-      <div class={clsx(["flex", "items-center", "gap-2", !compact && "mb-2"])}>
+      <div class={clsx(["flex", "items-center", "gap-2", "mb-2"])}>
         {#if Icon}
           <MaterialIcon color={getIconColor()} size="1.3rem">
             <Icon />
           </MaterialIcon>
         {/if}
-        <h3
-          use:melt={$titleMelt}
-          class={clsx(
-            compact
-              ? ["text-base", "font-medium", "text-surface-dark-50"]
-              : [
-                  "text-lg",
-                  variant === "secondary" && "text-success",
-                  variant === "warning" && "text-warning",
-                ],
-          )}
-        >
+        <h3 use:melt={$titleMelt} class={clsx(["text-lg text-plain-dark"])}>
           {title}
         </h3>
       </div>
@@ -144,7 +127,7 @@
         {@render children()}
       {/if}
 
-      <footer class="flex items-center justify-end gap-2">
+      <footer class="flex items-center justify-end gap-2 mt-4">
         {#if canCancel}
           <div use:melt={$close}>
             <Button size="sm">Cancel</Button>

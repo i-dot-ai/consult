@@ -26,8 +26,7 @@
 
 <Modal
   open={true}
-  compact={true}
-  variant="warning"
+  variant="danger"
   title="Remove from consultation"
   confirmText="Remove"
   confirmDisabled={saving}

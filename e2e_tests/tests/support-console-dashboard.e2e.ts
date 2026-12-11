@@ -83,7 +83,7 @@ test.describe("Support Console Dashboard - Dashboard Page", () => {
       ).length;
 
       await expect(
-        page.getByRole("button", { name: /delete question .*/ }),
+        page.getByRole("link", { name: /delete question .*/ }),
       ).toHaveCount(questions.length + closedSiblingCount + demographicFieldCount);
 
       // Check each question's text, not just the row count, so a mislabelled
@@ -95,7 +95,7 @@ test.describe("Support Console Dashboard - Dashboard Page", () => {
 
     test("shows delete link for each question", async ({ page }) => {
       await expect(
-        page.getByRole("button", { name: /delete question .*/ }).first()
+        page.getByRole("link", { name: /delete question .*/ }).first()
       ).toBeVisible();
     });
   });
@@ -124,7 +124,7 @@ test.describe("Support Console Dashboard - Remove Question", () => {
   });
 
   test("navigates to delete question confirmation page", async ({ page }) => {
-    await page.getByRole("button", { name: /delete question .*/ }).first().click();
+    await page.getByRole("link", { name: /delete question .*/ }).first().click();
     await page.waitForLoadState("networkidle");
 
     await expect(page).toHaveURL(
@@ -139,7 +139,7 @@ test.describe("Support Console Dashboard - Remove Question", () => {
   });
 
   test("deletes question and redirects to consultation dashboard", async ({ page }) => {
-    const deleteButtons = page.getByRole("button", { name: /delete question .*/ });
+    const deleteButtons = page.getByRole("link", { name: /delete question .*/ });
     const questionCountBefore = await deleteButtons.count();
 
     await deleteButtons.first().click();
@@ -154,7 +154,7 @@ test.describe("Support Console Dashboard - Remove Question", () => {
 
     // The dashboard now lists one fewer question, confirming the delete applied.
     await expect(
-      page.getByRole("button", { name: /delete question .*/ })
+      page.getByRole("link", { name: /delete question .*/ })
     ).toHaveCount(questionCountBefore - 1);
   });
 

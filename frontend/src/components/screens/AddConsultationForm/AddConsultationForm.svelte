@@ -4,7 +4,6 @@
   import Title from "../../Title.svelte";
   import Alert from "../../Alert/Alert.svelte";
   import ErrorIcon from "../../svg/material/Error.svelte";
-  import Warning from "../../svg/material/Warning.svelte";
   import Modal from "../../Modal/Modal.svelte";
   import Button from "../../inputs/Button/Button.svelte";
   import TextInput from "../../inputs/TextInput/TextInput.svelte";
@@ -153,7 +152,6 @@
 
 <Modal
   variant="warning"
-  Icon={Warning}
   title="This consultation name already exists"
   open={duplicates.length > 0}
   setOpen={(newOpen) => {

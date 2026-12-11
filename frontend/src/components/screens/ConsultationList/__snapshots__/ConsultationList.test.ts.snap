@@ -537,31 +537,14 @@ exports[`ConsultationList > should match snapshot after loading 1`] = `
                   <button
                     aria-label="Delete Dummy Consultation at Analysis Stage"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
-                    data-variant="default"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error-light-95 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                    data-variant="danger-outline"
                     role="button"
                     tabindex="0"
                   >
                     <!---->
                     <!---->
-                    <!---->
-                    <svg
-                      aria-hidden="true"
-                      class="fill-surface"
-                      height="1rem"
-                      viewBox="0 -960 960 960"
-                      width="1rem"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <!---->
-                      <path
-                        d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-                        xmlns="http://www.w3.org/2000/svg"
-                      />
-                      <!---->
-                    </svg>
-                    <!---->
-                     Delete
+                    Delete
                     
                     
                     
@@ -735,31 +718,14 @@ exports[`ConsultationList > should match snapshot after loading 1`] = `
                   <button
                     aria-label="Delete Dummy Consultation at Finalising Themes Stage"
                     aria-pressed="false"
-                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-surface-light-50 bg-white transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-surface-light-80 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
-                    data-variant="default"
+                    class="text-md cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error-light-95 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                    data-variant="danger-outline"
                     role="button"
                     tabindex="0"
                   >
                     <!---->
                     <!---->
-                    <!---->
-                    <svg
-                      aria-hidden="true"
-                      class="fill-surface"
-                      height="1rem"
-                      viewBox="0 -960 960 960"
-                      width="1rem"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <!---->
-                      <path
-                        d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-                        xmlns="http://www.w3.org/2000/svg"
-                      />
-                      <!---->
-                    </svg>
-                    <!---->
-                     Delete
+                    Delete
                     
                     
                     

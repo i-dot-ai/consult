@@ -242,7 +242,7 @@
       {:else if person.id !== creatorId}
         <Button
           size="sm"
-          variant="danger"
+          variant="danger-outline"
           ariaLabel={`Remove ${person.email}`}
           handleClick={() => openRemove(person)}
         >

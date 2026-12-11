@@ -9,7 +9,6 @@
   import Alert from "../../Alert/Alert.svelte";
   import Title from "../../Title.svelte";
   import MaterialIcon from "../../MaterialIcon.svelte";
-  import Delete from "../../svg/material/Delete.svelte";
   import Close from "../../svg/material/Close.svelte";
   import Button from "../../inputs/Button/Button.svelte";
   import DeleteConsultationModal from "../../DeleteConsultationModal/DeleteConsultationModal.svelte";
@@ -438,15 +437,12 @@
           {#if canDelete(userData, createdBy)}
             <div>
               <Button
+                variant="danger-outline"
                 ariaLabel={`Delete ${name}`}
                 handleClick={() => {
                   deleteConsultationId = id;
                 }}
               >
-                <MaterialIcon color="fill-surface">
-                  <Delete />
-                </MaterialIcon>
-
                 Delete
               </Button>
             </div>

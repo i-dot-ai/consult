@@ -214,8 +214,8 @@ exports[`ConsultationPeople > matches snapshot 1`] = `
                 <button
                   aria-label="Remove sam.kaur@example.gov.uk"
                   aria-pressed="false"
-                  class="text-sm cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error hover:text-white hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
-                  data-variant="danger"
+                  class="text-sm cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error-light-95 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                  data-variant="danger-outline"
                   role="button"
                   tabindex="0"
                 >
@@ -266,8 +266,8 @@ exports[`ConsultationPeople > matches snapshot 1`] = `
                 <button
                   aria-label="Remove priya.raghunathan@example.gov.uk"
                   aria-pressed="false"
-                  class="text-sm cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error hover:text-white hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
-                  data-variant="danger"
+                  class="text-sm cursor-pointer rounded-md py-1 px-2 border border-error bg-transparent text-error transition-colors duration-300 self-start inline-flex gap-1 items-center hover:bg-error-light-95 hover:active:translate-y-[1px] hover:active:brightness-90 focus-highlighted svelte-1d0mdzt"
+                  data-variant="danger-outline"
                   role="button"
                   tabindex="0"
                 >

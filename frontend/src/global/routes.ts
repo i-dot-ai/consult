@@ -820,6 +820,10 @@ export const getSupportUserDetail = (userId: string) => {
   return urlJoin(Routes.SupportUsers, userId);
 };
 
+export const getSupportUserDeleteUrl = (userId: string) => {
+  return urlJoin(Routes.SupportUsers, userId, Suffixes.Delete);
+};
+
 export const getQuestionsUrl = (consultationId: string) => {
   return urlJoin(Suffixes.Consultations, consultationId, Suffixes.Questions);
 };
